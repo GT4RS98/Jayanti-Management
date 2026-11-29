@@ -89,6 +89,28 @@ canvas{width:100%;height:155px;display:block;margin-top:15px}
 .online{color:#12865f;background:#d8f6e9}
 .offline{color:#bd4141;background:#ffe5e5}
 .branch-detail{font-size:11px;color:var(--muted);margin-top:13px}
+
+.view-btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ margin-top:15px;
+ padding:10px 16px;
+ border-radius:12px;
+ background:linear-gradient(135deg,#70baff,#4786d8);
+ color:white;
+ text-decoration:none;
+ font-size:11px;
+ font-weight:750;
+ box-shadow:0 5px 15px #579bdf35;
+ transition:.2s;
+}
+.view-btn:hover{
+ transform:translateY(-2px);
+ box-shadow:0 8px 20px #579bdf55;
+}
+
 footer{text-align:center;color:var(--muted);font-size:11px;margin-top:28px}
 @media(max-width:850px){
  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -230,6 +252,13 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:28px}
    <span id="jati-status" class="branch-status">CHECKING</span>
   </div>
   <div class="branch-detail" id="jati-latency">Latency: --</div>
+
+  <a class="view-btn"
+     href="http://192.168.100.20/"
+     target="_blank"
+     rel="noopener noreferrer">
+     ◉ VIEW DVR
+  </a>
  </div>
 </div>
 
