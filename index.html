@@ -1,427 +1,803 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#edf4fc">
 <title>Jayanti Network Control Center</title>
+
 <style>
-:root{
- --bg:#edf4fc;
- --glass:rgba(255,255,255,.68);
- --line:rgba(255,255,255,.9);
- --text:#19334f;
- --muted:#7890a9;
- --blue:#438fdb;
- --green:#20aa79;
- --shadow:0 12px 35px rgba(64,105,150,.10);
-}
-*{box-sizing:border-box}
-body{
- margin:0;padding:28px 20px 40px;
- font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- color:var(--text);
- background:
- radial-gradient(ellipse at 5% 0%,#c8e5ff 0,transparent 38%),
- radial-gradient(ellipse at 95% 15%,#d8d6ff 0,transparent 35%),
- linear-gradient(135deg,#edf5fc,#f8faff 55%,#e9f2fc);
- min-height:100vh;
-}
-.container{max-width:1200px;margin:auto}
-header{
- display:flex;align-items:center;justify-content:space-between;
- gap:15px;flex-wrap:wrap;margin-bottom:30px;
-}
-.brand{display:flex;align-items:center;gap:13px}
-.logo{
- width:48px;height:48px;border-radius:16px;
- display:grid;place-items:center;color:#fff;font-size:22px;
- background:linear-gradient(145deg,#70baff,#4786d8);
- box-shadow:0 8px 20px #579bdf55;
-}
-h1{font-size:23px;margin:0;letter-spacing:-.6px}
-.subtitle{font-size:11px;letter-spacing:2px;color:var(--muted);margin-top:6px}
-.glass{
- background:var(--glass);
- border:1px solid var(--line);
- box-shadow:var(--shadow);
- backdrop-filter:blur(22px);
- -webkit-backdrop-filter:blur(22px);
- border-radius:22px;
-}
-.connection{
- display:flex;align-items:center;gap:9px;
- padding:11px 16px;font-size:12px;font-weight:700;
-}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--green);
- box-shadow:0 0 0 4px #20aa7920}
-.section-title{font-size:15px;margin:27px 0 14px;font-weight:700}
-.metrics{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px
-}
-.metric{padding:20px;position:relative;overflow:hidden}
-.metric:after{
- content:"";position:absolute;width:100px;height:100px;
- border-radius:50%;background:#8fc6fa22;right:-35px;top:-35px
-}
-.metric-head{display:flex;justify-content:space-between;align-items:center}
-.metric-label{font-size:12px;color:var(--muted);font-weight:600}
-.metric-icon{
- width:35px;height:35px;border-radius:12px;
- display:grid;place-items:center;background:#e0efff;color:var(--blue);
- font-size:17px
-}
-.value{font-size:29px;font-weight:750;letter-spacing:-1px;margin:16px 0 5px}
-.detail{font-size:11px;color:var(--muted)}
-.charts{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px
-}
-.chart-card{padding:20px;min-width:0}
-.chart-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.chart-title{font-size:13px;font-weight:700}
-.chart-value{font-size:18px;font-weight:750;color:var(--blue)}
-canvas{width:100%;height:155px;display:block;margin-top:15px}
-.branch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.branch{padding:19px}
-.branch-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.branch-name{font-size:13px;font-weight:700}
-.branch-status{font-size:10px;font-weight:750;padding:7px 10px;border-radius:20px}
-.online{color:#12865f;background:#d8f6e9}
-.offline{color:#bd4141;background:#ffe5e5}
-.branch-detail{font-size:11px;color:var(--muted);margin-top:13px}
-
-.view-btn{
- display:inline-flex;
- align-items:center;
- justify-content:center;
- gap:7px;
- margin-top:15px;
- padding:10px 16px;
- border-radius:12px;
- background:linear-gradient(135deg,#70baff,#4786d8);
- color:white;
- text-decoration:none;
- font-size:11px;
- font-weight:750;
- box-shadow:0 5px 15px #579bdf35;
- transition:.2s;
-}
-.view-btn:hover{
- transform:translateY(-2px);
- box-shadow:0 8px 20px #579bdf55;
+:root {
+  --bg: #edf4fc;
+  --glass: rgba(255,255,255,.72);
+  --line: rgba(255,255,255,.95);
+  --text: #19334f;
+  --muted: #7890a9;
+  --blue: #438fdb;
+  --green: #20aa79;
+  --red: #dc5555;
+  --shadow: 0 12px 35px rgba(64,105,150,.10);
 }
 
-footer{text-align:center;color:var(--muted);font-size:11px;margin-top:28px}
-@media(max-width:850px){
- .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
- .branch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 28px 20px 40px;
+  font-family: Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 5% 0%,#c8e5ff 0,transparent 38%),
+    radial-gradient(ellipse at 95% 15%,#d8d6ff 0,transparent 35%),
+    linear-gradient(135deg,#edf5fc,#f8faff 55%,#e9f2fc);
+  min-height: 100vh;
 }
-@media(max-width:560px){
- body{padding:20px 13px 30px}
- h1{font-size:19px}
- .metrics{gap:10px}
- .metric{padding:15px}
- .value{font-size:24px}
- .charts{grid-template-columns:1fr;gap:12px}
- .branch-grid{grid-template-columns:1fr}
+
+.container { max-width: 1200px; margin: auto; }
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.brand { display: flex; align-items: center; gap: 13px; }
+
+.logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 22px;
+  background: linear-gradient(145deg,#70baff,#4786d8);
+  box-shadow: 0 8px 20px #579bdf55;
+}
+
+h1 { font-size: 23px; margin: 0; letter-spacing: -.6px; }
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-radius: 22px;
+}
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 16px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d6a13d;
+  box-shadow: 0 0 0 4px #d6a13d20;
+}
+
+.section-title {
+  font-size: 15px;
+  margin: 27px 0 14px;
+  font-weight: 700;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 15px;
+}
+
+.metric {
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.metric:after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #8fc6fa22;
+  right: -35px;
+  top: -35px;
+  pointer-events: none;
+}
+
+.metric-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.metric-label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.metric-icon {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #e0efff;
+  color: var(--blue);
+  font-size: 17px;
+}
+
+.value {
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  margin: 16px 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.detail { font-size: 11px; color: var(--muted); }
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+}
+
+.chart-card { padding: 20px; min-width: 0; }
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.chart-title { font-size: 13px; font-weight: 700; }
+
+.chart-value {
+  font-size: 18px;
+  font-weight: 750;
+  color: var(--blue);
+}
+
+canvas {
+  width: 100%;
+  height: 155px;
+  display: block;
+  margin-top: 15px;
+}
+
+.branch-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 15px;
+}
+
+.branch { padding: 19px; min-width: 0; }
+
+.branch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.branch-name { font-size: 13px; font-weight: 700; }
+
+.branch-status {
+  font-size: 10px;
+  font-weight: 750;
+  padding: 7px 10px;
+  border-radius: 20px;
+}
+
+.online { color: #12865f; background: #d8f6e9; }
+.offline { color: #bd4141; background: #ffe5e5; }
+
+.branch-detail {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 13px;
+}
+
+.view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 15px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#70baff,#4786d8);
+  color: white;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 750;
+  box-shadow: 0 5px 15px #579bdf35;
+  transition: .2s;
+}
+
+.view-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px #579bdf55;
+}
+
+.view-btn:focus-visible {
+  outline: 3px solid #19334f;
+  outline-offset: 3px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 28px;
+  line-height: 1.8;
+}
+
+@media(max-width:850px) {
+  .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .branch-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:560px) {
+  body { padding: 20px 13px 30px; }
+  h1 { font-size: 19px; }
+  .metrics { gap: 10px; }
+  .metric { padding: 15px; }
+  .value { font-size: 24px; }
+  .charts { grid-template-columns: 1fr; gap: 12px; }
+  .branch-grid { grid-template-columns: 1fr; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
 }
 </style>
 </head>
+
 <body>
 <div class="container">
 
 <header>
- <div class="brand">
-  <div class="logo">✦</div>
-  <div>
-   <h1>Jayanti Network Control Center</h1>
-   <div class="subtitle">INFRASTRUCTURE MONITORING</div>
+  <div class="brand">
+    <div class="logo">✦</div>
+    <div>
+      <h1>Jayanti Network Control Center</h1>
+      <div class="subtitle">INFRASTRUCTURE MONITORING</div>
+    </div>
   </div>
- </div>
- <div class="glass connection">
-  <span class="dot" id="dot"></span>
-  <span id="connection">CONNECTING...</span>
- </div>
+
+  <div class="glass connection" role="status" aria-live="polite">
+    <span class="dot" id="dot"></span>
+    <span id="connection">CONNECTING...</span>
+  </div>
 </header>
 
 <div class="section-title">Server Overview</div>
+
 <div class="metrics">
- <div class="glass metric">
-  <div class="metric-head">
-   <span class="metric-label">CPU USAGE</span>
-   <span class="metric-icon">⌘</span>
+
+  <div class="glass metric">
+    <div class="metric-head">
+      <span class="metric-label">CPU USAGE</span>
+      <span class="metric-icon">⌘</span>
+    </div>
+    <div class="value" id="cpu">--%</div>
+    <div class="detail">Processor utilization</div>
   </div>
-  <div class="value" id="cpu">--%</div>
-  <div class="detail">Processor utilization</div>
- </div>
- <div class="glass metric">
-  <div class="metric-head">
-   <span class="metric-label">CPU TEMPERATURE</span>
-   <span class="metric-icon">♨</span>
+
+  <div class="glass metric">
+    <div class="metric-head">
+      <span class="metric-label">CPU TEMPERATURE</span>
+      <span class="metric-icon">♨</span>
+    </div>
+    <div class="value" id="temp">-- °C</div>
+    <div class="detail">Processor temperature</div>
   </div>
-  <div class="value" id="temp">-- °C</div>
-  <div class="detail">Processor temperature</div>
- </div>
- <div class="glass metric">
-  <div class="metric-head">
-   <span class="metric-label">RAM USAGE</span>
-   <span class="metric-icon">▤</span>
+
+  <div class="glass metric">
+    <div class="metric-head">
+      <span class="metric-label">RAM USAGE</span>
+      <span class="metric-icon">▤</span>
+    </div>
+    <div class="value" id="ram">--%</div>
+    <div class="detail" id="ramdetail">Memory utilization</div>
   </div>
-  <div class="value" id="ram">--%</div>
-  <div class="detail" id="ramdetail">Memory utilization</div>
- </div>
- <div class="glass metric">
-  <div class="metric-head">
-   <span class="metric-label">STORAGE</span>
-   <span class="metric-icon">▣</span>
+
+  <div class="glass metric">
+    <div class="metric-head">
+      <span class="metric-label">STORAGE</span>
+      <span class="metric-icon">▣</span>
+    </div>
+    <div class="value" id="storage">--%</div>
+    <div class="detail" id="storagedetail">Disk utilization</div>
   </div>
-  <div class="value" id="storage">--%</div>
-  <div class="detail" id="storagedetail">Disk utilization</div>
- </div>
- <div class="glass metric">
-  <div class="metric-head">
-   <span class="metric-label">CPU POWER</span>
-   <span class="metric-icon">ϟ</span>
+
+  <div class="glass metric">
+    <div class="metric-head">
+      <span class="metric-label">CPU POWER</span>
+      <span class="metric-icon">ϟ</span>
+    </div>
+    <div class="value" id="power">-- W</div>
+    <div class="detail">Processor power</div>
   </div>
-  <div class="value" id="power">-- W</div>
-  <div class="detail">Processor power</div>
- </div>
- <div class="glass metric">
-  <div class="metric-head">
-   <span class="metric-label">NETWORK DOWNLOAD</span>
-   <span class="metric-icon">↓</span>
+
+  <div class="glass metric">
+    <div class="metric-head">
+      <span class="metric-label">NETWORK DOWNLOAD</span>
+      <span class="metric-icon">↓</span>
+    </div>
+    <div class="value" id="download">--</div>
+    <div class="detail">API received value</div>
   </div>
-  <div class="value" id="download">--</div>
-  <div class="detail">API received value</div>
- </div>
- <div class="glass metric">
-  <div class="metric-head">
-   <span class="metric-label">NETWORK UPLOAD</span>
-   <span class="metric-icon">↑</span>
+
+  <div class="glass metric">
+    <div class="metric-head">
+      <span class="metric-label">NETWORK UPLOAD</span>
+      <span class="metric-icon">↑</span>
+    </div>
+    <div class="value" id="upload">--</div>
+    <div class="detail">API sent value</div>
   </div>
-  <div class="value" id="upload">--</div>
-  <div class="detail">API sent value</div>
- </div>
- <div class="glass metric">
-  <div class="metric-head">
-   <span class="metric-label">SERVER STATUS</span>
-   <span class="metric-icon">◉</span>
+
+  <div class="glass metric">
+    <div class="metric-head">
+      <span class="metric-label">SERVER STATUS</span>
+      <span class="metric-icon">◉</span>
+    </div>
+    <div class="value" id="server-status" style="font-size:21px">CHECKING</div>
+    <div class="detail" id="updated">Waiting for data</div>
   </div>
-  <div class="value" id="server-status" style="font-size:21px">CHECKING</div>
-  <div class="detail" id="updated">Waiting for data</div>
- </div>
+
 </div>
 
 <div class="section-title">Performance Analytics · Last 60 Samples</div>
+
 <div class="charts">
- <div class="glass chart-card">
-  <div class="chart-head">
-   <span class="chart-title">CPU Performance</span>
-   <span class="chart-value" id="cpu-chart-value">--%</span>
+
+  <div class="glass chart-card">
+    <div class="chart-head">
+      <span class="chart-title">CPU Performance</span>
+      <span class="chart-value" id="cpu-chart-value">--%</span>
+    </div>
+    <canvas id="cpuChart" aria-label="CPU performance history"></canvas>
   </div>
-  <canvas id="cpuChart"></canvas>
- </div>
- <div class="glass chart-card">
-  <div class="chart-head">
-   <span class="chart-title">Memory Usage</span>
-   <span class="chart-value" id="ram-chart-value">--%</span>
+
+  <div class="glass chart-card">
+    <div class="chart-head">
+      <span class="chart-title">Memory Usage</span>
+      <span class="chart-value" id="ram-chart-value">--%</span>
+    </div>
+    <canvas id="ramChart" aria-label="Memory usage history"></canvas>
   </div>
-  <canvas id="ramChart"></canvas>
- </div>
- <div class="glass chart-card">
-  <div class="chart-head">
-   <span class="chart-title">CPU Temperature</span>
-   <span class="chart-value" id="temp-chart-value">-- °C</span>
+
+  <div class="glass chart-card">
+    <div class="chart-head">
+      <span class="chart-title">CPU Temperature</span>
+      <span class="chart-value" id="temp-chart-value">-- °C</span>
+    </div>
+    <canvas id="tempChart" aria-label="CPU temperature history"></canvas>
   </div>
-  <canvas id="tempChart"></canvas>
- </div>
- <div class="glass chart-card">
-  <div class="chart-head">
-   <span class="chart-title">Network Activity</span>
-   <span class="chart-value">Download / Upload</span>
+
+  <div class="glass chart-card">
+    <div class="chart-head">
+      <span class="chart-title">Network Activity</span>
+      <span class="chart-value">Download / Upload</span>
+    </div>
+    <canvas id="networkChart" aria-label="Network activity history"></canvas>
   </div>
-  <canvas id="networkChart"></canvas>
- </div>
+
 </div>
 
 <div class="section-title">Branch Connectivity</div>
-<div class="branch-grid">
- <div class="glass branch">
-  <div class="branch-row">
-   <span class="branch-name">Jati Padang</span>
-   <span id="jati-status" class="branch-status">CHECKING</span>
-  </div>
-  <div class="branch-detail" id="jati-latency">Latency: --</div>
 
-  <a class="view-btn"
-   href="https://dvr-jatipadang.clustervirgo4.workers.dev/"
-   target="_blank"
-   rel="noopener noreferrer">
-   ◉ VIEW DVR JATI PADANG
-</a>
-  </a>
- </div>
+<div class="branch-grid">
+
+  <div class="glass branch">
+    <div class="branch-row">
+      <span class="branch-name">Jati Padang</span>
+      <span id="jati-status" class="branch-status">CHECKING</span>
+    </div>
+
+    <div class="branch-detail" id="jati-latency">Latency: --</div>
+
+    <a class="view-btn"
+       href="https://dvr-jatipadang.clustervirgo4.workers.dev/"
+       target="_blank"
+       rel="noopener noreferrer">
+       ◉ VIEW DVR JATI PADANG
+    </a>
+  </div>
+
 </div>
 
 <footer>
- Jayanti Network Control Center · Auto refresh every 3 seconds
- <br><span id="last-update">Last update: --</span>
+  Jayanti Network Control Center
+  <br>Auto refresh every 3 seconds
+  <br><span id="last-update">Last update: --</span>
 </footer>
+
 </div>
 
 <script>
-const history={cpu:[],ram:[],temp:[],download:[],upload:[]};
-const MAX=60;
-const $=id=>document.getElementById(id);
+"use strict";
 
-function last(obj){
- return obj?.data?.length ? obj.data[obj.data.length-1] : null;
-}
-function val(obj,key){
- const row=last(obj);
- if(!row || !obj.labels) return null;
- const i=obj.labels.indexOf(key);
- return i<0 ? null : Number(row[i]);
-}
-function fmt(v,n=1){
- return Number.isFinite(v)?v.toFixed(n):"--";
-}
-function push(key,value){
- if(!Number.isFinite(value)) return;
- history[key].push(value);
- if(history[key].length>MAX) history[key].shift();
+const historyData = {
+  cpu: [],
+  ram: [],
+  temp: [],
+  download: [],
+  upload: []
+};
+
+const MAX_SAMPLES = 60;
+const REFRESH_INTERVAL = 3000;
+
+const $ = id => document.getElementById(id);
+
+function last(obj) {
+  return obj?.data?.length
+    ? obj.data[obj.data.length - 1]
+    : null;
 }
 
-function drawChart(id,values,secondary=null){
- const canvas=$(id);
- if(!canvas) return;
- const rect=canvas.getBoundingClientRect();
- if(!rect.width) return;
- const ratio=window.devicePixelRatio||1;
- canvas.width=rect.width*ratio;
- canvas.height=155*ratio;
- const ctx=canvas.getContext("2d");
- ctx.scale(ratio,ratio);
- const w=rect.width,h=155;
- const pad=12;
- ctx.clearRect(0,0,w,h);
+function val(obj, key) {
+  const row = last(obj);
 
- for(let i=0;i<4;i++){
-  const y=pad+i*(h-pad*2)/3;
-  ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-pad,y);
-  ctx.strokeStyle="#dce8f3";ctx.lineWidth=1;ctx.stroke();
- }
- function line(data,color){
-  if(!data.length)return;
-  let min=Math.min(0,...data);
-  let max=Math.max(1,...data);
-  const range=max-min||1;
-  ctx.beginPath();
-  data.forEach((v,i)=>{
-   const x=pad+(w-pad*2)*(i/Math.max(1,MAX-1));
-   const y=h-pad-((v-min)/range)*(h-pad*2);
-   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-  });
-  ctx.strokeStyle=color;ctx.lineWidth=2.5;
-  ctx.lineCap="round";ctx.lineJoin="round";ctx.stroke();
-  if(data.length>1){
-   const x=pad+(w-pad*2)*((data.length-1)/Math.max(1,MAX-1));
-   const y=h-pad-((data[data.length-1]-min)/range)*(h-pad*2);
-   ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);
-   ctx.fillStyle=color;ctx.fill();
+  if (!row || !obj.labels) return null;
+
+  const index = obj.labels.indexOf(key);
+
+  if (index < 0) return null;
+
+  const result = Number(row[index]);
+
+  return Number.isFinite(result) ? result : null;
+}
+
+function fmt(value, decimals = 1) {
+  return Number.isFinite(value)
+    ? value.toFixed(decimals)
+    : "--";
+}
+
+function push(key, value) {
+  if (!Number.isFinite(value)) return;
+
+  historyData[key].push(value);
+
+  if (historyData[key].length > MAX_SAMPLES) {
+    historyData[key].shift();
   }
- }
- line(values,"#489be5");
- if(secondary)line(secondary,"#26b68b");
 }
 
-function renderCharts(){
- drawChart("cpuChart",history.cpu);
- drawChart("ramChart",history.ram);
- drawChart("tempChart",history.temp);
- drawChart("networkChart",history.download,history.upload);
+function setText(id, value) {
+  const element = $(id);
+  if (element) element.textContent = value;
 }
 
-async function update(){
- try{
-  const response=await fetch("/api/metrics",{cache:"no-store"});
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  const d=await response.json();
+function setConnection(online, message) {
+  const dot = $("dot");
 
-  const cpuRow=last(d.cpu);
-  let cpu=0;
-  if(cpuRow){
-   const keys=["user","system","nice","irq","softirq","iowait"];
-   cpu=keys.reduce((sum,k)=>{
-    const i=d.cpu.labels.indexOf(k);
-    return sum+(i>=0?Number(cpuRow[i])||0:0);
-   },0);
+  setText("connection", message);
+
+  if (dot) {
+    dot.style.background = online ? "#20aa79" : "#dc5555";
+    dot.style.boxShadow = online
+      ? "0 0 0 4px #20aa7920"
+      : "0 0 0 4px #dc555520";
+  }
+}
+
+function drawChart(id, values, secondary = null) {
+  const canvas = $(id);
+
+  if (!canvas) return;
+
+  const rect = canvas.getBoundingClientRect();
+
+  if (!rect.width) return;
+
+  const ratio = window.devicePixelRatio || 1;
+  const width = rect.width;
+  const height = 155;
+
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+
+  const ctx = canvas.getContext("2d");
+
+  // Reset transform to prevent scaling accumulation.
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+
+  const pad = 12;
+  const chartWidth = width - pad * 2;
+  const chartHeight = height - pad * 2;
+
+  const allValues = secondary
+    ? [...values, ...secondary]
+    : [...values];
+
+  const min = Math.min(0, ...allValues);
+  const max = Math.max(1, ...allValues);
+  const range = max - min || 1;
+
+  // Grid lines.
+  for (let i = 0; i < 4; i++) {
+    const y = pad + i * chartHeight / 3;
+
+    ctx.beginPath();
+    ctx.moveTo(pad, y);
+    ctx.lineTo(width - pad, y);
+    ctx.strokeStyle = "#dce8f3";
+    ctx.lineWidth = 1;
+    ctx.stroke();
   }
 
-  const temp=val(d.cpu_temp,"input");
-  const power=val(d.cpu_power,"power");
-  const used=val(d.ram,"used");
-  const free=val(d.ram,"free");
-  const cached=val(d.ram,"cached")||0;
-  const buffers=val(d.ram,"buffers")||0;
-  const ramTotal=used+free+cached+buffers;
-  const ramPercent=ramTotal>0?used/ramTotal*100:null;
+  function drawLine(data, color) {
+    if (!data.length) return;
 
-  const diskUsed=val(d.storage,"used");
-  const diskAvail=val(d.storage,"avail");
-  const reserved=val(d.storage,"reserved for root")||0;
-  const diskTotal=diskUsed+diskAvail+reserved;
-  const diskPercent=diskTotal>0?diskUsed/diskTotal*100:null;
+    ctx.beginPath();
 
-  const download=val(d.network,"received");
-  const upload=val(d.network,"sent");
+    data.forEach((value, index) => {
+      const x = pad + chartWidth *
+        (index / Math.max(1, MAX_SAMPLES - 1));
 
-  $("cpu").textContent=fmt(cpu)+"%";
-  $("temp").textContent=fmt(temp)+" °C";
-  $("ram").textContent=fmt(ramPercent)+"%";
-  $("ramdetail").textContent=fmt(used/1024)+" GB used";
-  $("storage").textContent=fmt(diskPercent)+"%";
-  $("storagedetail").textContent=fmt(diskUsed)+" GB used";
-  $("power").textContent=fmt(power)+" W";
-  $("download").textContent=fmt(download);
-  $("upload").textContent=fmt(upload);
+      const y = height - pad -
+        ((value - min) / range) * chartHeight;
 
-  $("cpu-chart-value").textContent=fmt(cpu)+"%";
-  $("ram-chart-value").textContent=fmt(ramPercent)+"%";
-  $("temp-chart-value").textContent=fmt(temp)+" °C";
+      if (index === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+    });
 
-  push("cpu",cpu);
-  push("ram",ramPercent);
-  push("temp",temp);
-  push("download",download);
-  push("upload",upload);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.stroke();
+
+    if (data.length > 1) {
+      const index = data.length - 1;
+
+      const x = pad + chartWidth *
+        (index / Math.max(1, MAX_SAMPLES - 1));
+
+      const y = height - pad -
+        ((data[index] - min) / range) * chartHeight;
+
+      ctx.beginPath();
+      ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+  }
+
+  drawLine(values, "#489be5");
+
+  if (secondary) {
+    drawLine(secondary, "#26b68b");
+  }
+}
+
+function renderCharts() {
+  drawChart("cpuChart", historyData.cpu);
+  drawChart("ramChart", historyData.ram);
+  drawChart("tempChart", historyData.temp);
+  drawChart(
+    "networkChart",
+    historyData.download,
+    historyData.upload
+  );
+}
+
+function calculateCPU(data) {
+  const row = last(data.cpu);
+
+  if (!row || !data.cpu?.labels) return null;
+
+  const keys = [
+    "user",
+    "system",
+    "nice",
+    "irq",
+    "softirq",
+    "iowait"
+  ];
+
+  let total = 0;
+  let found = false;
+
+  for (const key of keys) {
+    const index = data.cpu.labels.indexOf(key);
+
+    if (index >= 0) {
+      total += Number(row[index]) || 0;
+      found = true;
+    }
+  }
+
+  return found ? total : null;
+}
+
+function updateBranch(data) {
+  const branch = data.branches?.jati_padang;
+
+  if (!branch) {
+    setText("jati-status", "UNKNOWN");
+    setText("jati-latency", "Latency: unavailable");
+
+    $("jati-status").className = "branch-status";
+    return;
+  }
+
+  const online = branch.online === true;
+
+  setText("jati-status", online ? "ONLINE" : "OFFLINE");
+
+  $("jati-status").className =
+    "branch-status " + (online ? "online" : "offline");
+
+  const latency = Number(branch.latency_ms);
+
+  setText(
+    "jati-latency",
+    "Latency: " +
+      (Number.isFinite(latency) ? fmt(latency) + " ms" : "--")
+  );
+}
+
+function renderMetrics(data) {
+  const cpu = calculateCPU(data);
+  const temp = val(data.cpu_temp, "input");
+  const power = val(data.cpu_power, "power");
+
+  const used = val(data.ram, "used");
+  const free = val(data.ram, "free");
+  const cached = val(data.ram, "cached") ?? 0;
+  const buffers = val(data.ram, "buffers") ?? 0;
+
+  const ramPercent =
+    used !== null && free !== null
+      ? (used / (used + free + cached + buffers)) * 100
+      : null;
+
+  const diskUsed = val(data.storage, "used");
+  const diskAvail = val(data.storage, "avail");
+  const reserved = val(data.storage, "reserved for root") ?? 0;
+
+  const diskTotal =
+    diskUsed !== null && diskAvail !== null
+      ? diskUsed + diskAvail + reserved
+      : null;
+
+  const diskPercent =
+    diskTotal > 0
+      ? (diskUsed / diskTotal) * 100
+      : null;
+
+  const download = val(data.network, "received");
+  const upload = val(data.network, "sent");
+
+  setText("cpu", fmt(cpu) + "%");
+  setText("temp", fmt(temp) + " °C");
+  setText("ram", fmt(ramPercent) + "%");
+  setText(
+    "ramdetail",
+    used !== null ? fmt(used / 1024) + " GB used" : "Unavailable"
+  );
+
+  setText("storage", fmt(diskPercent) + "%");
+  setText(
+    "storagedetail",
+    diskUsed !== null ? fmt(diskUsed) + " GB used" : "Unavailable"
+  );
+
+  setText("power", fmt(power) + " W");
+  setText("download", fmt(download));
+  setText("upload", fmt(upload));
+
+  setText("cpu-chart-value", fmt(cpu) + "%");
+  setText("ram-chart-value", fmt(ramPercent) + "%");
+  setText("temp-chart-value", fmt(temp) + " °C");
+
+  push("cpu", cpu);
+  push("ram", ramPercent);
+  push("temp", temp);
+  push("download", download);
+  push("upload", upload);
+
   renderCharts();
-
-  const branch=d.branches?.jati_padang;
-  if(branch){
-   $("jati-status").textContent=branch.online?"ONLINE":"OFFLINE";
-   $("jati-status").className="branch-status "+(branch.online?"online":"offline");
-   $("jati-latency").textContent="Latency: "+fmt(branch.latency_ms)+" ms";
-  }
-
-  $("connection").textContent="SERVER CONNECTED";
-  $("dot").style.background="#20aa79";
-  $("server-status").textContent="ONLINE";
-  $("updated").textContent="Metrics received";
-  const now=new Date().toLocaleString("id-ID");
-  $("last-update").textContent="Last update: "+now;
- }catch(error){
-  $("connection").textContent="CONNECTION ERROR";
-  $("dot").style.background="#dc5555";
-  $("server-status").textContent="ERROR";
-  $("updated").textContent=error.message;
-  console.error("Metrics error:",error);
- }
+  updateBranch(data);
 }
 
+let updating = false;
+
+async function update() {
+  if (updating) return;
+
+  updating = true;
+
+  try {
+    const response = await fetch("/api/metrics", {
+      method: "GET",
+      cache: "no-store",
+      headers: {
+        "Accept": "application/json"
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    renderMetrics(data);
+
+    setConnection(true, "SERVER CONNECTED");
+    setText("server-status", "ONLINE");
+    setText("updated", "Metrics received");
+
+    const now = new Date().toLocaleString("id-ID");
+
+    setText("last-update", "Last update: " + now);
+
+  } catch (error) {
+    console.error("Metrics error:", error);
+
+    setConnection(false, "CONNECTION ERROR");
+    setText("server-status", "ERROR");
+    setText("updated", error.message);
+  } finally {
+    updating = false;
+  }
+}
+
+// Initial refresh.
 update();
-setInterval(update,3000);
-window.addEventListener("resize",renderCharts);
+
+// Prevent overlapping requests.
+setInterval(update, REFRESH_INTERVAL);
+
+// Redraw charts when screen dimensions change.
+let resizeTimer;
+
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+
+  resizeTimer = setTimeout(renderCharts, 150);
+});
 </script>
+
 </body>
 </html>
