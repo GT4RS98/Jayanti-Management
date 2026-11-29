@@ -1,12 +1,187 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jayanti Network Control Center</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jayanti Network Control Center</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1120;color:#e5edf8;font-family:Arial,sans-serif;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+h1{font-size:23px;margin:0}
+.sub{color:#8293aa;font-size:12px;margin-top:7px}
+.status{padding:8px 13px;border-radius:20px;background:#123c30;color:#55e6a5;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card{background:#151f32;border:1px solid #25334a;border-radius:14px;padding:18px}
+.label{color:#91a2bb;font-size:13px}
+.value{font-size:29px;font-weight:bold;margin:13px 0 8px}
+.detail{color:#8293aa;font-size:12px}
+.section{margin:27px 0 13px;font-size:16px}
+.branch{display:flex;justify-content:space-between;align-items:center}
+.online{color:#55e6a5}
+.offline{color:#ff7474}
+footer{color:#71829b;font-size:11px;margin-top:25px}
+</style>
 </head>
 <body>
-    <h1>Jayanti Network Control Center</h1>
-    <p>Website berhasil dijalankan!</p>
+<header>
+ <div>
+  <h1>Jayanti Network Control Center</h1>
+  <div class="sub">SERVER MONITORING SYSTEM</div>
+ </div>
+ <div class="status" id="connection">MENGHUBUNGKAN...</div>
+</header>
+
+<div class="grid">
+ <div class="card">
+  <div class="label">CPU Usage</div>
+  <div class="value" id="cpu">--%</div>
+  <div class="detail">Processor utilization</div>
+ </div>
+ <div class="card">
+  <div class="label">CPU Temperature</div>
+  <div class="value" id="temp">-- °C</div>
+  <div class="detail">Processor temperature</div>
+ </div>
+ <div class="card">
+  <div class="label">CPU Power</div>
+  <div class="value" id="power">-- W</div>
+  <div class="detail">Processor power</div>
+ </div>
+ <div class="card">
+  <div class="label">RAM Usage</div>
+  <div class="value" id="ram">--%</div>
+  <div class="detail" id="ramdetail">Memory utilization</div>
+ </div>
+ <div class="card">
+  <div class="label">Storage Usage</div>
+  <div class="value" id="storage">--%</div>
+  <div class="detail" id="storagedetail">Disk utilization</div>
+ </div>
+ <div class="card">
+  <div class="label">Network Download</div>
+  <div class="value" id="download">--</div>
+  <div class="detail">Received</div>
+ </div>
+ <div class="card">
+  <div class="label">Network Upload</div>
+  <div class="value" id="upload">--</div>
+  <div class="detail">Sent</div>
+ </div>
+</div>
+
+<h2 class="section">Branch Connectivity</h2>
+<div class="grid">
+ <div class="card">
+  <div class="branch">
+   <strong>Jati Padang</strong>
+   <strong id="jati-status">CHECKING</strong>
+  </div>
+  <div class="detail" id="jati-latency">Latency: --</div>
+ </div>
+</div>
+
+<footer>
+ Last update: <span id="updated">--</span>
+ <br>Jayanti Network Control Center
+</footer>
+
+<script>
+const getLast = (obj) => {
+ if (!obj || !obj.data || !obj.data.length) return null;
+ return obj.data[obj.data.length - 1];
+};
+
+const getValue = (obj, key) => {
+ const row = getLast(obj);
+ if (!row) return null;
+ const index = obj.labels.indexOf(key);
+ return index < 0 ? null : Number(row[index]);
+};
+
+const fmt = (v, digits=1) =>
+ v === null || !Number.isFinite(v) ? "--" : v.toFixed(digits);
+
+async function updateDashboard() {
+ const status = document.getElementById("connection");
+ try {
+  const response = await fetch("/api/metrics", {
+   cache: "no-store"
+  });
+  if (!response.ok) throw new Error("HTTP " + response.status);
+  const d = await response.json();
+
+  // CPU: user + system + nice + irq + softirq + iowait
+  const cpu = getLast(d.cpu);
+  let cpuUsage = null;
+  if (cpu) {
+   const labels = d.cpu.labels;
+   const keys = ["user","system","nice","irq","softirq","iowait"];
+   cpuUsage = keys.reduce((sum,key) => {
+    const i = labels.indexOf(key);
+    return sum + (i >= 0 ? Number(cpu[i]) : 0);
+   },0);
+  }
+  document.getElementById("cpu").textContent =
+   fmt(cpuUsage) + "%";
+
+  document.getElementById("temp").textContent =
+   fmt(getValue(d.cpu_temp,"input")) + " °C";
+
+  document.getElementById("power").textContent =
+   fmt(getValue(d.cpu_power,"power")) + " W";
+
+  const ramUsed = getValue(d.ram,"used");
+  const ramFree = getValue(d.ram,"free");
+  const ramCached = getValue(d.ram,"cached") || 0;
+  const ramBuffers = getValue(d.ram,"buffers") || 0;
+  const ramTotal = ramUsed + ramFree + ramCached + ramBuffers;
+  const ramPercent = ramTotal > 0 ? ramUsed / ramTotal * 100 : null;
+  document.getElementById("ram").textContent =
+   fmt(ramPercent) + "%";
+  document.getElementById("ramdetail").textContent =
+   fmt(ramUsed/1024) + " GB used";
+
+  const diskUsed = getValue(d.storage,"used");
+  const diskAvail = getValue(d.storage,"avail");
+  const diskReserved = getValue(d.storage,"reserved for root") || 0;
+  const diskTotal = diskUsed + diskAvail + diskReserved;
+  const diskPercent = diskTotal > 0 ? diskUsed/diskTotal*100 : null;
+  document.getElementById("storage").textContent =
+   fmt(diskPercent) + "%";
+  document.getElementById("storagedetail").textContent =
+   fmt(diskUsed) + " GB used";
+
+  document.getElementById("download").textContent =
+   fmt(getValue(d.network,"received")) ;
+  document.getElementById("upload").textContent =
+   fmt(getValue(d.network,"sent"));
+
+  const jati = d.branches?.jati_padang;
+  const jatiStatus = document.getElementById("jati-status");
+  if (jati) {
+   jatiStatus.textContent = jati.online ? "ONLINE" : "OFFLINE";
+   jatiStatus.className = jati.online ? "online" : "offline";
+   document.getElementById("jati-latency").textContent =
+    "Latency: " + fmt(jati.latency_ms) + " ms";
+  }
+
+  status.textContent = "SERVER ONLINE";
+  status.style.background = "#123c30";
+  status.style.color = "#55e6a5";
+  document.getElementById("updated").textContent =
+   new Date().toLocaleString("id-ID");
+ } catch (err) {
+  status.textContent = "CONNECTION ERROR";
+  status.style.background = "#4a2028";
+  status.style.color = "#ff9292";
+  console.error(err);
+ }
+}
+
+updateDashboard();
+setInterval(updateDashboard,3000);
+</script>
 </body>
 </html>
