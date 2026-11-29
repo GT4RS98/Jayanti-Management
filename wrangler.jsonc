@@ -1,14 +1,16 @@
-
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "jayanti-management",
   "main": "worker.js",
   "compatibility_date": "2026-11-29",
+
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
   },
+
   "vpc_services": [
     {
       "binding": "JAYANTI_NGINX",
