@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gita-PC - Jagoan Komputer Kamu!</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Define custom CSS variables for consistent theming */
+        :root {
+            --color-dark-bg: #0A0A0F; /* Deep dark background */
+            --color-darker-card: #1E1E26; /* Slightly lighter for card backgrounds */
+            --color-card-bg: #2B2B38; /* For main content sections, distinct from background */
+            --color-accent-blue: #6A6AFF; /* A brighter, more vibrant blue/indigo */
+            --color-accent-purple: #A767F7; /* A vibrant purple for glow */
+            --color-text-light: #F0F0F5; /* Very light text for headings */
+            --color-text-medium: #C0C0C8; /* Medium light text for paragraphs */
+            --color-border: #404050; /* Subtle border color */
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: var(--color-dark-bg);
+            color: var(--color-text-light);
+            line-height: 1.7; /* More generous line height */
+            margin: 0;
+            padding-top: 5rem; /* Compensation for fixed header */
+            overflow-x: hidden; /* Prevent horizontal scrolling */
+            /* Removed scroll-behavior: smooth; to implement custom easing */
+            position: relative; /* For pseudo-element background */
+        }
+
+        /* Subtle animated background gradient */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-dark-bg) 0%, rgba(var(--color-accent-blue), 0.05) 30%, rgba(var(--color-accent-purple), 0.05) 70%, var(--color-dark-bg) 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            z-index: -1; /* Place behind content */
+            opacity: 0.8; /* Subtle transparency */
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Loading Screen Styles */
+        #loadingScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-dark-bg); /* Match body background */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10001; /* Highest z-index to cover everything */
+            opacity: 1;
+            transition: opacity 0.8s ease-out; /* Fade out transition */
+        }
+
+        #loadingScreen.fade-out {
+            opacity: 0;
+            pointer-events: none; /* Make it unclickable after fading out */
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid rgba(255, 255, 255, 0.2);
+            border-top: 6px solid var(--color-accent-blue);
+            border-radius: 50%;
+            animation: spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(106, 106, 255, 0.7); /* Blue glow */
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: var(--color-text-light);
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-shadow: 0 0 10px rgba(167, 103, 247, 0.5); /* Purple glow for text */
+            animation: pulseText 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseText {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+
+        /* Inner content wrapper to keep text readable width, but section background is full-width */
+        .inner-content-wrapper {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        /* Custom styles for separator dots */
+        .separator-dots {
+            border: none;
+            border-top: 1px dotted var(--color-border);
+            height: 1px;
+            margin: 3rem auto; /* Larger margin */
+            width: 80%; /* Maintain some width for dots */
+            max-width: 600px;
+        }
+        /* Style for images with purple glow */
+        .image-glow {
+            border-radius: 0.75rem; /* Maintain rounded corners */
+            box-shadow: 0 0 20px 8px rgba(167, 103, 247, 0.5), /* Purple glow */
+                        0 0 30px 10px rgba(106, 106, 255, 0.3); /* Blue secondary glow */
+            transition: box-shadow 0.4s ease-in-out, transform 0.3s ease-in-out;
+        }
+        .image-glow:hover {
+            /* New box-shadow effect: ice blue to deep blue and purple glow */
+            box-shadow: 
+                0 0 25px 10px rgba(173, 216, 230, 0.8), /* Light blue (ice blue) */
+                0 0 40px 15px rgba(0, 0, 139, 0.6),    /* Dark blue */
+                0 0 60px 20px rgba(128, 0, 128, 0.5);   /* Purple */
+            transform: scale(1.02); /* Slight zoom on hover */
+        }
+        /* Style for the cover section */
+        .cover-section {
+            background-color: var(--color-darker-card); /* Darker background for cover */
+            padding: 4rem 1.5rem; /* Larger padding */
+            text-align: center;
+            border-radius: 1.5rem; /* More rounded corners */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4); /* Darker shadow */
+            margin-top: 3rem;
+            border: 1px solid rgba(106, 106, 255, 0.2); /* Thin futuristic border (blue accent) */
+        }
+
+        /* Styling for form elements */
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            background-color: var(--color-darker-card); /* Dark input background */
+            color: var(--color-text-light); /* Light text for input */
+            border: 1px solid var(--color-border);
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem; /* More rounded */
+            margin-top: 0.5rem;
+            margin-bottom: 1.25rem;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .contact-form input[type="text"]:focus,
+        .contact-form input[type="email"]:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--color-accent-blue);
+            box-shadow: 0 0 0 3px rgba(106, 106, 255, 0.4); /* Focus with blue glow */
+        }
+        .contact-form textarea {
+            min-height: 120px; /* Taller */
+            resize: vertical;
+        }
+        .contact-form label {
+            display: block;
+            font-weight: 600; /* Bolder */
+            color: var(--color-text-medium);
+            margin-bottom: 0.25rem;
+        }
+        .contact-form button {
+            background-color: var(--color-accent-blue); /* Blue accent */
+            color: #ffffff;
+            padding: 0.8rem 2rem; /* Larger padding */
+            border-radius: 0.75rem; /* More rounded */
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out, box-shadow 0.2s ease-in-out;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            position: relative; /* For ripple effect */
+            overflow: hidden; /* For ripple effect */
+            z-index: 1;
+        }
+        .contact-form button:hover {
+            background-color: #4f46e5; /* Darker blue on hover */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+        }
+        /* Ripple effect for buttons */
+        .contact-form button .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.7);
+            animation: ripple-animation 0.6s linear;
+            transform: scale(0);
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        /* WhatsApp button specific hover effect */
+        .whatsapp-button:hover {
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.7); /* Green glow for WhatsApp */
+        }
+
+
+        /* Footer specific styling */
+        footer {
+            background-color: var(--color-darker-card); /* Darker gray for footer */
+            color: var(--color-text-medium);
+            border-top: 1px solid var(--color-border); /* Top border */
+        }
+        footer a {
+            color: var(--color-accent-blue);
+            transition: color 0.3s ease-in-out;
+        }
+        footer a:hover {
+            color: var(--color-accent-purple); /* Purple on hover for social media */
+        }
+
+        /* --- Scroll Reveal Animation --- */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(50px) scale(0.95); /* Start from bottom, slightly smaller */
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal-item.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1); /* End at original position and scale */
+        }
+
+        /* --- Card Hover Effect (for service and gallery cards) --- */
+        .animated-card {
+            background-color: var(--color-card-bg); /* Card background */
+            border-radius: 1.25rem; /* More rounded corners */
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out, background-color 0.3s ease-in-out;
+            border: 1px solid rgba(64, 64, 80, 0.5); /* Initial subtle border */
+        }
+        .animated-card:hover {
+            transform: translateY(-8px) scale(1.01) rotateZ(0.5deg); /* Slightly raise, enlarge, and rotate */
+            box-shadow: 0 12px 25px rgba(0,0,0,0.5), 0 0 30px 10px rgba(167, 103, 247, 0.4); /* Stronger shadow with purple glow */
+            border-color: var(--color-accent-blue); /* Border changes color on hover */
+            background-color: #353545; /* Slightly lighter background on hover */
+        }
+
+        /* --- Navbar Hover Effect (for desktop) --- */
+        .main-nav a {
+            position: relative;
+            padding-bottom: 0.25rem; /* Space for underline */
+        }
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--color-accent-blue);
+            transition: width 0.3s ease-out;
+        }
+        .main-nav a:hover::after,
+        .main-nav a.active::after { /* Optional: highlight active link */
+            width: 100%;
+        }
+
+        /* Navbar Shrink Effect */
+        header {
+            transition: padding 0.3s ease-in-out, background-color 0.3s ease-in-out, height 0.3s ease-in-out;
+            height: auto; /* Default height */
+        }
+
+        header.shrunk {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            background-color: rgba(30, 30, 38, 0.9); /* Slightly more transparent when shrunk */
+            backdrop-filter: blur(5px); /* Frosted glass effect */
+        }
+
+        header.shrunk .flex.items-center.space-x-2 img {
+            width: 40px; /* Smaller logo */
+            height: 40px;
+            transition: width 0.3s ease-in-out, height 0.3s ease-in-out;
+        }
+
+        header.shrunk .flex.items-center.space-x-2 h1 {
+            font-size: 1.75rem; /* Smaller title */
+            transition: font-size 0.3s ease-in-out;
+        }
+
+        header.shrunk .main-nav ul li a {
+            font-size: 0.95rem; /* Smaller navigation links */
+            padding-bottom: 0.15rem;
+            transition: font-size 0.3s ease-in-out, padding-bottom 0.3s ease-in-out;
+        }
+
+        /* Hamburger menu specific styles for mobile */
+        .hamburger-menu {
+            display: none; /* Hidden by default on desktop */
+            flex-direction: column;
+            justify-content: space-around;
+            width: 2rem;
+            height: 2rem;
+            cursor: pointer;
+            z-index: 100; /* Above header content */
+        }
+
+        .hamburger-menu span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: var(--color-text-light); /* Light color for dark theme */
+            border-radius: 2px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .mobile-nav-links {
+            display: flex; /* Always flex for layout */
+            flex-direction: column;
+            background-color: var(--color-darker-card); /* Darker background for menu */
+            position: fixed;
+            top: 0; /* Align with top */
+            right: -100%; /* Start off-screen */
+            width: 75%; /* Adjust width as needed */
+            max-width: 300px;
+            height: 100vh;
+            padding-top: 5rem; /* Space for header */
+            box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+            transition: right 0.3s ease-in-out;
+            z-index: 99; /* Below pop-up, above main content */
+            overflow-y: auto; /* Allow scrolling if menu content is long */
+            visibility: hidden; /* Hide until active for better transition */
+        }
+
+        .mobile-nav-links.active {
+            right: 0; /* Slide into view */
+            visibility: visible;
+        }
+
+        .mobile-nav-links a {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--color-border); /* Separator for links */
+            color: var(--color-text-light); /* Light text */
+            font-size: 1.125rem; /* text-lg */
+            font-weight: 500;
+            transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+        }
+
+        .mobile-nav-links a:hover {
+            background-color: #4a4a5c; /* Darker gray on hover */
+            color: var(--color-accent-blue);
+        }
+
+        /* Hamburger animation */
+        .hamburger-menu.open span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+        .hamburger-menu.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger-menu.open span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+        /* Floating Elements */
+        .floating-elements-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1; /* Behind content, above main background */
+        }
+
+        .floating-shape {
+            position: absolute; /* Changed to absolute to be relative to its container */
+            background-color: rgba(106, 106, 255, 0.1); /* Subtle blue */
+            border-radius: 50%; /* Circles */
+            pointer-events: none; /* Don't block clicks */
+            animation: float-animation linear infinite;
+            filter: blur(1px); /* Soften the look */
+        }
+
+        .shape-1 {
+            width: 30px;
+            height: 30px;
+            top: 10%;
+            left: 5%;
+            animation-duration: 25s;
+            animation-delay: 0s;
+            background-color: rgba(167, 103, 247, 0.15); /* Subtle purple */
+        }
+        .shape-2 {
+            width: 40px;
+            height: 40px;
+            top: 50%;
+            right: 10%;
+            animation-duration: 30s;
+            animation-delay: 5s;
+            background-color: rgba(106, 106, 255, 0.1); /* Subtle blue */
+            border-radius: 30%; /* Slightly different shape */
+        }
+        .shape-3 {
+            width: 25px;
+            height: 25px;
+            bottom: 20%;
+            left: 20%;
+            animation-duration: 20s;
+            animation-delay: 10s;
+            background-color: rgba(240, 240, 245, 0.08); /* Subtle light */
+        }
+        .shape-4 {
+            width: 35px;
+            height: 35px;
+            top: 30%;
+            left: 70%;
+            animation-duration: 28s;
+            animation-delay: 2s;
+            background-color: rgba(167, 103, 247, 0.1);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; /* Organic shape */
+        }
+        .shape-5 {
+            width: 20px;
+            height: 20px;
+            bottom: 5%;
+            right: 25%;
+            animation-duration: 22s;
+            animation-delay: 7s;
+            background-color: rgba(106, 106, 255, 0.15);
+        }
+
+        @keyframes float-animation {
+            0%, 100% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0.7;
+            }
+            25% {
+                transform: translateY(-15px) translateX(10px) scale(1.05);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(0px) translateX(-15px) scale(0.95);
+                opacity: 0.6;
+            }
+            75% {
+                transform: translateY(10px) translateX(10px) scale(1.03);
+                opacity: 0.8;
+            }
+        }
+
+        /* Cursor Trail Styles (Desktop Only) */
+        .cursor-trail-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background-color: rgba(106, 106, 255, 0.7); /* Blue accent with transparency */
+            border-radius: 50%;
+            pointer-events: none; /* Crucial: allows clicks to pass through */
+            opacity: 0; /* Start invisible */
+            transform: scale(0); /* Start very small */
+            transition: transform 0.4s ease-out, opacity 0.4s ease-out; /* Smooth fade/scale */
+            z-index: 9999; /* High z-index to be visible above most content */
+        }
+
+        /* Media queries for responsiveness */
+        @media (max-width: 768px) {
+            .hamburger-menu {
+                display: flex; /* Show hamburger on mobile */
+            }
+            .main-nav {
+                display: none; /* Hide regular nav on mobile */
+            }
+            /* Adjust logo and hamburger position for mobile header */
+            header > .inner-content-wrapper {
+                justify-content: space-between;
+            }
+            /* Hide floating shapes and cursor trail on smaller screens if they become too distracting */
+            .floating-shape, .cursor-trail-dot {
+                display: none;
+            }
+        }
+        @media (min-width: 769px) {
+            .mobile-nav-links {
+                display: none !important; /* Ensure hidden on desktop */
+            }
+            .hamburger-menu {
+                display: none !important; /* Ensure hidden on desktop */
+            }
+            .main-nav {
+                display: block !important; /* Ensure visible on desktop */
+            }
+            /* Ensure cursor trail elements are visible on desktop */
+            .cursor-trail-dot {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Loading...</p>
+    </div>
+
+    <!-- Floating Elements Container -->
+    <div class="floating-elements-container">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+        <div class="floating-shape shape-5"></div>
+    </div>
+
+    <!-- Header Section (Fixed Navbar) -->
+    <header class="fixed top-0 left-0 w-full bg-darker-card shadow-lg py-4 z-50">
+        <div class="inner-content-wrapper flex items-center justify-between">
+            <!-- Site Logo & Title -->
+            <div class="flex items-center space-x-2">
+                <img src="https://placehold.co/63x63/6A6AFF/ffffff?text=GP" alt="Gita-PC Logo" class="rounded-full image-glow">
+                <h1 class="text-3xl font-extrabold text-white">Gita-PC</h1>
+            </div>
+
+            <!-- Main Navigation (Desktop) -->
+            <nav class="main-nav hidden md:block">
+                <ul class="flex space-x-6 text-lg font-medium">
+                    <li><a href="#beranda" class="text-gray-300 hover:text-accent-blue transition duration-300">Beranda</a></li>
+                    <li><a href="#layanan" class="text-gray-300 hover:text-accent-blue transition duration-300">Layanan Kita</a></li>
+                    <li><a href="#artikel" class="text-gray-300 hover:text-accent-blue transition duration-300">Baca-baca Yuk</a></li>
+                    <li><a href="#kontak" class="text-gray-300 hover:text-accent-blue transition duration-300">Hubungi Kita</a></li>
+                </ul>
+            </nav>
+
+            <!-- Hamburger Menu (Mobile) -->
+            <div id="hamburgerButton" class="hamburger-menu md:hidden">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Menu (Slides in from right) -->
+    <div id="mobileNavMenu" class="mobile-nav-links md:hidden">
+        <a href="#beranda" class="block" onclick="hideMobileMenu()">Beranda</a>
+        <a href="#layanan" class="block" onclick="hideMobileMenu()">Layanan Kita</a>
+        <a href="#artikel" class="block" onclick="hideMobileMenu()">Baca-baca Yuk</a>
+        <a href="#kontak" class="block" onclick="hideMobileMenu()">Hubungi Kita</a>
+    </div>
+
+    <!-- Separator -->
+    <hr class="separator-dots">
+
+    <main>
+        <!-- Beranda Section -->
+        <section id="beranda" class="py-8 bg-card-bg shadow-xl mb-12 animated-card reveal-item">
+            <div class="inner-content-wrapper">
+                <!-- Cerita Singkat Kita -->
+                <div class="flex flex-col md:flex-row items-start md:space-x-8">
+                    <figure class="md:w-1/2 flex-shrink-0">
+                        <img src="https://gitapc.wordpress.com/wp-content/uploads/2025/06/f244f1c0-642e-4234-94c1-b13ef5189715_20250518_220814_0000-1.jpg" alt="Gita-PC Services" class="image-glow w-full h-auto" loading="lazy">
+                    </figure>
+                    <div class="md:w-1/2 mt-6 md:mt-0 text-text-light">
+                        <!-- Konten ucapan selamat datang yang baru -->
+                        <h2 class="text-4xl md:text-5xl font-extrabold text-accent-blue mb-6 reveal-item" data-delay="400">Halo, Selamat Datang di Gita-PC!</h2>
+                        <div class="flex flex-wrap justify-center items-center text-text-light">
+                            <div class="w-full px-0"> <!-- Removed lg:w-3/4 as it's already in a half-width container -->
+                                <p class="text-lg mb-6 leading-relaxed reveal-item" data-delay="600">Kita siap banget nih bantu kamu wujudin komputer impian, mau buat gaming gahar, kerjaan kantor lancar, atau buat dipake santai sehari-hari. Pokoknya sesuai banget sama yang kamu butuhin!</p>
+                                <p class="text-lg leading-relaxed">
+                                    <span class="font-semibold block md:inline text-text-medium reveal-item" data-delay="800">Teknisi kita udah jago dan profesional banget.</span>
+                                    <span class="font-semibold block md:inline text-text-medium reveal-item" data-delay="900">Pake komponen berkualitas yang bergaransi resmi.</span>
+                                    <span class="font-semibold block md:inline text-text-medium reveal-item" data-delay="1000">Harga? Dijamin kompetitif dan transparan deh.</span>
+                                    <span class="font-semibold block md:inline text-text-medium reveal-item" data-delay="1100">Pelayanan super cepat dan ramah, bikin kamu betah.</span>
+                                    <span class="font-semibold block md:inline text-text-medium reveal-item" data-delay="1200">Plus, ada garansi jasa 3 Bulan juga, aman!</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End inner-content-wrapper -->
+        </section>
+
+        <!-- Separator untuk Layanan -->
+        <hr class="separator-dots my-16">
+
+        <!-- Layanan Kita Section -->
+        <section id="layanan" class="py-8 bg-card-bg shadow-xl mb-12 animated-card reveal-item">
+            <div class="inner-content-wrapper">
+                <!-- Layanan Rakit PC Custom -->
+                <div class="flex flex-col md:flex-row items-start justify-center gap-10 mb-12 bg-darker-card p-6 rounded-2xl shadow-lg border border-border reveal-item">
+                    <div class="md:w-1/2 flex flex-col justify-start text-text-light">
+                        <h2 class="text-4xl md:text-5xl font-extrabold text-accent-blue mb-4 reveal-item" data-delay="0">Yuk, Rakit PC Impian Kamu!</h2>
+                        <p class="text-lg leading-relaxed mb-6 reveal-item" data-delay="100">Butuh komputer yang bener-bener pas sama kebutuhan kamu? Tenang, kita ada layanan rakit PC custom yang emang dirancang khusus buat kamu, mau itu buat gaming, kerjaan, atau sekadar buat sehari-hari. Tim kita siap banget bantu kamu wujudin komputer impian dengan kualitas paling top dan harga yang nggak bikin kantong bolong!</p>
+                        <!-- Tombol Mulai Chat (diarahkan ke WhatsApp) -->
+                        <a href="https://wa.me/6281392872039?text=Halo%20Gita-PC%2C%20saya%20tertarik%20dengan%20layanan%20rakit%20PC%20custom%20kalian!" target="_blank" class="inline-block bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg text-lg transition duration-300 ease-in-out transform hover:scale-105 shadow-lg whatsapp-button reveal-item" data-delay="200">
+                            Mulai Chat <i class="fab fa-whatsapp ml-2"></i>
+                        </a>
+                    </div>
+                    <div class="md:w-1/2 flex flex-col items-center">
+                        <figure class="w-full max-w-md mb-6 rounded-lg overflow-hidden shadow-md reveal-item" data-delay="300">
+                            <img src="https://gitapc.wordpress.com/wp-content/uploads/2025/06/img-20250414-wa00175046138398292080107.jpg?w=1024" alt="Rakit PC Custom" class="image-glow w-full h-auto object-cover rounded-lg" loading="lazy">
+                        </figure>
+                        <!-- YouTube Embed -->
+                        <div class="relative w-full max-w-md overflow-hidden rounded-lg shadow-md reveal-item" data-delay="400">
+                            <iframe class="absolute top-0 left-0 w-full h-full rounded-lg"
+                                    src="https://www.youtube.com/embed/SRiV0RgHWI0"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen
+                                    loading="lazy"> <!-- Added loading="lazy" for iframe -->
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Layanan Kita -->
+                <div class="bg-darker-card p-8 rounded-2xl shadow-lg mb-12 border border-border reveal-item">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-8 text-center reveal-item" data-delay="0">Ini Dia Layanan Andalan Kita!</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Kartu 1: Rakit PC Custom -->
+                        <div class="animated-card p-6 flex flex-col items-center text-center reveal-item" data-delay="100">
+                            <figure class="w-full h-48 mb-4 overflow-hidden rounded-lg">
+                                <img src="https://gitapc.wordpress.com/wp-content/uploads/2025/06/s9-u05-18a-install-cpu-cooling-original-rwd7543144462979646192.jpg?w=720" alt="Rakit PC Custom" class="image-glow w-full h-full object-cover" loading="lazy">
+                            </figure>
+                            <h3 class="text-xl font-bold text-white mb-2">Rakit PC Custom</h3>
+                            <p class="text-sm font-semibold text-accent-blue mb-2">Mulai Dari 5 Jutaan Aja!</p>
+                            <p class="text-gray-300">Bikin PC sesuai kebutuhan gaming atau kerja kamu dengan konfigurasi terbaik dari kita.</p>
+                        </div>
+                        <!-- Kartu 2: Instalasi OS -->
+                        <div class="animated-card p-6 flex flex-col items-center text-center reveal-item" data-delay="200">
+                            <figure class="w-full h-48 mb-4 overflow-hidden rounded-lg">
+                                <img src="https://gitapc.wordpress.com/wp-content/uploads/2025/06/win_cml_start_dark_16x9_en-us5149804482233900544.png?w=1024" alt="Instalasi OS" class="image-glow w-full h-full object-cover" loading="lazy">
+                            </figure>
+                            <h3 class="text-xl font-bold text-white mb-2">Instalasi OS</h3>
+                            <p class="text-sm font-semibold text-accent-blue mb-2">Cuma Rp 80.000!</p>
+                            <p class="text-gray-300">Pasang Windows 7, 8, atau 10 di komputer kamu dengan settingan paling optimal.</p>
+                        </div>
+                        <!-- Kartu 3: Cleaning Komputer -->
+                        <div class="animated-card p-6 flex flex-col items-center text-center reveal-item" data-delay="300">
+                            <figure class="w-full h-48 mb-4 overflow-hidden rounded-lg">
+                                <img src="https://gitapc.wordpress.com/wp-content/uploads/2025/06/bg9jyww6ly8vchvibglzagvycy8ynja4ndmvmjaymzazmdyxnte3lw1haw4uy3jvchblzf8xnjc4mdkwnjq1lmpwzw1486396676237190912.jpg?w=720" alt="Cleaning Komputer" class="image-glow w-full h-full object-cover" loading="lazy">
+                            </figure>
+                            <h3 class="text-xl font-bold text-white mb-2">Cleaning Komputer</h3>
+                            <p class="text-sm font-semibold text-accent-blue mb-2">Mulai Rp 50.000-150.000</p>
+                            <p class="text-gray-300">Bersihin dan rawat komputer kamu biar tetep ngebut dan awet terus.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paket Layanan Komputer -->
+                <div class="bg-darker-card p-8 rounded-2xl shadow-lg border border-border reveal-item" data-delay="400">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-accent-blue mb-4 text-center"><strong>Cek Juga Paket Layanan Komputer Kita!</strong></h2>
+                    <p class="text-center text-gray-300">Detail paket layanan yang lebih komplit bakal segera hadir, ditunggu ya!</p>
+                </div>
+            </div> <!-- End inner-content-wrapper -->
+        </section>
+
+        <!-- Separator untuk Artikel -->
+        <hr class="separator-dots my-16">
+
+        <!-- Artikel Section -->
+        <section id="artikel" class="py-8 bg-card-bg shadow-xl mb-12 animated-card reveal-item">
+            <div class="inner-content-wrapper">
+                <!-- Hero section for Article -->
+                <div class="flex flex-col md:flex-row items-center justify-center gap-10 mb-12 bg-darker-card p-6 rounded-2xl shadow-lg border border-border reveal-item">
+                    <div class="md:w-1/2 flex flex-col justify-center text-center md:text-left text-text-light">
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-accent-blue mb-4 reveal-item" data-delay="0">Tips Keren Buat Rakit Komputer Sendiri!</h2>
+                        <p class="text-lg leading-relaxed reveal-item" data-delay="100">Mau coba rakit komputer sendiri biar hasilnya maksimal? Kamu perlu banget paham komponen utamanya kayak CPU, RAM, sama kartu grafis. Kalau udah pilih yang pas dan ngikutin langkah-langkah instalasi yang bener, dijamin deh PC kamu bakal sesuai banget buat gaming, kerjaan, atau dipake santai. Jangan lupa juga riset soal kompatibilitas dan gimana upgrade di masa depan, biar komputer kamu tetep canggih dan nggak ketinggalan zaman!</p>
+                    </div>
+                    <div class="md:w-1/2 flex justify-center">
+                        <figure class="w-full max-w-md rounded-lg overflow-hidden shadow-md reveal-item" data-delay="200">
+                            <img src="https://gitapc.wordpress.com/wp-content/uploads/2025/06/jb-bardoles-desk-setup-023497215403821397006.jpg?w=1024" alt="Tips Merakit Komputer" class="image-glow w-full h-auto" loading="lazy">
+                        </figure>
+                    </div>
+                </div>
+                <!-- Kamu bisa tambahin artikel atau konten lain di sini! -->
+            </div> <!-- End inner-content-wrapper -->
+        </section>
+
+        <!-- Separator untuk Kontak -->
+        <hr class="separator-dots my-16">
+
+        <!-- Kontak Section -->
+        <section id="kontak" class="py-8 bg-card-bg shadow-xl mb-12 animated-card reveal-item">
+            <div class="inner-content-wrapper">
+                <!-- Hero section for contact -->
+                <div class="flex flex-col md:flex-row items-center justify-center gap-10 mb-12 bg-darker-card p-6 rounded-2xl shadow-lg border border-border reveal-item">
+                    <div class="md:w-1/2 flex flex-col justify-center text-center md:text-left text-text-light">
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-accent-blue mb-4 reveal-item" data-delay="0">Yuk, Ngobrol Sama Gita PC Buat Solusi Komputer Kamu!</h2>
+                        <p class="text-lg leading-relaxed reveal-item" data-delay="100">Gita PC itu nyediain layanan super lengkap buat semua kebutuhan komputer kamu, mulai dari perawatan, upgrade, sampai konsultasi gratis juga ada! Langsung aja kontak kita buat info lebih lanjut dan wujudin PC impian kamu bareng kita.</p>
+                    </div>
+                    <div class="md:w-1/2 flex justify-center">
+                        <figure class="w-full max-w-md rounded-lg overflow-hidden shadow-md reveal-item" data-delay="200">
+                            <img src="https://gitapc.wordpress.com/wp-content/uploads/2025/06/upscalemedia-transformed6992544305990167119.png?w=1024" alt="Hubungi Kita" class="image-glow w-full h-auto object-cover rounded-lg" loading="lazy">
+                        </figure>
+                    </div>
+                </div>
+
+                <!-- Contact Form Section -->
+                <div class="bg-darker-card p-8 rounded-2xl shadow-lg flex flex-col items-center max-w-2xl mx-auto border border-border reveal-item">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 text-center reveal-item" data-delay="0">Langsung Saja Hubungi Kita!</h2>
+                    <p class="text-center text-accent-blue font-semibold text-lg mb-6 reveal-item" data-delay="100">clustervirgo4@gmail.com</p>
+
+                    <form class="contact-form w-full" onsubmit="sendToWhatsApp(event)">
+                        <div class="mb-4 reveal-item" data-delay="200">
+                            <label for="name" class="block text-text-medium text-sm font-bold mb-2">Nama Kamu</label>
+                            <input type="text" id="name" name="name" placeholder="Siapa nama kamu?" class="shadow appearance-none border rounded w-full py-2 px-3 leading-tight focus:outline-none focus:shadow-outline">
+                        </div>
+                        <div class="mb-4 reveal-item" data-delay="300">
+                            <label for="email" class="block text-text-medium text-sm font-bold mb-2">Email Kamu <span class="text-red-400">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="email@contoh.com" required class="shadow appearance-none border rounded w-full py-2 px-3 leading-tight focus:outline-none focus:shadow-outline">
+                        </div>
+                        <div class="mb-6 reveal-item" data-delay="400">
+                            <label for="message" class="block text-text-medium text-sm font-bold mb-2">Pesan Kamu</label>
+                            <textarea id="message" name="message" placeholder="Tulis pesan kamu di sini ya..." class="shadow appearance-none border rounded w-full py-2 px-3 leading-tight focus:outline-none focus:shadow-outline"></textarea>
+                        </div>
+                        <div class="flex items-center justify-start reveal-item" data-delay="500">
+                            <button type="submit" class="bg-accent-blue hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300">
+                                Kirim Pesan
+                            </button>
+                        </div>
+                        <div id="formStatusMessage" class="mt-4 text-center text-sm font-semibold text-green-400 hidden reveal-item" data-delay="600">
+                            <!-- Pesan status akan muncul di sini -->
+                        </div>
+                    </form>
+                </div>
+            </div> <!-- End inner-content-wrapper -->
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="py-12 text-text-medium reveal-item">
+        <div class="inner-content-wrapper grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <!-- About Section -->
+            <div class="reveal-item" data-delay="0">
+                <h3 class="text-2xl font-bold mb-4 text-white">Gita-PC</h3>
+                <p class="text-gray-400">Jagoan kamu buat upgrade, cleaning, dan instalasi Windows profesional buat PC kesayangan kamu.</p>
+            </div>
+
+            <!-- Quick Links / Social Media -->
+            <div class="reveal-item" data-delay="100">
+                <h3 class="text-2xl font-bold mb-4 text-white">Yuk, Ikuti Kita!</h3>
+                <div class="flex justify-center md:justify-start space-x-6">
+                    <!-- Email link (tetap ke email) -->
+                    <a href="mailto:clustervirgo4@gmail.com" target="_blank" aria-label="Email" class="text-accent-blue hover:text-accent-purple"><i class="fas fa-envelope fa-2x"></i></a>
+                    <!-- Facebook link (diarahkan ke link Facebook yang spesifik) -->
+                    <a href="https://www.facebook.com/share/19PXL6PrjW/" target="_blank" aria-label="Facebook" class="text-accent-blue hover:text-accent-purple"><i class="fab fa-facebook-square fa-2x"></i></a>
+                    <!-- Instagram link (diarahkan ke link Instagram yang spesifik) -->
+                    <a href="https://www.instagram.com/chfzarynsyh98_?igsh=MThzbGJ4cTQ3dWQwcA==" target="_blank" aria-label="Instagram" class="text-accent-blue hover:text-accent-purple"><i class="fab fa-instagram-square fa-2x"></i></a>
+                </div>
+            </div>
+
+            <!-- Location / Google Maps -->
+            <div class="reveal-item" data-delay="200">
+                <h3 class="text-2xl font-bold mb-4 text-white">Di Mana Lokasi Kita?</h3>
+                <p class="text-gray-400 mb-4">Gg. Jenan, RT.4/RW.5, Jati Padang, Ps. Minggu, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12540 </p>
+                <div class="relative w-full h-48 bg-gray-700 rounded-lg overflow-hidden shadow-md border border-border">
+                    <!-- Example Google Maps Embed - Ganti dengan iframe lokasi kamu yang sebenarnya -->
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.581568261973!2d106.8202029147699!3d-6.175110995520977!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5d2c2d2d2d1%3A0x1d2d2d2d2d2d2d2d!2sMonumen%20Nasional!5e0!3m2!1sen!2sid!4v1678912345678!5m2!1sen!2sid"
+                        width="100%"
+                        height="100%"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+        <div class="mt-10 text-center border-t border-gray-700 pt-6 reveal-item" data-delay="300">
+            <p class="text-gray-500">&copy; 2025 Gita-PC. Hak Cipta Dilindungi Undang-Undang.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger menu functionality
+        const hamburgerButton = document.getElementById('hamburgerButton');
+        const mobileNavMenu = document.getElementById('mobileNavMenu');
+        const navLinks = document.querySelectorAll('.main-nav a, .mobile-nav-links a');
+        const sections = document.querySelectorAll('main section');
+        const header = document.querySelector('header');
+        const initialHeaderHeight = header.offsetHeight; // Store initial header height
+
+        hamburgerButton.addEventListener('click', () => {
+            hamburgerButton.classList.toggle('open');
+            mobileNavMenu.classList.toggle('active');
+            document.body.classList.toggle('overflow-hidden'); /* Prevent scrolling when mobile menu is open */
+        });
+
+        function hideMobileMenu() {
+            hamburgerButton.classList.remove('open');
+            mobileNavMenu.classList.remove('active');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Loading Screen Functionality
+        const loadingScreen = document.getElementById('loadingScreen');
+
+        window.addEventListener('load', () => {
+            // Delay for 2 seconds as requested, then fade out
+            setTimeout(() => {
+                loadingScreen.classList.add('fade-out');
+                // Remove the loading screen from DOM after transition
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 800); /* Match CSS opacity transition duration */
+            }, 2000); /* 2000ms = 2 seconds delay for the loading animation */
+        });
+
+
+        // Easing function for smooth scroll (easeInOutCubic)
+        function easeInOutCubic(t) {
+            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        // Smooth scroll for navigation links with custom easing
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (!targetElement) return; // Exit if target element not found
+
+                const startPosition = window.pageYOffset;
+                const headerOffset = header.offsetHeight;
+                const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerOffset - 20; // Add extra padding
+                const distance = targetPosition - startPosition;
+                const duration = 800; // milliseconds
+                let startTime = null;
+
+                function animation(currentTime) {
+                    if (startTime === null) startTime = currentTime;
+                    const timeElapsed = currentTime - startTime;
+                    const progress = Math.min(timeElapsed / duration, 1);
+                    const easedProgress = easeInOutCubic(progress);
+
+                    window.scrollTo(0, startPosition + distance * easedProgress);
+
+                    if (timeElapsed < duration) {
+                        requestAnimationFrame(animation);
+                    } else {
+                        // Ensure it lands precisely on the target
+                        window.scrollTo(0, targetPosition);
+                    }
+                }
+
+                requestAnimationFrame(animation);
+
+                // Close mobile menu if open
+                if (mobileNavMenu.classList.contains('active')) {
+                    hideMobileMenu();
+                }
+            });
+        });
+
+        // Scroll Reveal Animation (Intersection Observer) with Staggered Delay
+        const revealElements = document.querySelectorAll('.reveal-item');
+
+        const observerOptions = {
+            root: null, /* Observing the viewport */
+            rootMargin: '0px',
+            threshold: 0.1 /* Element visible 10% to trigger */
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = parseInt(entry.target.dataset.delay) || 0; // Get delay from data-delay attribute, default to 0
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, delay);
+                    observer.unobserve(entry.target); /* Stop observing after visible */
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // Function to update active navigation link based on scroll position
+        const updateActiveNavLink = () => {
+            const headerHeight = header.offsetHeight;
+            let currentActive = '';
+
+            sections.forEach(section => {
+                // Adjust sectionTop to account for header and some padding
+                const sectionTop = section.offsetTop - headerHeight - 30;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    currentActive = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(currentActive)) {
+                    link.classList.add('active');
+                }
+            });
+        };
+
+        // Function to send form data to WhatsApp
+        function sendToWhatsApp(event) {
+            event.preventDefault(); // Stop default form submission
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            const formStatusMessage = document.getElementById('formStatusMessage');
+            const submitButton = event.target.querySelector('button[type="submit"]');
+
+            // --- NOMOR WHATSAPP ANDA ---
+            const whatsappNumber = "6281392872039"; // Nomor WhatsApp yang sudah diperbarui
+
+            if (!name || !email || !message) {
+                formStatusMessage.textContent = "Ups, semua kolom harus diisi ya!";
+                formStatusMessage.classList.remove('hidden', 'text-green-400');
+                formStatusMessage.classList.add('text-red-400');
+                return;
+            }
+
+            // Show "Sending..." message and disable button
+            formStatusMessage.textContent = "Mengirim pesan...";
+            formStatusMessage.classList.remove('hidden', 'text-red-400');
+            formStatusMessage.classList.add('text-blue-400'); // Use a neutral color for sending
+            submitButton.disabled = true;
+            submitButton.classList.add('opacity-50', 'cursor-not-allowed');
+
+            const fullMessage = `Halo Gita-PC!
+Saya ${name} (${email}) ingin bertanya:
+${message}
+Terima kasih!`;
+
+            // Encode the message for URL
+            const encodedMessage = encodeURIComponent(fullMessage);
+
+            // Construct the WhatsApp URL
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+            // Simulate a delay for "sending" before opening WhatsApp
+            setTimeout(() => {
+                // Open WhatsApp in a new tab/window
+                window.open(whatsappUrl, '_blank');
+
+                // Display success message
+                formStatusMessage.textContent = "Oke, pesanmu udah siap di WhatsApp! Tinggal klik kirim di sana ya!";
+                formStatusMessage.classList.remove('hidden', 'text-blue-400');
+                formStatusMessage.classList.add('text-green-400');
+
+                // Re-enable button
+                submitButton.disabled = false;
+                submitButton.classList.remove('opacity-50', 'cursor-not-allowed');
+
+                // Optional: Clear the form after opening WhatsApp
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('message').value = '';
+            }, 1000); // Simulate 1 second sending time
+        }
+
+        /* --- Navbar Shrink Effect --- */
+        const shrinkThreshold = 80; // Pixels scrolled to trigger shrink
+
+        function handleNavbarShrink() {
+            if (window.pageYOffset > shrinkThreshold) {
+                header.classList.add('shrunk');
+            } else {
+                header.classList.remove('shrunk');
+            }
+            // Dynamically adjust body padding-top based on current header height
+            document.body.style.paddingTop = `${header.offsetHeight}px`;
+        }
+
+        // Add event listeners for navbar shrink
+        window.addEventListener('scroll', handleNavbarShrink);
+        window.addEventListener('load', handleNavbarShrink); // Apply on load
+        window.addEventListener('resize', handleNavbarShrink); // Recalculate on resize
+
+        /* --- Ripple Effect for Buttons --- */
+        document.querySelectorAll('.contact-form button, .whatsapp-button').forEach(button => {
+            button.addEventListener('click', function (e) {
+                const ripple = document.createElement('span');
+                const diameter = Math.max(this.clientWidth, this.clientHeight);
+                const radius = diameter / 2;
+
+                ripple.style.width = ripple.style.height = `${diameter}px`;
+                ripple.style.left = `${e.clientX - this.getBoundingClientRect().left - radius}px`;
+                ripple.style.top = `${e.clientY - this.getBoundingClientRect().top - radius}px`;
+                ripple.classList.add('ripple');
+
+                const existingRipple = this.querySelector('.ripple');
+                if (existingRipple) {
+                    existingRipple.remove(); // Remove previous ripple if exists
+                }
+                this.appendChild(ripple);
+            });
+        });
+
+        /* --- Interactive Cursor Trail --- */
+        const trailContainer = document.createElement('div');
+        document.body.appendChild(trailContainer);
+
+        const trailDots = [];
+        const numberOfTrailDots = 15; // Number of dots in the trail
+        let currentTrailDotIndex = 0;
+
+        // Create the trail dots initially
+        for (let i = 0; i < numberOfTrailDots; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('cursor-trail-dot');
+            trailContainer.appendChild(dot);
+            trailDots.push(dot);
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            // Only activate on desktop (check if primary pointer is mouse)
+            if (window.matchMedia("(pointer: fine)").matches) {
+                const dot = trailDots[currentTrailDotIndex];
+
+                // Reset properties for reuse
+                dot.style.opacity = '1';
+                dot.style.transform = 'scale(1)';
+                dot.style.left = `${e.clientX - dot.offsetWidth / 2}px`;
+                dot.style.top = `${e.clientY - dot.offsetHeight / 2}px`;
+
+                // Trigger reflow to restart transition
+                void dot.offsetWidth; 
+
+                // Animate fade-out and shrink
+                dot.style.transform = 'scale(0.1)';
+                dot.style.opacity = '0';
+
+                currentTrailDotIndex = (currentTrailDotIndex + 1) % numberOfTrailDots; // Cycle through dots
+            }
+        });
+
+        // Initial calls for active nav link and navbar shrink
+        window.addEventListener('load', () => {
+            updateActiveNavLink();
+            handleNavbarShrink();
+        });
+        window.addEventListener('scroll', updateActiveNavLink);
+        window.addEventListener('resize', () => {
+            updateActiveNavLink();
+            handleNavbarShrink();
+        });
+
+    </script>
+</body>
+</html>
+
