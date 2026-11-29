@@ -8,5 +8,12 @@
     "directory": "./",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application"
-  }
+  },
+  "vpc_services": [
+    {
+      "binding": "JAYANTI_NGINX",
+      "service_id": "01a22592-fba9-7620-98e7-e4e98591c025",
+      "remote": true
+    }
+  ]
 }
