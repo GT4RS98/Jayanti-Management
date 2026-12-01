@@ -5,832 +5,142 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f4f7fb" id="theme-color-meta">
 <meta name="color-scheme" content="light dark">
-<title>Jayanti Server</title>
+<title>Jayanti Network Control Center</title>
 <style>
-:root {
-  color-scheme: light;
-  --bg: #f4f7fb;
-  --bg-elevated: #ffffff;
-  --surface: #ffffff;
-  --surface-soft: #f8fafd;
-  --surface-hover: #f1f5fa;
-  --text: #172538;
-  --muted: #718096;
-  --muted-2: #93a0b1;
-  --line: #e5ebf2;
-  --line-strong: #d8e1eb;
-  --accent: #2868c7;
-  --accent-soft: #eaf2ff;
-  --green: #16865f;
-  --green-soft: #e6f6ef;
-  --red: #c44949;
-  --red-soft: #fff0ef;
-  --amber: #a86d12;
-  --amber-soft: #fff5df;
-  --shadow: 0 10px 32px rgba(28, 51, 80, .055);
-  --radius: 16px;
-  --radius-sm: 11px;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0d1420;
-  --bg-elevated: #111b29;
-  --surface: #141f2e;
-  --surface-soft: #101a28;
-  --surface-hover: #1b2a3d;
-  --text: #e6edf6;
-  --muted: #9aaabd;
-  --muted-2: #74869b;
-  --line: #263548;
-  --line-strong: #34465b;
-  --accent: #75aaff;
-  --accent-soft: #1a3150;
-  --green: #55c79a;
-  --green-soft: #15382f;
-  --red: #ff8585;
-  --red-soft: #3b2228;
-  --amber: #edbb62;
-  --amber-soft: #3b3020;
-  --shadow: 0 12px 34px rgba(0, 0, 0, .20);
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  padding: 28px 22px 34px;
-  color: var(--text);
-  background: var(--bg);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
-  transition: background .25s ease, color .25s ease;
-}
-button, a { font: inherit; }
-button { color: inherit; }
-a { color: inherit; }
-.container { width: min(1380px, 100%); margin: 0 auto; }
-
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  margin-bottom: 30px;
-}
-.brand h1 {
-  margin: 0;
-  font-size: clamp(19px, 2.2vw, 24px);
-  line-height: 1.25;
-  font-weight: 730;
-  letter-spacing: -.65px;
-}
-.brand p {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-.top-actions { display: flex; align-items: center; gap: 10px; }
-.connection-pill, .theme-toggle {
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 0 13px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-.connection-pill { font-size: 11px; font-weight: 750; letter-spacing: .3px; white-space: nowrap; }
-.theme-toggle {
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 650;
-  transition: background .2s ease, border-color .2s ease, transform .2s ease;
-}
-.theme-toggle:hover { background: var(--surface-hover); transform: translateY(-1px); }
-.theme-toggle:focus-visible, a:focus-visible, button:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}
-.theme-toggle svg { width: 16px; height: 16px; }
-.dot {
-  width: 8px; height: 8px; flex: 0 0 auto;
-  border-radius: 50%; background: var(--amber);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 14%, transparent);
-}
-.dot.online { background: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 15%, transparent); }
-.dot.offline { background: var(--red); box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 14%, transparent); }
-
-.page-intro {
-  display: flex; justify-content: space-between; align-items: end;
-  gap: 16px; margin-bottom: 17px;
-}
-.page-intro h2 { margin: 0; font-size: 17px; letter-spacing: -.25px; }
-.page-intro p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
-.last-update { color: var(--muted); font-size: 11px; text-align: right; white-space: nowrap; }
-.section { margin-top: 29px; }
-.section-heading {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; margin: 0 0 13px;
-}
-.section-heading h2 { margin: 0; font-size: 14px; font-weight: 750; letter-spacing: -.1px; }
-.section-heading p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
-.section-kicker { color: var(--muted-2); font-size: 10px; font-weight: 750; letter-spacing: 1px; text-transform: uppercase; }
-
-.panel, .metric-card, .branch-card, .chart-card {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  transition: background .25s ease, border-color .25s ease, transform .2s ease, box-shadow .2s ease;
-}
-.metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
-.metric-card { position: relative; min-width: 0; padding: 17px 18px 16px; overflow: hidden; }
-.metric-card:hover, .branch-card:hover, .chart-card:hover { transform: translateY(-2px); box-shadow: 0 13px 32px rgba(28, 51, 80, .09); }
-.metric-top { display: flex; justify-content: space-between; align-items: center; gap: 9px; }
-.metric-label { color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .75px; text-transform: uppercase; }
-.metric-icon {
-  display: grid; place-items: center; width: 31px; height: 31px; flex: 0 0 auto;
-  border-radius: 9px; color: var(--accent); background: var(--accent-soft);
-}
-.metric-icon svg { width: 16px; height: 16px; }
-.metric-value { margin: 14px 0 3px; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.15; font-weight: 760; letter-spacing: -1px; overflow-wrap: anywhere; }
-.metric-detail { min-height: 16px; color: var(--muted); font-size: 10px; overflow-wrap: anywhere; }
-.metric-card.status-card .metric-value { font-size: 20px; letter-spacing: -.4px; }
-
-.charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
-.chart-card { min-width: 0; padding: 17px 18px 13px; }
-.chart-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.chart-title { font-size: 12px; font-weight: 720; }
-.chart-value { color: var(--accent); font-size: 15px; font-weight: 760; font-variant-numeric: tabular-nums; }
-.chart-subtitle { margin-top: 3px; color: var(--muted); font-size: 10px; }
-canvas { width: 100%; height: 150px; display: block; margin-top: 12px; }
-.chart-legend { display: flex; gap: 14px; color: var(--muted); font-size: 10px; margin-top: 3px; }
-.legend-item { display: inline-flex; align-items: center; gap: 6px; }
-.legend-dot { width: 7px; height: 7px; border-radius: 50%; background: #438fdb; }
-.legend-dot.secondary { background: #20aa79; }
-
-.branch-summary {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 13px;
-}
-.summary-tile { padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); }
-.summary-tile .label { color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
-.summary-tile .number { margin-top: 5px; font-size: 20px; font-weight: 760; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
-.branch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
-.branch-card { min-width: 0; padding: 17px; }
-.branch-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.branch-name { margin: 0; font-size: 13px; font-weight: 750; }
-.branch-location { margin-top: 3px; color: var(--muted); font-size: 10px; }
-.status-badge {
-  display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
-  padding: 5px 8px; border-radius: 999px; font-size: 9px; font-weight: 800;
-  letter-spacing: .45px; text-transform: uppercase; white-space: nowrap;
-  color: var(--amber); background: var(--amber-soft);
-}
-.status-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.status-badge.online { color: var(--green); background: var(--green-soft); }
-.status-badge.offline { color: var(--red); background: var(--red-soft); }
-.branch-separator { height: 1px; margin: 14px 0 11px; background: var(--line); }
-.branch-info { display: grid; gap: 9px; }
-.info-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 10px; }
-.info-label { color: var(--muted); }
-.info-value { min-width: 0; font-weight: 650; text-align: right; overflow-wrap: anywhere; }
-.info-value.online { color: var(--green); }
-.info-value.offline { color: var(--red); }
-.info-value.unknown { color: var(--muted); }
-.branch-actions { display: flex; align-items: center; gap: 8px; margin-top: 15px; }
-.action-link, .action-disabled {
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  min-height: 34px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 9px;
-  color: var(--text); background: var(--surface-soft); text-decoration: none;
-  font-size: 10px; font-weight: 720; transition: .2s ease;
-}
-.action-link:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-.action-disabled { color: var(--muted-2); cursor: not-allowed; }
-.action-link svg { width: 13px; height: 13px; }
-
-.wg-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
-.wg-table { width: 100%; border-collapse: collapse; min-width: 540px; text-align: left; }
-.wg-table th, .wg-table td { padding: 12px 15px; border-bottom: 1px solid var(--line); font-size: 10px; }
-.wg-table th { color: var(--muted); background: var(--surface-soft); font-size: 9px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; }
-.wg-table tr:last-child td { border-bottom: 0; }
-.wg-table td:first-child { font-weight: 700; }
-.table-status { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
-.table-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--muted-2); }
-.table-status.online { color: var(--green); }
-.table-status.online::before { background: var(--green); }
-.table-status.offline { color: var(--red); }
-.table-status.offline::before { background: var(--red); }
-.empty-note { padding: 13px 15px; color: var(--muted); font-size: 11px; }
-
-.footer {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  margin-top: 26px; padding-top: 15px; border-top: 1px solid var(--line);
-  color: var(--muted); font-size: 10px;
-}
-.footer strong { color: var(--text); font-weight: 700; }
-.refresh-indicator { display: inline-flex; align-items: center; gap: 7px; }
-.refresh-indicator svg { width: 12px; height: 12px; }
-.spin { animation: spin 1.8s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.fade-in { animation: fadeIn .45s ease both; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-.value-pulse { animation: valuePulse .35s ease; }
-@keyframes valuePulse { 0% { opacity: .55; transform: translateY(2px); } 100% { opacity: 1; transform: translateY(0); } }
-
-@media (max-width: 1000px) {
-  .metrics-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 760px) {
-  body { padding: 20px 15px 26px; }
-  .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .charts-grid { grid-template-columns: 1fr; }
-  .page-intro { align-items: flex-start; flex-direction: column; }
-  .last-update { text-align: left; }
-}
-@media (max-width: 520px) {
-  body { padding: 17px 12px 22px; }
-  .topbar { align-items: flex-start; flex-direction: column; margin-bottom: 24px; }
-  .top-actions { width: 100%; justify-content: space-between; }
-  .connection-pill, .theme-toggle { min-height: 38px; }
-  .metric-card { padding: 14px; }
-  .metric-value { font-size: 23px; }
-  .metric-card.status-card .metric-value { font-size: 18px; }
-  .branch-grid { grid-template-columns: 1fr; }
-  .branch-summary { gap: 7px; }
-  .summary-tile { padding: 10px; }
-  .summary-tile .number { font-size: 17px; }
-  .footer { align-items: flex-start; flex-direction: column; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-}
+:root{color-scheme:light;--bg:#f4f7fb;--surface:#fff;--soft:#f8fafd;--hover:#f1f5fa;--text:#172538;--muted:#718096;--muted2:#93a0b1;--line:#e5ebf2;--line2:#d8e1eb;--accent:#2868c7;--accentSoft:#eaf2ff;--green:#16865f;--greenSoft:#e6f6ef;--red:#c44949;--redSoft:#fff0ef;--amber:#a86d12;--amberSoft:#fff5df;--shadow:0 10px 32px rgba(28,51,80,.055);--radius:16px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1420;--surface:#141f2e;--soft:#101a28;--hover:#1b2a3d;--text:#e6edf6;--muted:#9aaabd;--muted2:#74869b;--line:#263548;--line2:#34465b;--accent:#75aaff;--accentSoft:#1a3150;--green:#55c79a;--greenSoft:#15382f;--red:#ff8585;--redSoft:#3b2228;--amber:#edbb62;--amberSoft:#3b3020;--shadow:0 12px 34px rgba(0,0,0,.2)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;padding:28px 22px 34px;color:var(--text);background:var(--bg);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background .25s,color .25s}button,a{font:inherit}.container{width:min(1380px,100%);margin:auto}
+.topbar,.page-intro,.section-heading,.chart-head,.branch-top,.footer{display:flex;align-items:center;justify-content:space-between;gap:14px}.topbar{margin-bottom:30px}.brand h1{margin:0;font-size:clamp(19px,2.2vw,24px);letter-spacing:-.65px}.brand p{margin:6px 0 0;color:var(--muted);font-size:11px;font-weight:650;letter-spacing:1.5px;text-transform:uppercase}.top-actions{display:flex;align-items:center;gap:10px}.pill,.theme-toggle{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:var(--shadow)}.pill{font-size:11px;font-weight:750;white-space:nowrap}.theme-toggle{cursor:pointer;font-size:12px;font-weight:650;color:var(--text)}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}.dot.online{background:var(--green)}.dot.offline{background:var(--red)}
+.page-intro{align-items:end;margin-bottom:17px}.page-intro h2{margin:0;font-size:17px}.page-intro p,.section-heading p{margin:5px 0 0;color:var(--muted);font-size:12px}.last-update{color:var(--muted);font-size:11px;text-align:right}.section{margin-top:29px}.section-heading{margin:0 0 13px}.section-heading h2{margin:0;font-size:14px}.section-heading p{font-size:11px}.kicker{color:var(--muted2);font-size:10px;font-weight:750;letter-spacing:1px;text-transform:uppercase}
+.panel,.metric-card,.branch-card,.chart-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);transition:.2s}.metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.metric-card{padding:17px 18px;min-width:0}.metric-top{display:flex;justify-content:space-between;align-items:center}.metric-label{color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.75px;text-transform:uppercase}.metric-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;color:var(--accent);background:var(--accentSoft)}.metric-icon svg{width:16px;height:16px}.metric-value{margin:14px 0 3px;font-size:clamp(22px,2.6vw,28px);font-weight:760;letter-spacing:-1px;overflow-wrap:anywhere}.metric-detail{color:var(--muted);font-size:10px;overflow-wrap:anywhere}.status-card .metric-value{font-size:20px;letter-spacing:-.4px}
+.charts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.chart-card{padding:17px 18px 13px;min-width:0}.chart-title{font-size:12px;font-weight:720}.chart-value{color:var(--accent);font-size:15px;font-weight:760;font-variant-numeric:tabular-nums}.chart-subtitle{margin-top:3px;color:var(--muted);font-size:10px}canvas{display:block;width:100%;height:150px;margin-top:12px}.legend{display:flex;gap:14px;color:var(--muted);font-size:10px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:7px;height:7px;border-radius:50%;background:#438fdb}.legend i.green{background:#20aa79}
+.branch-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:13px}.summary-tile{padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}.summary-tile .label{color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}.summary-tile .number{margin-top:5px;font-size:20px;font-weight:760;font-variant-numeric:tabular-nums}.branch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.branch-card{padding:18px;min-width:0}.branch-name{margin:0;font-size:14px;font-weight:750}.branch-location{margin-top:3px;color:var(--muted);font-size:10px}.status-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;color:var(--amber);background:var(--amberSoft);font-size:9px;font-weight:800;letter-spacing:.45px}.status-badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.status-badge.online{color:var(--green);background:var(--greenSoft)}.status-badge.offline{color:var(--red);background:var(--redSoft)}.separator{height:1px;margin:14px 0 11px;background:var(--line)}.branch-info{display:grid;gap:9px}.info-row{display:flex;justify-content:space-between;gap:10px;font-size:11px}.info-label{color:var(--muted)}.info-value{min-width:0;font-weight:650;text-align:right;overflow-wrap:anywhere}.online{color:var(--green)}.offline{color:var(--red)}.unknown{color:var(--muted)}.branch-actions{display:flex;gap:9px;margin-top:17px}.action-link,.action-disabled{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:0 17px;border:1px solid transparent;border-radius:10px;font-size:12px;font-weight:800;text-decoration:none}.action-link{color:#12345b;background:#dcecff;border-color:#b8d5fa;box-shadow:0 3px 10px rgba(40,104,199,.12)}.action-link:hover{background:#c9e0ff;border-color:#8bbafa;transform:translateY(-1px)}.action-link svg{width:15px;height:15px}.action-disabled{color:var(--muted2);background:var(--soft);border-color:var(--line);cursor:not-allowed}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}table{width:100%;min-width:540px;border-collapse:collapse;text-align:left}th,td{padding:12px 15px;border-bottom:1px solid var(--line);font-size:10px}th{color:var(--muted);background:var(--soft);font-size:9px;letter-spacing:.7px;text-transform:uppercase}tr:last-child td{border-bottom:0}td:first-child{font-weight:700}.table-status{font-weight:700}.empty{padding:13px 15px;color:var(--muted);font-size:11px}
+.footer{margin-top:26px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.footer strong{color:var(--text)}.refresh{display:flex;align-items:center;gap:7px}.spin{animation:spin 1.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.fade{animation:fade .4s ease both}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1000px){.metrics-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:760px){body{padding:20px 15px 26px}.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.charts-grid{grid-template-columns:1fr}.page-intro{align-items:flex-start;flex-direction:column}.last-update{text-align:left}}@media(max-width:520px){body{padding:17px 12px 22px}.topbar{align-items:flex-start;flex-direction:column;margin-bottom:24px}.top-actions{width:100%;justify-content:space-between}.metric-card{padding:14px}.metric-value{font-size:23px}.branch-grid{grid-template-columns:1fr}.branch-summary{gap:7px}.summary-tile{padding:10px}.summary-tile .number{font-size:17px}.footer{align-items:flex-start;flex-direction:column}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <main class="container">
-  <header class="topbar">
-    <div class="brand">
-      <h1>Jayanti Network Control Center</h1>
-      <p>Infrastructure Monitoring</p>
-    </div>
-    <div class="top-actions">
-      <div class="connection-pill" role="status" aria-live="polite">
-        <span class="dot" id="connection-dot"></span>
-        <span id="connection-label">CONNECTING TO SERVER</span>
-      </div>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" aria-pressed="false">
-        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z"/></svg>
-        <span id="theme-label">Dark mode</span>
-      </button>
-    </div>
-  </header>
-
-  <section aria-labelledby="overview-title">
-    <div class="page-intro">
-      <div>
-        <h2 id="overview-title">Server Overview</h2>
-        <p>Ringkasan kondisi dan performa Jayanti Server.</p>
-      </div>
-      <div class="last-update" id="last-update">Last update: menunggu data</div>
-    </div>
-
-    <div class="metrics-grid">
-      <article class="metric-card fade-in">
-        <div class="metric-top"><span class="metric-label">CPU Usage</span><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg></span></div>
-        <div class="metric-value" id="cpu">--%</div><div class="metric-detail">Processor utilization</div>
-      </article>
-      <article class="metric-card fade-in">
-        <div class="metric-top"><span class="metric-label">CPU Temperature</span><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 14.8V5a3 3 0 0 0-6 0v9.8a5 5 0 1 0 6 0Z"/><path d="M11 11v7"/></svg></span></div>
-        <div class="metric-value" id="temp">-- °C</div><div class="metric-detail">Processor temperature</div>
-      </article>
-      <article class="metric-card fade-in">
-        <div class="metric-top"><span class="metric-label">RAM Usage</span><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7V4m5 3V4m5 3V4M7 17v3m5-3v3m5-3v3M7 11h2m3 0h2m3 0h1"/></svg></span></div>
-        <div class="metric-value" id="ram">--%</div><div class="metric-detail" id="ram-detail">Memory utilization</div>
-      </article>
-      <article class="metric-card fade-in">
-        <div class="metric-top"><span class="metric-label">Storage Usage</span><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6m-6 4h2"/></svg></span></div>
-        <div class="metric-value" id="storage">--%</div><div class="metric-detail" id="storage-detail">Disk utilization</div>
-      </article>
-      <article class="metric-card fade-in">
-        <div class="metric-top"><span class="metric-label">CPU Power</span><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m13 2-3 9h7l-6 11 2-9H6l7-11Z"/></svg></span></div>
-        <div class="metric-value" id="power">-- W</div><div class="metric-detail">Processor power</div>
-      </article>
-      <article class="metric-card fade-in">
-        <div class="metric-top"><span class="metric-label">Network Download</span><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v13m-5-5 5 5 5-5M4 20h16"/></svg></span></div>
-        <div class="metric-value" id="download">--</div><div class="metric-detail">API received value</div>
-      </article>
-      <article class="metric-card fade-in">
-        <div class="metric-top"><span class="metric-label">Network Upload</span><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 17V4m-5 5 5-5 5 5M4 20h16"/></svg></span></div>
-        <div class="metric-value" id="upload">--</div><div class="metric-detail">API sent value</div>
-      </article>
-      <article class="metric-card status-card fade-in">
-        <div class="metric-top"><span class="metric-label">Server Status</span><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h7m-7 9h7"/></svg></span></div>
-        <div class="metric-value" id="server-status">CHECKING</div><div class="metric-detail" id="server-detail">Menunggu respons API</div>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="analytics-title">
-    <div class="section-heading"><div><h2 id="analytics-title">Performance Analytics</h2><p>Riwayat hingga 60 sampel terakhir.</p></div><span class="section-kicker">Live metrics</span></div>
-    <div class="charts-grid">
-      <article class="chart-card"><div class="chart-head"><span class="chart-title">CPU Performance</span><span class="chart-value" id="cpu-chart-value">--%</span></div><div class="chart-subtitle">Processor utilization</div><canvas id="cpuChart" aria-label="Grafik riwayat penggunaan CPU"></canvas></article>
-      <article class="chart-card"><div class="chart-head"><span class="chart-title">Memory Usage</span><span class="chart-value" id="ram-chart-value">--%</span></div><div class="chart-subtitle">RAM utilization</div><canvas id="ramChart" aria-label="Grafik riwayat penggunaan RAM"></canvas></article>
-      <article class="chart-card"><div class="chart-head"><span class="chart-title">CPU Temperature</span><span class="chart-value" id="temp-chart-value">-- °C</span></div><div class="chart-subtitle">Processor temperature</div><canvas id="tempChart" aria-label="Grafik riwayat temperatur CPU"></canvas></article>
-      <article class="chart-card"><div class="chart-head"><span class="chart-title">Network Activity</span><span class="chart-value">Download / Upload</span></div><div class="chart-subtitle">Values reported by server API</div><canvas id="networkChart" aria-label="Grafik aktivitas jaringan"></canvas><div class="chart-legend"><span class="legend-item"><span class="legend-dot"></span>Download</span><span class="legend-item"><span class="legend-dot secondary"></span>Upload</span></div></article>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="cctv-title">
-    <div class="section-heading"><div><h2 id="cctv-title">CCTV Branch Connectivity</h2><p>Status jaringan cabang, jalur VPN, dan perangkat DVR.</p></div><span class="section-kicker">5 branches</span></div>
-    <div class="branch-summary">
-      <div class="summary-tile"><div class="label">Branch online</div><div class="number" id="branch-online-count">-- / 5</div></div>
-      <div class="summary-tile"><div class="label">VPN connected</div><div class="number" id="vpn-online-count">-- / 5</div></div>
-      <div class="summary-tile"><div class="label">DVR reachable</div><div class="number" id="dvr-online-count">-- / 5</div></div>
-    </div>
-    <div class="branch-grid" id="branch-grid">
-      <article class="branch-card"><div class="branch-top"><div><h3 class="branch-name">Jati Padang</h3><div class="branch-location">Menunggu data cabang</div></div><span class="status-badge">UNKNOWN</span></div></article>
-      <article class="branch-card"><div class="branch-top"><div><h3 class="branch-name">Kalimalang</h3><div class="branch-location">Menunggu data cabang</div></div><span class="status-badge">UNKNOWN</span></div></article>
-      <article class="branch-card"><div class="branch-top"><div><h3 class="branch-name">Mabes Depok</h3><div class="branch-location">Menunggu data cabang</div></div><span class="status-badge">UNKNOWN</span></div></article>
-      <article class="branch-card"><div class="branch-top"><div><h3 class="branch-name">Tangerang</h3><div class="branch-location">Menunggu data cabang</div></div><span class="status-badge">UNKNOWN</span></div></article>
-      <article class="branch-card"><div class="branch-top"><div><h3 class="branch-name">Cibinong</h3><div class="branch-location">Menunggu data cabang</div></div><span class="status-badge">UNKNOWN</span></div></article>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="wireguard-title">
-    <div class="section-heading"><div><h2 id="wireguard-title">WireGuard Peer Status</h2><p>Status tunnel VPN dilaporkan oleh backend server.</p></div><span class="section-kicker">VPN monitoring</span></div>
-    <div class="wg-table-wrap">
-      <table class="wg-table">
-        <thead><tr><th>Branch</th><th>Peer Status</th><th>VPN Address</th><th>Latest Handshake</th><th>Transfer</th></tr></thead>
-        <tbody id="wireguard-rows"><tr><td colspan="5" class="empty-note">Data WireGuard belum tersedia dari API.</td></tr></tbody>
-      </table>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div><strong>Jayanti Network Control Center</strong><br>Monitoring dashboard</div>
-    <div class="refresh-indicator"><svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg><span>Auto refresh setiap 3 detik</span></div>
-  </footer>
+<header class="topbar">
+  <div class="brand"><h1>Jayanti Network Control Center</h1><p>Infrastructure Monitoring</p></div>
+  <div class="top-actions">
+    <div class="pill" role="status" aria-live="polite"><span class="dot" id="connection-dot"></span><span id="connection-label">CONNECTING TO SERVER</span></div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" aria-pressed="false"><span id="theme-symbol">☾</span><span id="theme-label">Dark mode</span></button>
+  </div>
+</header>
+<section aria-labelledby="overview-title">
+  <div class="page-intro"><div><h2 id="overview-title">Server Overview</h2><p>Ringkasan kondisi dan performa Jayanti Server.</p></div><div class="last-update" id="last-update">Last update: menunggu data</div></div>
+  <div class="metrics-grid">
+    <article class="metric-card fade"><div class="metric-top"><span class="metric-label">CPU Usage</span><span class="metric-icon">▦</span></div><div class="metric-value" id="cpu">--%</div><div class="metric-detail">Processor utilization</div></article>
+    <article class="metric-card fade"><div class="metric-top"><span class="metric-label">CPU Temperature</span><span class="metric-icon">♨</span></div><div class="metric-value" id="temp">-- °C</div><div class="metric-detail">Processor temperature</div></article>
+    <article class="metric-card fade"><div class="metric-top"><span class="metric-label">RAM Usage</span><span class="metric-icon">▤</span></div><div class="metric-value" id="ram">--%</div><div class="metric-detail" id="ram-detail">Memory utilization</div></article>
+    <article class="metric-card fade"><div class="metric-top"><span class="metric-label">Storage Usage</span><span class="metric-icon">▣</span></div><div class="metric-value" id="storage">--%</div><div class="metric-detail" id="storage-detail">Disk utilization</div></article>
+    <article class="metric-card fade"><div class="metric-top"><span class="metric-label">CPU Power</span><span class="metric-icon">ϟ</span></div><div class="metric-value" id="power">-- W</div><div class="metric-detail">Processor power</div></article>
+    <article class="metric-card fade"><div class="metric-top"><span class="metric-label">Network Download</span><span class="metric-icon">↓</span></div><div class="metric-value" id="download">--</div><div class="metric-detail">API received value</div></article>
+    <article class="metric-card fade"><div class="metric-top"><span class="metric-label">Network Upload</span><span class="metric-icon">↑</span></div><div class="metric-value" id="upload">--</div><div class="metric-detail">API sent value</div></article>
+    <article class="metric-card status-card fade"><div class="metric-top"><span class="metric-label">Server Status</span><span class="metric-icon">▣</span></div><div class="metric-value" id="server-status">CHECKING</div><div class="metric-detail" id="server-detail">Menunggu respons API</div></article>
+  </div>
+</section>
+<section class="section" aria-labelledby="analytics-title">
+  <div class="section-heading"><div><h2 id="analytics-title">Performance Analytics</h2><p>Riwayat hingga 60 sampel terakhir.</p></div><span class="kicker">Live metrics</span></div>
+  <div class="charts-grid">
+    <article class="chart-card"><div class="chart-head"><span class="chart-title">CPU Performance</span><span class="chart-value" id="cpu-chart-value">--%</span></div><div class="chart-subtitle">Processor utilization</div><canvas id="cpuChart" aria-label="Grafik riwayat penggunaan CPU"></canvas></article>
+    <article class="chart-card"><div class="chart-head"><span class="chart-title">Memory Usage</span><span class="chart-value" id="ram-chart-value">--%</span></div><div class="chart-subtitle">RAM utilization</div><canvas id="ramChart" aria-label="Grafik riwayat penggunaan RAM"></canvas></article>
+    <article class="chart-card"><div class="chart-head"><span class="chart-title">CPU Temperature</span><span class="chart-value" id="temp-chart-value">-- °C</span></div><div class="chart-subtitle">Processor temperature</div><canvas id="tempChart" aria-label="Grafik riwayat temperatur CPU"></canvas></article>
+    <article class="chart-card"><div class="chart-head"><span class="chart-title">Network Activity</span><span class="chart-value">Download / Upload</span></div><div class="chart-subtitle">Values reported by server API</div><canvas id="networkChart" aria-label="Grafik aktivitas jaringan"></canvas><div class="legend"><span><i></i>Download</span><span><i class="green"></i>Upload</span></div></article>
+  </div>
+</section>
+<section class="section" aria-labelledby="cctv-title">
+  <div class="section-heading"><div><h2 id="cctv-title">CCTV Branch Connectivity</h2><p>Status jaringan cabang, jalur VPN, dan perangkat CCTV.</p></div><span class="kicker">4 branches</span></div>
+  <div class="branch-summary">
+    <div class="summary-tile"><div class="label">Branch online</div><div class="number" id="branch-online-count">-- / 4</div></div>
+    <div class="summary-tile"><div class="label">VPN connected</div><div class="number" id="vpn-online-count">-- / 4</div></div>
+    <div class="summary-tile"><div class="label">CCTV reachable</div><div class="number" id="dvr-online-count">-- / 4</div></div>
+  </div>
+  <div class="branch-grid" id="branch-grid"><div class="empty">Menunggu data cabang dari API.</div></div>
+</section>
+<section class="section" aria-labelledby="wireguard-title">
+  <div class="section-heading"><div><h2 id="wireguard-title">WireGuard Peer Status</h2><p>Status tunnel VPN dilaporkan oleh backend server.</p></div><span class="kicker">VPN monitoring</span></div>
+  <div class="table-wrap"><table><thead><tr><th>Branch</th><th>Peer Status</th><th>VPN Address</th><th>Latest Handshake</th><th>Transfer</th></tr></thead><tbody id="wireguard-rows"><tr><td colspan="5" class="empty">Data WireGuard belum tersedia dari API.</td></tr></tbody></table></div>
+</section>
+<footer class="footer"><div><strong>Jayanti Network Control Center</strong><br>Monitoring dashboard</div><div class="refresh"><span class="spin">⟳</span><span>Auto refresh setiap 3 detik</span></div></footer>
 </main>
-
 <script>
 "use strict";
-
-/*
- * Jayanti Network Control Center
- * Backend endpoint tetap: GET /api/metrics
- * Expected current metric shape mengikuti implementasi dashboard sebelumnya.
- * Data branches / wireguard bersifat opsional sampai backend mengirimkannya.
- */
-const API_ENDPOINT = "/api/metrics";
-const REFRESH_INTERVAL = 3000;
-const MAX_SAMPLES = 60;
-const $ = (id) => document.getElementById(id);
-
-const HISTORY = { cpu: [], ram: [], temp: [], download: [], upload: [] };
-const BRANCHES = [
-  { key: "jati_padang", aliases: ["jati_padang", "jatipadang", "jati"], name: "Jati Padang", address: "192.168.100.168", fallbackUrl: "https://dvr-jatipadang.clustervirgo4.workers.dev/" },
-  { key: "kalimalang", aliases: ["kalimalang", "kali_malang"], name: "Kalimalang", address: "Belum dilaporkan" },
-  { key: "mabes_depok", aliases: ["mabes_depok", "mabes", "depok"], name: "Mabes Depok", address: "Belum dilaporkan" },
-  { key: "tangerang", aliases: ["tangerang"], name: "Tangerang", address: "Belum dilaporkan" },
-  { key: "cibinong", aliases: ["cibinong"], name: "Cibinong", address: "Belum dilaporkan" }
+const API_ENDPOINT="/api/metrics",REFRESH_INTERVAL=3000,MAX_SAMPLES=60,$=id=>document.getElementById(id);
+const HISTORY={cpu:[],ram:[],temp:[],download:[],upload:[]};
+const BRANCHES=[
+ {key:"jati_padang",aliases:["jati_padang","jatipadang","jati"],name:"Jati Padang",address:"192.168.100.168",fallbackUrl:"https://dvr-jatipadang.clustervirgo4.workers.dev/"},
+ {key:"antasari",aliases:["antasari"],name:"Antasari",address:"Belum dilaporkan"},
+ {key:"kalimalang",aliases:["kalimalang","kali_malang"],name:"Kalimalang",address:"Belum dilaporkan"},
+ {key:"tangerang",aliases:["tangerang"],name:"Tangerang",address:"Belum dilaporkan"}
 ];
-
-let isUpdating = false;
-let latestData = null;
-let lastSuccessfulUpdate = null;
-let requestTimer = null;
-let resizeTimer = null;
-
-function setText(id, value) {
-  const el = $(id);
-  if (el) el.textContent = value;
+let isUpdating=false,latestData=null,lastSuccessfulUpdate=null,resizeTimer=null;
+function setText(id,value){const el=$(id);if(el)el.textContent=value}
+function finiteNumber(v){if(v===null||v===undefined||v==="")return null;const n=Number(v);return Number.isFinite(n)?n:null}
+function fmt(v,d=1){const n=finiteNumber(v);return n===null?"--":n.toFixed(d)}
+function lastRow(m){return m&&Array.isArray(m.data)&&m.data.length?m.data[m.data.length-1]:null}
+function metricValue(m,label){const r=lastRow(m);if(!r||!Array.isArray(m.labels))return null;const i=m.labels.indexOf(label);return i<0?null:finiteNumber(r[i])}
+function metricDirect(data,paths){for(const p of paths){const v=p.split(".").reduce((o,k)=>o&&o[k]!==undefined?o[k]:undefined,data);const n=finiteNumber(v);if(n!==null)return n}return null}
+function calculateCPU(data){const row=lastRow(data.cpu);if(!row||!Array.isArray(data.cpu.labels))return metricDirect(data,["cpu_usage","cpu.usage","cpu.percent"]);let total=0,found=false;for(const key of ["user","system","nice","irq","softirq","iowait"]){const i=data.cpu.labels.indexOf(key);if(i>=0){const n=finiteNumber(row[i]);if(n!==null){total+=n;found=true}}}return found?total:metricDirect(data,["cpu_usage","cpu.usage","cpu.percent"])}
+function pushHistory(k,v){if(Number.isFinite(v)){HISTORY[k].push(v);if(HISTORY[k].length>MAX_SAMPLES)HISTORY[k].shift()}}
+function setConnection(state,label){$("connection-dot").className="dot "+(state===true?"online":state===false?"offline":"");setText("connection-label",label)}
+function timestamp(d=new Date()){return d.toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})}
+function renderMetrics(data){
+ const cpu=calculateCPU(data),temp=metricValue(data.cpu_temp,"input")??metricDirect(data,["cpu_temp_c","temperature.cpu"]),power=metricValue(data.cpu_power,"power")??metricDirect(data,["cpu_power_w","power.cpu"]);
+ const ru=metricValue(data.ram,"used")??metricDirect(data,["memory.used"]),rf=metricValue(data.ram,"free")??metricDirect(data,["memory.free"]),rc=metricValue(data.ram,"cached")??metricDirect(data,["memory.cached"])??0,rb=metricValue(data.ram,"buffers")??metricDirect(data,["memory.buffers"])??0,rt=ru!==null&&rf!==null?ru+rf+rc+rb:null,rp=rt>0?ru/rt*100:metricDirect(data,["ram_percent","memory.percent"]);
+ const du=metricValue(data.storage,"used")??metricDirect(data,["disk.used"]),da=metricValue(data.storage,"avail")??metricDirect(data,["disk.avail"]),dr=metricValue(data.storage,"reserved for root")??metricDirect(data,["disk.reserved"])??0,dt=du!==null&&da!==null?du+da+dr:null,dp=dt>0?du/dt*100:metricDirect(data,["storage_percent","disk.percent"]);
+ const down=metricValue(data.network,"received")??metricDirect(data,["network.download","network.received"]),up=metricValue(data.network,"sent")??metricDirect(data,["network.upload","network.sent"]);
+ setText("cpu",fmt(cpu)+"%");setText("temp",fmt(temp)+" °C");setText("ram",fmt(rp)+"%");setText("ram-detail",ru!==null?fmt(ru/1024)+" GB used":"Memory utilization");setText("storage",fmt(dp)+"%");setText("storage-detail",du!==null?fmt(du)+" GB used":"Disk utilization");setText("power",fmt(power)+" W");setText("download",fmt(down));setText("upload",fmt(up));setText("cpu-chart-value",fmt(cpu)+"%");setText("ram-chart-value",fmt(rp)+"%");setText("temp-chart-value",fmt(temp)+" °C");
+ pushHistory("cpu",cpu);pushHistory("ram",rp);pushHistory("temp",temp);pushHistory("download",down);pushHistory("upload",up);renderCharts()
 }
-function finiteNumber(value) {
-  if (value === null || value === undefined || value === "") return null;
-  const number = Number(value);
-  return Number.isFinite(number) ? number : null;
+function nested(o,p){return p.split(".").reduce((v,k)=>v&&v[k]!==undefined?v[k]:undefined,o)}
+function findBranchData(data,cfg){const source=data&&data.branches;if(!source)return null;for(const a of cfg.aliases){if(Array.isArray(source)){const f=source.find(x=>x&&[x.key,x.id,x.name,x.branch].some(v=>String(v||"").toLowerCase().replace(/[\s-]+/g,"_")===a));if(f)return f}else if(source[a]&&typeof source[a]==="object")return source[a]}return null}
+function readBoolean(values){for(const v of values){if(typeof v==="boolean")return v;if(typeof v==="number"&&(v===0||v===1))return v===1;if(typeof v==="string"){const s=v.toLowerCase().trim();if(["online","connected","up","true","ok","reachable"].includes(s))return true;if(["offline","disconnected","down","false","unreachable"].includes(s))return false}}return null}
+function branchState(b){return b?readBoolean([b.online,b.status,b.branch_online,b.reachable]):null}
+function vpnState(b){return b?readBoolean([b.wireguard_online,b.wg_online,b.vpn_online,b.tunnel_online,nested(b,"wireguard.online"),nested(b,"vpn.online"),nested(b,"peer.online"),nested(b,"wireguard.status"),nested(b,"vpn.status")]):null}
+function dvrState(b){return b?readBoolean([b.dvr_online,b.cctv_online,b.device_online,nested(b,"dvr.online"),nested(b,"cctv.online"),nested(b,"devices.dvr.online"),nested(b,"dvr.status"),nested(b,"cctv.status")]):null}
+function stateText(s){return s===true?"ONLINE":s===false?"OFFLINE":"UNKNOWN"}
+function stateClass(s){return s===true?"online":s===false?"offline":""}
+function safeUrl(v){if(typeof v!=="string"||!v.trim())return null;try{const u=new URL(v,location.origin);return["http:","https:"].includes(u.protocol)?u.href:null}catch{return null}}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function latency(b){return finiteNumber(b&&(b.latency_ms??b.latency??nested(b,"network.latency_ms")))}
+function renderBranchCards(data){
+ let bo=0,vo=0,do_=0;
+ $("branch-grid").innerHTML=BRANCHES.map(cfg=>{
+  const b=findBranchData(data,cfg),bs=branchState(b),vs=vpnState(b),ds=dvrState(b);if(bs===true)bo++;if(vs===true)vo++;if(ds===true)do_++;
+  const ip=b&&(b.dvr_ip||b.ip||nested(b,"dvr.ip"))||cfg.address,url=safeUrl(b&&(b.dvr_url||b.cctv_url||b.url||nested(b,"dvr.url")||nested(b,"cctv.url")))||cfg.fallbackUrl||null,vip=b&&(b.vpn_ip||b.wg_ip||nested(b,"wireguard.address")||nested(b,"vpn.address")),lat=latency(b);
+  return `<article class="branch-card fade"><div class="branch-top"><div><h3 class="branch-name">${esc(cfg.name)}</h3><div class="branch-location">${esc(ip)}</div></div><span class="status-badge ${stateClass(bs)}">${stateText(bs)}</span></div><div class="separator"></div><div class="branch-info"><div class="info-row"><span class="info-label">VPN / WireGuard</span><span class="info-value ${stateClass(vs)||"unknown"}">${stateText(vs)}</span></div><div class="info-row"><span class="info-label">CCTV connectivity</span><span class="info-value ${stateClass(ds)||"unknown"}">${stateText(ds)}</span></div><div class="info-row"><span class="info-label">Latency</span><span class="info-value">${lat===null?"N/A":fmt(lat)+" ms"}</span></div><div class="info-row"><span class="info-label">VPN address</span><span class="info-value">${esc(vip||"N/A")}</span></div></div><div class="branch-actions">${url?`<a class="action-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3h7v7m-1-6-9 9"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Open CCTV</a>`:`<span class="action-disabled">URL CCTV belum tersedia</span>`}</div></article>`
+ }).join("");
+ setText("branch-online-count",`${bo} / 4`);setText("vpn-online-count",`${vo} / 4`);setText("dvr-online-count",`${do_} / 4`)
 }
-function fmt(value, decimals = 1) {
-  const n = finiteNumber(value);
-  return n === null ? "--" : n.toFixed(decimals);
+function transfer(v){if(v===null||v===undefined||v==="")return"N/A";return typeof v==="number"?v+" B":String(v)}
+function renderWireGuard(data){
+ const root=data&&(data.wireguard||data.wg||data.peers);
+ $("wireguard-rows").innerHTML=BRANCHES.map(cfg=>{
+  const b=findBranchData(data,cfg),peer=root&&typeof root==="object"&&!Array.isArray(root)?root[cfg.key]||cfg.aliases.map(k=>root[k]).find(Boolean):null,w=(b&&(b.wireguard||b.vpn||b.peer))||peer;
+  if(!w)return`<tr><td>${esc(cfg.name)}</td><td><span class="table-status unknown">NOT REPORTED</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>`;
+  const s=readBoolean([w.online,w.status,w.connected]),addr=w.address||w.vpn_ip||w.allowed_ip||(b&&(b.vpn_ip||b.wg_ip))||"N/A",hs=w.latest_handshake||w.latestHandshake||w.handshake||"N/A",rx=w.transfer_rx??w.rx_bytes??w.received,tx=w.transfer_tx??w.tx_bytes??w.sent,tr=rx!==undefined||tx!==undefined?`RX ${transfer(rx)} / TX ${transfer(tx)}`:"N/A";
+  return`<tr><td>${esc(cfg.name)}</td><td><span class="table-status ${stateClass(s)||"unknown"}">${stateText(s)}</span></td><td>${esc(addr)}</td><td>${esc(hs)}</td><td>${esc(tr)}</td></tr>`
+ }).join("")
 }
-function lastRow(metric) {
-  return metric && Array.isArray(metric.data) && metric.data.length
-    ? metric.data[metric.data.length - 1]
-    : null;
+function drawChart(id,values,secondary=null){
+ const c=$(id),r=c.getBoundingClientRect();if(!r.width)return;const ratio=Math.max(1,devicePixelRatio||1),w=r.width,h=150;c.width=w*ratio;c.height=h*ratio;const x=c.getContext("2d");x.setTransform(ratio,0,0,ratio,0,0);x.clearRect(0,0,w,h);
+ const pad={l:8,r:8,t:10,b:10},cw=w-16,ch=h-20,all=[...values,...(secondary||[])].filter(Number.isFinite),style=getComputedStyle(document.documentElement),grid=style.getPropertyValue("--line").trim(),primary=style.getPropertyValue("--accent").trim(),green=style.getPropertyValue("--green").trim();
+ if(!all.length){x.fillStyle=style.getPropertyValue("--muted");x.font="11px sans-serif";x.textAlign="center";x.fillText("Menunggu data",w/2,h/2);return}
+ const min=Math.min(0,...all),max=Math.max(1,...all),range=max-min;x.strokeStyle=grid;x.lineWidth=1;for(let i=0;i<4;i++){const y=pad.t+ch*i/3;x.beginPath();x.moveTo(pad.l,y);x.lineTo(w-pad.r,y);x.stroke()}
+ function line(arr,color){if(!arr.length)return;x.beginPath();arr.forEach((v,i)=>{const px=pad.l+cw*i/Math.max(1,MAX_SAMPLES-1),py=pad.t+ch-(v-min)/range*ch;i?x.lineTo(px,py):x.moveTo(px,py)});x.strokeStyle=color;x.lineWidth=2.2;x.lineCap="round";x.lineJoin="round";x.stroke()}
+ line(values,primary);if(secondary)line(secondary,green)
 }
-function metricValue(metric, label) {
-  const row = lastRow(metric);
-  if (!row || !Array.isArray(metric.labels)) return null;
-  const index = metric.labels.indexOf(label);
-  if (index < 0) return null;
-  return finiteNumber(row[index]);
-}
-function metricDirect(data, paths) {
-  for (const path of paths) {
-    const value = path.split(".").reduce((obj, key) => obj && obj[key] !== undefined ? obj[key] : undefined, data);
-    const number = finiteNumber(value);
-    if (number !== null) return number;
-  }
-  return null;
-}
-function calculateCPU(data) {
-  const row = lastRow(data.cpu);
-  if (!row || !Array.isArray(data.cpu.labels)) {
-    return metricDirect(data, ["cpu_usage", "cpu.usage", "cpu.percent"]);
-  }
-  const keys = ["user", "system", "nice", "irq", "softirq", "iowait"];
-  let total = 0;
-  let found = false;
-  for (const key of keys) {
-    const index = data.cpu.labels.indexOf(key);
-    if (index >= 0) {
-      const value = finiteNumber(row[index]);
-      if (value !== null) { total += value; found = true; }
-    }
-  }
-  return found ? total : metricDirect(data, ["cpu_usage", "cpu.usage", "cpu.percent"]);
-}
-function pushHistory(key, value) {
-  if (!Number.isFinite(value)) return;
-  HISTORY[key].push(value);
-  if (HISTORY[key].length > MAX_SAMPLES) HISTORY[key].shift();
-}
-function setConnection(state, label) {
-  const dot = $("connection-dot");
-  setText("connection-label", label);
-  if (dot) dot.className = "dot " + (state === true ? "online" : state === false ? "offline" : "");
-}
-function pulseValue(id) {
-  const el = $(id);
-  if (!el) return;
-  el.classList.remove("value-pulse");
-  void el.offsetWidth;
-  el.classList.add("value-pulse");
-}
-function localTimestamp(date = new Date()) {
-  return date.toLocaleString("id-ID", {
-    timeZone: "Asia/Jakarta", day: "2-digit", month: "short", year: "numeric",
-    hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
-  });
-}
-function setMetric(id, value) {
-  setText(id, value);
-  pulseValue(id);
-}
-
-function renderMetrics(data) {
-  const cpu = calculateCPU(data);
-  const temp = metricValue(data.cpu_temp, "input") ?? metricDirect(data, ["cpu_temp_c", "temperature.cpu"]);
-  const power = metricValue(data.cpu_power, "power") ?? metricDirect(data, ["cpu_power_w", "power.cpu"]);
-
-  const ramUsed = metricValue(data.ram, "used") ?? metricDirect(data, ["memory.used"]);
-  const ramFree = metricValue(data.ram, "free") ?? metricDirect(data, ["memory.free"]);
-  const ramCached = metricValue(data.ram, "cached") ?? metricDirect(data, ["memory.cached"]) ?? 0;
-  const ramBuffers = metricValue(data.ram, "buffers") ?? metricDirect(data, ["memory.buffers"]) ?? 0;
-  const ramTotal = ramUsed !== null && ramFree !== null ? ramUsed + ramFree + ramCached + ramBuffers : null;
-  const ramPercent = ramTotal > 0 ? (ramUsed / ramTotal) * 100 : metricDirect(data, ["ram_percent", "memory.percent"]);
-
-  const diskUsed = metricValue(data.storage, "used") ?? metricDirect(data, ["disk.used"]);
-  const diskAvail = metricValue(data.storage, "avail") ?? metricDirect(data, ["disk.avail"]);
-  const diskReserved = metricValue(data.storage, "reserved for root") ?? metricDirect(data, ["disk.reserved"]) ?? 0;
-  const diskTotal = diskUsed !== null && diskAvail !== null ? diskUsed + diskAvail + diskReserved : null;
-  const diskPercent = diskTotal > 0 ? (diskUsed / diskTotal) * 100 : metricDirect(data, ["storage_percent", "disk.percent"]);
-
-  const download = metricValue(data.network, "received") ?? metricDirect(data, ["network.download", "network.received"]);
-  const upload = metricValue(data.network, "sent") ?? metricDirect(data, ["network.upload", "network.sent"]);
-
-  setMetric("cpu", fmt(cpu) + "%");
-  setMetric("temp", fmt(temp) + " °C");
-  setMetric("ram", fmt(ramPercent) + "%");
-  setText("ram-detail", ramUsed !== null ? fmt(ramUsed / 1024) + " GB used" : "Memory utilization");
-  setMetric("storage", fmt(diskPercent) + "%");
-  setText("storage-detail", diskUsed !== null ? fmt(diskUsed) + " GB used" : "Disk utilization");
-  setMetric("power", fmt(power) + " W");
-  setMetric("download", fmt(download));
-  setMetric("upload", fmt(upload));
-  setText("cpu-chart-value", fmt(cpu) + "%");
-  setText("ram-chart-value", fmt(ramPercent) + "%");
-  setText("temp-chart-value", fmt(temp) + " °C");
-
-  pushHistory("cpu", cpu);
-  pushHistory("ram", ramPercent);
-  pushHistory("temp", temp);
-  pushHistory("download", download);
-  pushHistory("upload", upload);
-  renderCharts();
-}
-
-function findBranchData(data, branchConfig) {
-  const source = data && data.branches;
-  if (!source) return null;
-  for (const alias of branchConfig.aliases) {
-    if (Array.isArray(source)) {
-      const found = source.find(item => item && [item.key, item.id, item.name, item.branch].some(v => String(v || "").toLowerCase().replace(/[\s-]+/g, "_") === alias));
-      if (found) return found;
-    } else if (source[alias] && typeof source[alias] === "object") {
-      return source[alias];
-    }
-  }
-  return null;
-}
-function readBoolean(values) {
-  for (const value of values) {
-    if (typeof value === "boolean") return value;
-    if (typeof value === "number" && (value === 0 || value === 1)) return value === 1;
-    if (typeof value === "string") {
-      const v = value.toLowerCase().trim();
-      if (["online", "connected", "up", "true", "ok", "reachable"].includes(v)) return true;
-      if (["offline", "disconnected", "down", "false", "unreachable"].includes(v)) return false;
-    }
-  }
-  return null;
-}
-function nested(obj, path) {
-  return path.split(".").reduce((value, key) => value && value[key] !== undefined ? value[key] : undefined, obj);
-}
-function branchState(branch) {
-  if (!branch) return null;
-  return readBoolean([branch.online, branch.status, branch.branch_online, branch.reachable]);
-}
-function vpnState(branch) {
-  if (!branch) return null;
-  return readBoolean([
-    branch.wireguard_online, branch.wg_online, branch.vpn_online, branch.tunnel_online,
-    nested(branch, "wireguard.online"), nested(branch, "vpn.online"), nested(branch, "peer.online"),
-    nested(branch, "wireguard.status"), nested(branch, "vpn.status")
-  ]);
-}
-function dvrState(branch) {
-  if (!branch) return null;
-  return readBoolean([
-    branch.dvr_online, branch.cctv_online, branch.device_online,
-    nested(branch, "dvr.online"), nested(branch, "cctv.online"), nested(branch, "devices.dvr.online"),
-    nested(branch, "dvr.status"), nested(branch, "cctv.status")
-  ]);
-}
-function stateText(state) { return state === true ? "ONLINE" : state === false ? "OFFLINE" : "UNKNOWN"; }
-function stateClass(state) { return state === true ? "online" : state === false ? "offline" : ""; }
-function safeHttpUrl(value) {
-  if (typeof value !== "string" || !value.trim()) return null;
-  try {
-    const url = new URL(value, window.location.origin);
-    return ["http:", "https:"].includes(url.protocol) ? url.href : null;
-  } catch (_) { return null; }
-}
-function displayValue(value, suffix = "") {
-  if (value === null || value === undefined || value === "") return "N/A";
-  return String(value) + suffix;
-}
-function latencyValue(branch) {
-  return finiteNumber(branch && (branch.latency_ms ?? branch.latency ?? nested(branch, "network.latency_ms")));
-}
-function renderBranchCards(data) {
-  let branchOnline = 0, vpnOnline = 0, dvrOnline = 0;
-  const branchGrid = $("branch-grid");
-  const cardHtml = BRANCHES.map(config => {
-    const branch = findBranchData(data, config);
-    const branchStatus = branchState(branch);
-    const vpnStatus = vpnState(branch);
-    const dvrStatus = dvrState(branch);
-    if (branchStatus === true) branchOnline++;
-    if (vpnStatus === true) vpnOnline++;
-    if (dvrStatus === true) dvrOnline++;
-
-    const latency = latencyValue(branch);
-    const ip = branch && (branch.dvr_ip || branch.ip || nested(branch, "dvr.ip"));
-    const url = safeHttpUrl(branch && (branch.dvr_url || branch.url || nested(branch, "dvr.url"))) || config.fallbackUrl || null;
-    const branchStatusClass = stateClass(branchStatus);
-    const vpnClass = stateClass(vpnStatus);
-    const dvrClass = stateClass(dvrStatus);
-    const vpnAddress = branch && (branch.vpn_ip || branch.wg_ip || nested(branch, "wireguard.address") || nested(branch, "vpn.address"));
-
-    return `<article class="branch-card fade-in">
-      <div class="branch-top">
-        <div><h3 class="branch-name">${escapeHtml(config.name)}</h3><div class="branch-location">${escapeHtml(ip || config.address)}</div></div>
-        <span class="status-badge ${branchStatusClass}">${stateText(branchStatus)}</span>
-      </div>
-      <div class="branch-separator"></div>
-      <div class="branch-info">
-        <div class="info-row"><span class="info-label">VPN / WireGuard</span><span class="info-value ${vpnClass || "unknown"}">${stateText(vpnStatus)}</span></div>
-        <div class="info-row"><span class="info-label">DVR connectivity</span><span class="info-value ${dvrClass || "unknown"}">${stateText(dvrStatus)}</span></div>
-        <div class="info-row"><span class="info-label">Latency</span><span class="info-value">${latency === null ? "N/A" : fmt(latency) + " ms"}</span></div>
-        <div class="info-row"><span class="info-label">VPN address</span><span class="info-value">${escapeHtml(vpnAddress || "N/A")}</span></div>
-      </div>
-      <div class="branch-actions">${url ? `<a class="action-link" href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3h7v7m-1-6-9 9"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Open DVR</a>` : `<span class="action-disabled">DVR URL belum tersedia</span>`}</div>
-    </article>`;
-  }).join("");
-  branchGrid.innerHTML = cardHtml;
-  setText("branch-online-count", `${branchOnline} / 5`);
-  setText("vpn-online-count", `${vpnOnline} / 5`);
-  setText("dvr-online-count", `${dvrOnline} / 5`);
-}
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
-}
-function escapeAttribute(value) { return escapeHtml(value); }
-function transferText(value) {
-  if (value === null || value === undefined || value === "") return "N/A";
-  if (typeof value === "number") return value + " B";
-  return String(value);
-}
-function renderWireGuard(data) {
-  const body = $("wireguard-rows");
-  const peerRoot = data && (data.wireguard || data.wg || data.peers);
-  const rows = BRANCHES.map(config => {
-    const branch = findBranchData(data, config);
-    const peer = (peerRoot && typeof peerRoot === "object" && !Array.isArray(peerRoot))
-      ? (peerRoot[config.key] || config.aliases.map(k => peerRoot[k]).find(Boolean))
-      : null;
-    const wgObject = (branch && (branch.wireguard || branch.vpn || branch.peer)) || peer || null;
-    if (!wgObject) return `<tr><td>${escapeHtml(config.name)}</td><td><span class="table-status">NOT REPORTED</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>`;
-    const status = readBoolean([wgObject.online, wgObject.status, wgObject.connected]);
-    const address = wgObject.address || wgObject.vpn_ip || wgObject.allowed_ip || (branch && (branch.vpn_ip || branch.wg_ip)) || "N/A";
-    const handshake = wgObject.latest_handshake || wgObject.latestHandshake || wgObject.handshake || "N/A";
-    const rx = wgObject.transfer_rx ?? wgObject.rx_bytes ?? wgObject.received;
-    const tx = wgObject.transfer_tx ?? wgObject.tx_bytes ?? wgObject.sent;
-    const transfer = (rx !== undefined || tx !== undefined) ? `RX ${transferText(rx)} / TX ${transferText(tx)}` : "N/A";
-    return `<tr><td>${escapeHtml(config.name)}</td><td><span class="table-status ${stateClass(status)}">${stateText(status)}</span></td><td>${escapeHtml(address)}</td><td>${escapeHtml(handshake)}</td><td>${escapeHtml(transfer)}</td></tr>`;
-  });
-  body.innerHTML = rows.join("");
-}
-
-function chartColors() {
-  const style = getComputedStyle(document.documentElement);
-  return {
-    grid: style.getPropertyValue("--line").trim() || "#e5ebf2",
-    primary: style.getPropertyValue("--accent").trim() || "#438fdb",
-    secondary: style.getPropertyValue("--green").trim() || "#20aa79"
-  };
-}
-function drawChart(id, values, secondary = null) {
-  const canvas = $(id);
-  if (!canvas) return;
-  const rect = canvas.getBoundingClientRect();
-  if (!rect.width) return;
-  const ratio = Math.max(1, window.devicePixelRatio || 1);
-  const width = rect.width;
-  const height = 150;
-  canvas.width = Math.round(width * ratio);
-  canvas.height = Math.round(height * ratio);
-  const ctx = canvas.getContext("2d");
-  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  ctx.clearRect(0, 0, width, height);
-
-  const pad = { left: 8, right: 8, top: 10, bottom: 10 };
-  const chartWidth = Math.max(1, width - pad.left - pad.right);
-  const chartHeight = height - pad.top - pad.bottom;
-  const all = [...values, ...(secondary || [])].filter(Number.isFinite);
-  if (!all.length) {
-    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim();
-    ctx.font = "11px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("Menunggu data", width / 2, height / 2);
-    return;
-  }
-  const minValue = Math.min(0, ...all);
-  let maxValue = Math.max(1, ...all);
-  if (maxValue === minValue) maxValue = minValue + 1;
-  const range = maxValue - minValue;
-  const colors = chartColors();
-  ctx.lineWidth = 1;
-  ctx.strokeStyle = colors.grid;
-  for (let i = 0; i < 4; i++) {
-    const y = pad.top + (chartHeight * i / 3);
-    ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(width - pad.right, y); ctx.stroke();
-  }
-  function coords(value, index, length) {
-    const x = pad.left + chartWidth * (index / Math.max(1, MAX_SAMPLES - 1));
-    const y = pad.top + chartHeight - ((value - minValue) / range) * chartHeight;
-    return { x, y };
-  }
-  function drawLine(data, color, progress) {
-    if (!data.length) return;
-    const visibleCount = Math.max(1, Math.ceil(data.length * progress));
-    ctx.beginPath();
-    for (let i = 0; i < visibleCount; i++) {
-      const point = coords(data[i], i, data.length);
-      if (i === 0) ctx.moveTo(point.x, point.y); else ctx.lineTo(point.x, point.y);
-    }
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2.2;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.stroke();
-    if (visibleCount > 1) {
-      const point = coords(data[visibleCount - 1], visibleCount - 1, data.length);
-      ctx.beginPath(); ctx.arc(point.x, point.y, 3, 0, Math.PI * 2);
-      ctx.fillStyle = color; ctx.fill();
-    }
-  }
-  // Short reveal animation on each refresh keeps chart updates visually smooth.
-  const start = performance.now();
-  const duration = 360;
-  function frame(now) {
-    const progress = Math.min(1, (now - start) / duration);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    ctx.clearRect(0, 0, width, height);
-    ctx.lineWidth = 1; ctx.strokeStyle = colors.grid;
-    for (let i = 0; i < 4; i++) {
-      const y = pad.top + (chartHeight * i / 3);
-      ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(width - pad.right, y); ctx.stroke();
-    }
-    drawLine(values, colors.primary, eased);
-    if (secondary) drawLine(secondary, colors.secondary, eased);
-    if (progress < 1) requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-}
-function renderCharts() {
-  drawChart("cpuChart", HISTORY.cpu);
-  drawChart("ramChart", HISTORY.ram);
-  drawChart("tempChart", HISTORY.temp);
-  drawChart("networkChart", HISTORY.download, HISTORY.upload);
-}
-
-function renderServerStatus(online, message) {
-  setText("server-status", online ? "ONLINE" : "OFFLINE");
-  setText("server-detail", message);
-  const statusEl = $("server-status");
-  if (statusEl) statusEl.style.color = online ? "var(--green)" : "var(--red)";
-}
-async function update() {
-  if (isUpdating) return;
-  isUpdating = true;
-  try {
-    const response = await fetch(API_ENDPOINT, {
-      method: "GET", cache: "no-store", headers: { "Accept": "application/json" }
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("Format JSON API tidak valid");
-
-    latestData = data;
-    lastSuccessfulUpdate = new Date();
-    renderMetrics(data);
-    renderBranchCards(data);
-    renderWireGuard(data);
-    setConnection(true, "SERVER CONNECTED");
-    renderServerStatus(true, "API menerima data");
-    setText("last-update", "Last update: " + localTimestamp(lastSuccessfulUpdate));
-  } catch (error) {
-    console.error("Jayanti dashboard API error:", error);
-    setConnection(false, "CONNECTION ERROR");
-    renderServerStatus(false, error && error.message ? error.message : "Gagal mengambil data API");
-    const suffix = lastSuccessfulUpdate ? " · data terakhir " + localTimestamp(lastSuccessfulUpdate) : "";
-    setText("last-update", "Last update gagal" + suffix);
-  } finally {
-    isUpdating = false;
-  }
-}
-
-function applyTheme(theme) {
-  const selected = theme === "dark" ? "dark" : "light";
-  document.documentElement.dataset.theme = selected;
-  const isDark = selected === "dark";
-  const meta = $("theme-color-meta");
-  if (meta) meta.setAttribute("content", isDark ? "#0d1420" : "#f4f7fb");
-  setText("theme-label", isDark ? "Light mode" : "Dark mode");
-  const button = $("theme-toggle");
-  if (button) button.setAttribute("aria-pressed", String(isDark));
-  const icon = $("theme-icon");
-  if (icon) {
-    icon.innerHTML = isDark
-      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
-      : '<path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z"/>';
-  }
-  try { localStorage.setItem("jayanti-dashboard-theme", selected); } catch (_) { /* Storage may be unavailable. */ }
-  if (latestData) renderCharts();
-}
-function initializeTheme() {
-  let stored = null;
-  try { stored = localStorage.getItem("jayanti-dashboard-theme"); } catch (_) { /* Ignore storage errors. */ }
-  const preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  applyTheme(stored || preferred);
-}
-
-$("theme-toggle").addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  applyTheme(next);
-});
-window.addEventListener("resize", () => {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(renderCharts, 140);
-});
-
-initializeTheme();
-update();
-requestTimer = window.setInterval(update, REFRESH_INTERVAL);
+function renderCharts(){drawChart("cpuChart",HISTORY.cpu);drawChart("ramChart",HISTORY.ram);drawChart("tempChart",HISTORY.temp);drawChart("networkChart",HISTORY.download,HISTORY.upload)}
+function renderServerStatus(ok,msg){setText("server-status",ok?"ONLINE":"OFFLINE");setText("server-detail",msg);$("server-status").style.color=ok?"var(--green)":"var(--red)"}
+async function update(){if(isUpdating)return;isUpdating=true;try{const r=await fetch(API_ENDPOINT,{method:"GET",cache:"no-store",headers:{Accept:"application/json"}});if(!r.ok)throw Error(`HTTP ${r.status}`);const data=await r.json();if(!data||typeof data!=="object"||Array.isArray(data))throw Error("Format JSON API tidak valid");latestData=data;lastSuccessfulUpdate=new Date();renderMetrics(data);renderBranchCards(data);renderWireGuard(data);setConnection(true,"SERVER CONNECTED");renderServerStatus(true,"API menerima data");setText("last-update","Last update: "+timestamp(lastSuccessfulUpdate))}catch(e){console.error("Jayanti dashboard API error:",e);setConnection(false,"CONNECTION ERROR");renderServerStatus(false,e.message||"Gagal mengambil data API");setText("last-update","Last update gagal"+(lastSuccessfulUpdate?" · data terakhir "+timestamp(lastSuccessfulUpdate):""))}finally{isUpdating=false}}
+function applyTheme(theme){const dark=theme==="dark";document.documentElement.dataset.theme=dark?"dark":"light";$("theme-color-meta").content=dark?"#0d1420":"#f4f7fb";setText("theme-label",dark?"Light mode":"Dark mode");setText("theme-symbol",dark?"☀":"☾");$("theme-toggle").setAttribute("aria-pressed",String(dark));try{localStorage.setItem("jayanti-dashboard-theme",dark?"dark":"light")}catch{}renderCharts()}
+function initTheme(){let saved=null;try{saved=localStorage.getItem("jayanti-dashboard-theme")}catch{}const preferred=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";applyTheme(saved||preferred)}
+$("theme-toggle").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(renderCharts,140)});
+initTheme();update();setInterval(update,REFRESH_INTERVAL);
 </script>
 </body>
 </html>
