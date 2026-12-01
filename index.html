@@ -23,14 +23,14 @@
 <body>
 <main class="container">
 <header class="topbar">
-  <div class="brand"><h1>Jayanti Network Control Center</h1><p>Infrastructure Monitoring</p></div>
+  <div class="brand"><h1>Jayanti Network Control Center</h1></div>
   <div class="top-actions">
     <div class="pill" role="status" aria-live="polite"><span class="dot" id="connection-dot"></span><span id="connection-label">CONNECTING TO SERVER</span></div>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ganti tema" aria-pressed="false"><span id="theme-symbol">☾</span><span id="theme-label">Dark mode</span></button>
   </div>
 </header>
 <section aria-labelledby="overview-title">
-  <div class="page-intro"><div><h2 id="overview-title">Server Overview</h2><p>Ringkasan kondisi dan performa Jayanti Server.</p></div><div class="last-update" id="last-update">Last update: menunggu data</div></div>
+  <div class="page-intro"><div><h2 id="overview-title">Server Overview</h2></div><div class="last-update" id="last-update">Last update: menunggu data</div></div>
   <div class="metrics-grid">
     <article class="metric-card fade"><div class="metric-top"><span class="metric-label">CPU Usage</span><span class="metric-icon">▦</span></div><div class="metric-value" id="cpu">--%</div><div class="metric-detail">Processor utilization</div></article>
     <article class="metric-card fade"><div class="metric-top"><span class="metric-label">CPU Temperature</span><span class="metric-icon">♨</span></div><div class="metric-value" id="temp">-- °C</div><div class="metric-detail">Processor temperature</div></article>
@@ -43,7 +43,7 @@
   </div>
 </section>
 <section class="section" aria-labelledby="analytics-title">
-  <div class="section-heading"><div><h2 id="analytics-title">Performance Analytics</h2><p>Riwayat hingga 60 sampel terakhir.</p></div><span class="kicker">Live metrics</span></div>
+  <div class="section-heading"><div><h2 id="analytics-title">Performance Analytics</h2></div><span class="kicker">Live metrics</span></div>
   <div class="charts-grid">
     <article class="chart-card"><div class="chart-head"><span class="chart-title">CPU Performance</span><span class="chart-value" id="cpu-chart-value">--%</span></div><div class="chart-subtitle">Processor utilization</div><canvas id="cpuChart" aria-label="Grafik riwayat penggunaan CPU"></canvas></article>
     <article class="chart-card"><div class="chart-head"><span class="chart-title">Memory Usage</span><span class="chart-value" id="ram-chart-value">--%</span></div><div class="chart-subtitle">RAM utilization</div><canvas id="ramChart" aria-label="Grafik riwayat penggunaan RAM"></canvas></article>
@@ -55,14 +55,8 @@
   <div class="section-heading"><div><h2 id="cctv-title">CCTV Branch Connectivity</h2><p>Status jaringan cabang, jalur VPN, dan perangkat CCTV.</p></div><span class="kicker">4 branches</span></div>
   <div class="branch-summary">
     <div class="summary-tile"><div class="label">Branch online</div><div class="number" id="branch-online-count">-- / 4</div></div>
-    <div class="summary-tile"><div class="label">VPN connected</div><div class="number" id="vpn-online-count">-- / 4</div></div>
-    <div class="summary-tile"><div class="label">CCTV reachable</div><div class="number" id="dvr-online-count">-- / 4</div></div>
   </div>
   <div class="branch-grid" id="branch-grid"><div class="empty">Menunggu data cabang dari API.</div></div>
-</section>
-<section class="section" aria-labelledby="wireguard-title">
-  <div class="section-heading"><div><h2 id="wireguard-title">WireGuard Peer Status</h2><p>Status tunnel VPN dilaporkan oleh backend server.</p></div><span class="kicker">VPN monitoring</span></div>
-  <div class="table-wrap"><table><thead><tr><th>Branch</th><th>Peer Status</th><th>VPN Address</th><th>Latest Handshake</th><th>Transfer</th></tr></thead><tbody id="wireguard-rows"><tr><td colspan="5" class="empty">Data WireGuard belum tersedia dari API.</td></tr></tbody></table></div>
 </section>
 <footer class="footer"><div><strong>Jayanti Network Control Center</strong><br>Monitoring dashboard</div><div class="refresh"><span class="spin">⟳</span><span>Auto refresh setiap 3 detik</span></div></footer>
 </main>
@@ -99,31 +93,19 @@ function nested(o,p){return p.split(".").reduce((v,k)=>v&&v[k]!==undefined?v[k]:
 function findBranchData(data,cfg){const source=data&&data.branches;if(!source)return null;for(const a of cfg.aliases){if(Array.isArray(source)){const f=source.find(x=>x&&[x.key,x.id,x.name,x.branch].some(v=>String(v||"").toLowerCase().replace(/[\s-]+/g,"_")===a));if(f)return f}else if(source[a]&&typeof source[a]==="object")return source[a]}return null}
 function readBoolean(values){for(const v of values){if(typeof v==="boolean")return v;if(typeof v==="number"&&(v===0||v===1))return v===1;if(typeof v==="string"){const s=v.toLowerCase().trim();if(["online","connected","up","true","ok","reachable"].includes(s))return true;if(["offline","disconnected","down","false","unreachable"].includes(s))return false}}return null}
 function branchState(b){return b?readBoolean([b.online,b.status,b.branch_online,b.reachable]):null}
-function vpnState(b){return b?readBoolean([b.wireguard_online,b.wg_online,b.vpn_online,b.tunnel_online,nested(b,"wireguard.online"),nested(b,"vpn.online"),nested(b,"peer.online"),nested(b,"wireguard.status"),nested(b,"vpn.status")]):null}
-function dvrState(b){return b?readBoolean([b.dvr_online,b.cctv_online,b.device_online,nested(b,"dvr.online"),nested(b,"cctv.online"),nested(b,"devices.dvr.online"),nested(b,"dvr.status"),nested(b,"cctv.status")]):null}
 function stateText(s){return s===true?"ONLINE":s===false?"OFFLINE":"UNKNOWN"}
 function stateClass(s){return s===true?"online":s===false?"offline":""}
 function safeUrl(v){if(typeof v!=="string"||!v.trim())return null;try{const u=new URL(v,location.origin);return["http:","https:"].includes(u.protocol)?u.href:null}catch{return null}}
 function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function latency(b){return finiteNumber(b&&(b.latency_ms??b.latency??nested(b,"network.latency_ms")))}
 function renderBranchCards(data){
- let bo=0,vo=0,do_=0;
+ let bo=0;
  $("branch-grid").innerHTML=BRANCHES.map(cfg=>{
-  const b=findBranchData(data,cfg),bs=branchState(b),vs=vpnState(b),ds=dvrState(b);if(bs===true)bo++;if(vs===true)vo++;if(ds===true)do_++;
-  const ip=b&&(b.dvr_ip||b.ip||nested(b,"dvr.ip"))||cfg.address,url=safeUrl(b&&(b.dvr_url||b.cctv_url||b.url||nested(b,"dvr.url")||nested(b,"cctv.url")))||cfg.fallbackUrl||null,vip=b&&(b.vpn_ip||b.wg_ip||nested(b,"wireguard.address")||nested(b,"vpn.address")),lat=latency(b);
-  return `<article class="branch-card fade"><div class="branch-top"><div><h3 class="branch-name">${esc(cfg.name)}</h3><div class="branch-location">${esc(ip)}</div></div><span class="status-badge ${stateClass(bs)}">${stateText(bs)}</span></div><div class="separator"></div><div class="branch-info"><div class="info-row"><span class="info-label">VPN / WireGuard</span><span class="info-value ${stateClass(vs)||"unknown"}">${stateText(vs)}</span></div><div class="info-row"><span class="info-label">CCTV connectivity</span><span class="info-value ${stateClass(ds)||"unknown"}">${stateText(ds)}</span></div><div class="info-row"><span class="info-label">Latency</span><span class="info-value">${lat===null?"N/A":fmt(lat)+" ms"}</span></div><div class="info-row"><span class="info-label">VPN address</span><span class="info-value">${esc(vip||"N/A")}</span></div></div><div class="branch-actions">${url?`<a class="action-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3h7v7m-1-6-9 9"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Open CCTV</a>`:`<span class="action-disabled">URL CCTV belum tersedia</span>`}</div></article>`
+  const b=findBranchData(data,cfg),bs=branchState(b),ds=readBoolean([b&&b.dvr_online,b&&b.cctv_online,nested(b,"dvr.online"),nested(b,"cctv.online")])??bs;if(bs===true)bo++;
+  const ip=b&&(b.dvr_ip||b.ip||nested(b,"dvr.ip"))||cfg.address,url=safeUrl(b&&(b.dvr_url||b.cctv_url||b.url||nested(b,"dvr.url")||nested(b,"cctv.url")))||cfg.fallbackUrl||null,lat=latency(b);
+  return `<article class="branch-card"><div class="branch-top"><div><h3 class="branch-name">${esc(cfg.name)}</h3><div class="branch-location">${esc(ip)}</div></div><span class="status-badge ${stateClass(bs)}">${stateText(bs)}</span></div><div class="separator"></div><div class="branch-info"><div class="info-row"><span class="info-label">CCTV connectivity</span><span class="info-value ${stateClass(ds)||"unknown"}">${stateText(ds)}</span></div><div class="info-row"><span class="info-label">Latency</span><span class="info-value">${lat===null?"N/A":fmt(lat)+" ms"}</span></div></div><div class="branch-actions">${url?`<a class="action-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3h7v7m-1-6-9 9"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Open CCTV</a>`:`<span class="action-disabled">URL CCTV belum tersedia</span>`}</div></article>`
  }).join("");
- setText("branch-online-count",`${bo} / 4`);setText("vpn-online-count",`${vo} / 4`);setText("dvr-online-count",`${do_} / 4`)
-}
-function transfer(v){if(v===null||v===undefined||v==="")return"N/A";return typeof v==="number"?v+" B":String(v)}
-function renderWireGuard(data){
- const root=data&&(data.wireguard||data.wg||data.peers);
- $("wireguard-rows").innerHTML=BRANCHES.map(cfg=>{
-  const b=findBranchData(data,cfg),peer=root&&typeof root==="object"&&!Array.isArray(root)?root[cfg.key]||cfg.aliases.map(k=>root[k]).find(Boolean):null,w=(b&&(b.wireguard||b.vpn||b.peer))||peer;
-  if(!w)return`<tr><td>${esc(cfg.name)}</td><td><span class="table-status unknown">NOT REPORTED</span></td><td>N/A</td><td>N/A</td><td>N/A</td></tr>`;
-  const s=readBoolean([w.online,w.status,w.connected]),addr=w.address||w.vpn_ip||w.allowed_ip||(b&&(b.vpn_ip||b.wg_ip))||"N/A",hs=w.latest_handshake||w.latestHandshake||w.handshake||"N/A",rx=w.transfer_rx??w.rx_bytes??w.received,tx=w.transfer_tx??w.tx_bytes??w.sent,tr=rx!==undefined||tx!==undefined?`RX ${transfer(rx)} / TX ${transfer(tx)}`:"N/A";
-  return`<tr><td>${esc(cfg.name)}</td><td><span class="table-status ${stateClass(s)||"unknown"}">${stateText(s)}</span></td><td>${esc(addr)}</td><td>${esc(hs)}</td><td>${esc(tr)}</td></tr>`
- }).join("")
+ setText("branch-online-count",`${bo} / 4`)
 }
 function drawChart(id,values,secondary=null){
  const c=$(id),r=c.getBoundingClientRect();if(!r.width)return;const ratio=Math.max(1,devicePixelRatio||1),w=r.width,h=150;c.width=w*ratio;c.height=h*ratio;const x=c.getContext("2d");x.setTransform(ratio,0,0,ratio,0,0);x.clearRect(0,0,w,h);
@@ -135,7 +117,7 @@ function drawChart(id,values,secondary=null){
 }
 function renderCharts(){drawChart("cpuChart",HISTORY.cpu);drawChart("ramChart",HISTORY.ram);drawChart("tempChart",HISTORY.temp);drawChart("networkChart",HISTORY.download,HISTORY.upload)}
 function renderServerStatus(ok,msg){setText("server-status",ok?"ONLINE":"OFFLINE");setText("server-detail",msg);$("server-status").style.color=ok?"var(--green)":"var(--red)"}
-async function update(){if(isUpdating)return;isUpdating=true;try{const r=await fetch(API_ENDPOINT,{method:"GET",cache:"no-store",headers:{Accept:"application/json"}});if(!r.ok)throw Error(`HTTP ${r.status}`);const data=await r.json();if(!data||typeof data!=="object"||Array.isArray(data))throw Error("Format JSON API tidak valid");latestData=data;lastSuccessfulUpdate=new Date();renderMetrics(data);renderBranchCards(data);renderWireGuard(data);setConnection(true,"SERVER CONNECTED");renderServerStatus(true,"API menerima data");setText("last-update","Last update: "+timestamp(lastSuccessfulUpdate))}catch(e){console.error("Jayanti dashboard API error:",e);setConnection(false,"CONNECTION ERROR");renderServerStatus(false,e.message||"Gagal mengambil data API");setText("last-update","Last update gagal"+(lastSuccessfulUpdate?" · data terakhir "+timestamp(lastSuccessfulUpdate):""))}finally{isUpdating=false}}
+async function update(){if(isUpdating)return;isUpdating=true;try{const r=await fetch(API_ENDPOINT,{method:"GET",cache:"no-store",headers:{Accept:"application/json"}});if(!r.ok)throw Error(`HTTP ${r.status}`);const data=await r.json();if(!data||typeof data!=="object"||Array.isArray(data))throw Error("Format JSON API tidak valid");latestData=data;lastSuccessfulUpdate=new Date();renderMetrics(data);renderBranchCards(data);setConnection(true,"SERVER CONNECTED");renderServerStatus(true,"API menerima data");setText("last-update","Last update: "+timestamp(lastSuccessfulUpdate))}catch(e){console.error("Jayanti dashboard API error:",e);setConnection(false,"CONNECTION ERROR");renderServerStatus(false,e.message||"Gagal mengambil data API");setText("last-update","Last update gagal"+(lastSuccessfulUpdate?" · data terakhir "+timestamp(lastSuccessfulUpdate):""))}finally{isUpdating=false}}
 function applyTheme(theme){const dark=theme==="dark";document.documentElement.dataset.theme=dark?"dark":"light";$("theme-color-meta").content=dark?"#0d1420":"#f4f7fb";setText("theme-label",dark?"Light mode":"Dark mode");setText("theme-symbol",dark?"☀":"☾");$("theme-toggle").setAttribute("aria-pressed",String(dark));try{localStorage.setItem("jayanti-dashboard-theme",dark?"dark":"light")}catch{}renderCharts()}
 function initTheme(){let saved=null;try{saved=localStorage.getItem("jayanti-dashboard-theme")}catch{}const preferred=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";applyTheme(saved||preferred)}
 $("theme-toggle").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));

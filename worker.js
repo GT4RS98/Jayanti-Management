@@ -85,7 +85,13 @@ export default {
       }
     }
 
-    // STATIC HTML / CSS / JAVASCRIPT ASSETS
-    return env.ASSETS.fetch(request);
+// DASHBOARD DARI NGINX
+if (path === "/" && request.method === "GET") {
+  return env.JAYANTI_NGINX.fetch("http://10.66.66.1/");
+}
+
+// STATIC ASSETS
+return env.ASSETS.fetch(request);
+
   }
 };
