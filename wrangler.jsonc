@@ -1,3 +1,4 @@
+
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "jayanti-management",
@@ -15,6 +16,14 @@
     {
       "binding": "JAYANTI_NGINX",
       "service_id": "01a22592-fba9-7620-98e7-e4e98591c025",
+      "remote": true
+    }
+  ],
+
+  "vpc_networks": [
+    {
+      "binding": "JAYANTI_VPC",
+      "tunnel_id": "a1bbf6f3-d9b7-44f5-87bb-258968ef4e61",
       "remote": true
     }
   ]
