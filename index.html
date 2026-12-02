@@ -42,6 +42,13 @@
     <article class="metric-card status-card fade"><div class="metric-top"><span class="metric-label">Server Status</span><span class="metric-icon">▣</span></div><div class="metric-value" id="server-status">CHECKING</div><div class="metric-detail" id="server-detail">Menunggu respons API</div></article>
   </div>
 </section>
+<section class="section" aria-labelledby="cctv-title">
+  <div class="section-heading"><div><h2 id="cctv-title">CCTV Branch Connectivity</h2><p>Status jaringan cabang, jalur VPN, dan perangkat CCTV.</p></div><span class="kicker">4 branches</span></div>
+  <div class="branch-summary">
+    <div class="summary-tile"><div class="label">Branch online</div><div class="number" id="branch-online-count">-- / 4</div></div>
+  </div>
+  <div class="branch-grid" id="branch-grid"><div class="empty">Menunggu data cabang dari API.</div></div>
+</section>
 <section class="section" aria-labelledby="analytics-title">
   <div class="section-heading"><div><h2 id="analytics-title">Performance Analytics</h2></div><span class="kicker">Live metrics</span></div>
   <div class="charts-grid">
@@ -50,13 +57,6 @@
     <article class="chart-card"><div class="chart-head"><span class="chart-title">CPU Temperature</span><span class="chart-value" id="temp-chart-value">-- °C</span></div><div class="chart-subtitle">Processor temperature</div><canvas id="tempChart" aria-label="Grafik riwayat temperatur CPU"></canvas></article>
     <article class="chart-card"><div class="chart-head"><span class="chart-title">Network Activity</span><span class="chart-value">Download / Upload</span></div><div class="chart-subtitle">Values reported by server API</div><canvas id="networkChart" aria-label="Grafik aktivitas jaringan"></canvas><div class="legend"><span><i></i>Download</span><span><i class="green"></i>Upload</span></div></article>
   </div>
-</section>
-<section class="section" aria-labelledby="cctv-title">
-  <div class="section-heading"><div><h2 id="cctv-title">CCTV Branch Connectivity</h2><p>Status jaringan cabang, jalur VPN, dan perangkat CCTV.</p></div><span class="kicker">4 branches</span></div>
-  <div class="branch-summary">
-    <div class="summary-tile"><div class="label">Branch online</div><div class="number" id="branch-online-count">-- / 4</div></div>
-  </div>
-  <div class="branch-grid" id="branch-grid"><div class="empty">Menunggu data cabang dari API.</div></div>
 </section>
 <footer class="footer"><div><strong>Jayanti Network Control Center</strong><br>Monitoring dashboard</div><div class="refresh"><span class="spin">⟳</span><span>Auto refresh setiap 3 detik</span></div></footer>
 </main>
