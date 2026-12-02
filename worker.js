@@ -85,6 +85,24 @@ export default {
       }
     }
 
+// CCTV ROUTE
+// Keep the dashboard link on the management domain while the DVR Worker
+// remains the tested backend. This redirect preserves subpaths and query strings.
+if (
+  path === "/cctv/jatipadang" ||
+  path.startsWith("/cctv/jatipadang/")
+) {
+  const target = new URL(request.url);
+  target.protocol = "https:";
+  target.hostname = "dvr.jayantiserver.my.id";
+  target.port = "";
+  target.pathname = target.pathname.replace(
+    /^\/cctv\/jatipadang(?=\/|$)/,
+    ""
+  ) || "/";
+  return Response.redirect(target.toString(), 308);
+}
+
 // DASHBOARD DARI NGINX
 if (path === "/" && request.method === "GET") {
   return env.JAYANTI_NGINX.fetch("http://10.66.66.1/");
