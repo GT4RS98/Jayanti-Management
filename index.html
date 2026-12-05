@@ -526,6 +526,110 @@ body::before {
 
 </style>
 
+<style id="aurora-15-percent-clarity">
+/* 15% glass opacity; keep foreground text and data fully opaque */
+:root {
+  --surface:rgba(255,255,255,.15) !important;
+  --soft:rgba(255,255,255,.15) !important;
+  --hover:rgba(255,255,255,.15) !important;
+  --line:rgba(255,255,255,.30) !important;
+  --line2:rgba(255,255,255,.42) !important;
+  --accentSoft:rgba(40,120,237,.15) !important;
+  --greenSoft:rgba(18,132,95,.15) !important;
+  --redSoft:rgba(198,63,82,.15) !important;
+  --amberSoft:rgba(147,98,11,.15) !important;
+}
+:root[data-theme="dark"] {
+  --surface:rgba(150,190,245,.15) !important;
+  --soft:rgba(150,190,245,.15) !important;
+  --hover:rgba(150,190,245,.15) !important;
+  --line:rgba(190,215,255,.25) !important;
+  --line2:rgba(190,215,255,.38) !important;
+  --accentSoft:rgba(82,151,255,.15) !important;
+  --greenSoft:rgba(45,210,151,.15) !important;
+  --redSoft:rgba(255,100,125,.15) !important;
+  --amberSoft:rgba(255,198,80,.15) !important;
+}
+/* The 15% applies to glass fills, never to parent opacity or text */
+.topbar,.visual-section,.metric-card,.chart-card,.branch-card,
+.summary-tile,.table-wrap,.panel,.pill,.theme-toggle,.action-disabled,
+th {
+  background-color:var(--surface) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(180%) !important;
+  backdrop-filter:blur(24px) saturate(180%) !important;
+}
+.visual-section {
+  background-image:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.03) 55%,rgba(255,255,255,.10)) !important;
+}
+:root[data-theme="dark"] .visual-section {
+  background-image:linear-gradient(135deg,rgba(190,220,255,.15),rgba(110,155,220,.03) 55%,rgba(160,190,255,.10)) !important;
+}
+.metric-card,.chart-card,.branch-card,.summary-tile,.table-wrap,.panel {
+  background-image:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.025) 60%,rgba(255,255,255,.08)) !important;
+}
+:root[data-theme="dark"] .metric-card,
+:root[data-theme="dark"] .chart-card,
+:root[data-theme="dark"] .branch-card,
+:root[data-theme="dark"] .summary-tile,
+:root[data-theme="dark"] .table-wrap,
+:root[data-theme="dark"] .panel {
+  background-image:linear-gradient(135deg,rgba(190,220,255,.15),rgba(110,155,220,.025) 60%,rgba(160,190,255,.08)) !important;
+}
+/* Explicit high-contrast foregrounds for both themes */
+:root { --text:#10233d !important; --muted:#344b68 !important; --muted2:#425b7b !important; }
+:root[data-theme="dark"] { --text:#f4f8ff !important; --muted:#d3e1f5 !important; --muted2:#b7cbea !important; }
+.brand h1,.page-intro h2,.section-heading h2,.metric-value,
+.chart-title,.chart-value,.branch-name,.summary-tile .number,
+.info-value,td:first-child,.footer strong {
+  color:var(--text) !important;
+  opacity:1 !important;
+  text-shadow:0 1px 1px rgba(0,0,0,.06);
+}
+:root[data-theme="dark"] .brand h1,
+:root[data-theme="dark"] .page-intro h2,
+:root[data-theme="dark"] .section-heading h2,
+:root[data-theme="dark"] .metric-value,
+:root[data-theme="dark"] .chart-title,
+:root[data-theme="dark"] .chart-value,
+:root[data-theme="dark"] .branch-name,
+:root[data-theme="dark"] .summary-tile .number,
+:root[data-theme="dark"] .info-value,
+:root[data-theme="dark"] td:first-child,
+:root[data-theme="dark"] .footer strong {
+  text-shadow:0 1px 2px rgba(0,0,0,.28);
+}
+.metric-label,.metric-detail,.chart-subtitle,.branch-location,
+.info-label,.legend,.page-intro p,.section-heading p,.last-update,
+.kicker,.footer,.empty,th,td {
+  color:var(--muted) !important;
+  opacity:1 !important;
+}
+.metric-icon,.action-link {
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  backdrop-filter:blur(16px) saturate(180%);
+}
+.metric-icon { background:var(--accentSoft) !important; }
+.action-link {
+  color:var(--accent) !important;
+  background:var(--accentSoft) !important;
+  border-color:var(--line2) !important;
+}
+.status-badge.online { color:var(--green) !important; background:var(--greenSoft) !important; }
+.status-badge.offline { color:var(--red) !important; background:var(--redSoft) !important; }
+.status-badge:not(.online):not(.offline) { color:var(--amber) !important; background:var(--amberSoft) !important; }
+.dot,.dot.online,.dot.offline { opacity:1 !important; }
+canvas { opacity:1 !important; }
+.footer { opacity:1 !important; }
+@media(prefers-reduced-transparency:reduce) {
+  .topbar,.visual-section,.metric-card,.chart-card,.branch-card,
+  .summary-tile,.table-wrap,.panel,.pill,.theme-toggle,.action-disabled,th {
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+    background-color:rgba(128,150,180,.15) !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <main class="container">
