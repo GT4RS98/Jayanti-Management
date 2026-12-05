@@ -85,19 +85,26 @@ export default {
       }
     }
 
-// CCTV ROUTE
-// Keep the dashboard link on the management domain while the DVR Worker
-// remains the tested backend. This redirect preserves subpaths and query strings.
-if (
-  path === "/cctv/jatipadang" ||
-  path.startsWith("/cctv/jatipadang/")
-) {
+// CCTV ROUTES
+// Keep dashboard links on the management domain and redirect to each DVR Worker.
+// Subpaths and query strings are preserved.
+const cctvRoutes = [
+  { prefix: "/cctv/jatipadang", hostname: "dvr.jayantiserver.my.id" },
+  { prefix: "/cctv/antasari", hostname: "dvr-antasari.jayantiserver.my.id" },
+  { prefix: "/cctv/tangerang", hostname: "dvr-tangerang.jayantiserver.my.id" }
+];
+
+const cctvRoute = cctvRoutes.find(route =>
+  path === route.prefix || path.startsWith(route.prefix + "/")
+);
+
+if (cctvRoute) {
   const target = new URL(request.url);
   target.protocol = "https:";
-  target.hostname = "dvr.jayantiserver.my.id";
+  target.hostname = cctvRoute.hostname;
   target.port = "";
   target.pathname = target.pathname.replace(
-    /^\/cctv\/jatipadang(?=\/|$)/,
+    new RegExp("^" + cctvRoute.prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=/|$)"),
     ""
   ) || "/";
   return Response.redirect(target.toString(), 308);
