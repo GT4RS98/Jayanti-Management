@@ -526,6 +526,109 @@ body::before {
 
 </style>
 
+<style id="aurora-minimal-gradient-refine">
+/* Minimal aurora: 15% glass, reduced blur, clear content */
+:root {
+  --surface:rgba(255,255,255,.15) !important;
+  --soft:rgba(255,255,255,.15) !important;
+  --hover:rgba(255,255,255,.15) !important;
+  --line:rgba(91,123,164,.24) !important;
+  --line2:rgba(91,123,164,.34) !important;
+  --accentSoft:rgba(55,125,220,.15) !important;
+  --greenSoft:rgba(22,150,108,.15) !important;
+  --redSoft:rgba(210,70,90,.15) !important;
+  --amberSoft:rgba(190,135,35,.15) !important;
+}
+:root[data-theme="dark"] {
+  --surface:rgba(153,190,238,.15) !important;
+  --soft:rgba(153,190,238,.15) !important;
+  --hover:rgba(153,190,238,.15) !important;
+  --line:rgba(177,205,245,.24) !important;
+  --line2:rgba(177,205,245,.36) !important;
+  --accentSoft:rgba(91,157,255,.15) !important;
+  --greenSoft:rgba(49,207,151,.15) !important;
+  --redSoft:rgba(255,105,125,.15) !important;
+  --amberSoft:rgba(255,197,86,.15) !important;
+}
+/* Calm two-tone gradients replace photographic section backgrounds */
+html { background:#edf3fa !important; }
+body {
+  background:linear-gradient(135deg,#edf3fa 0%,#e7eef7 52%,#f3f6fb 100%) fixed !important;
+}
+:root[data-theme="dark"] html { background:#0b1728 !important; }
+:root[data-theme="dark"] body {
+  background:linear-gradient(135deg,#091522 0%,#12243a 55%,#0d1b2d 100%) fixed !important;
+}
+.visual-overview,.visual-cctv,.visual-analytics {
+  background-image:linear-gradient(135deg,rgba(255,255,255,.15),rgba(210,226,247,.15)) !important;
+  background-color:transparent !important;
+  background-attachment:scroll !important;
+  background-size:cover !important;
+}
+:root[data-theme="dark"] .visual-overview,
+:root[data-theme="dark"] .visual-cctv,
+:root[data-theme="dark"] .visual-analytics {
+  background-image:linear-gradient(135deg,rgba(185,210,245,.15),rgba(105,145,195,.15)) !important;
+  background-color:transparent !important;
+}
+.visual-section:before {
+  background:linear-gradient(115deg,rgba(255,255,255,.15),transparent 70%) !important;
+}
+:root[data-theme="dark"] .visual-section:before {
+  background:linear-gradient(115deg,rgba(190,215,250,.15),transparent 70%) !important;
+}
+/* Consistent 15% translucent glass on all main UI surfaces */
+.topbar,.visual-section,.metric-card,.chart-card,.branch-card,
+.summary-tile,.table-wrap,.panel,.pill,.theme-toggle,.action-disabled,th {
+  background-color:var(--surface) !important;
+  -webkit-backdrop-filter:blur(12px) saturate(145%) !important;
+  backdrop-filter:blur(12px) saturate(145%) !important;
+}
+.metric-card,.chart-card,.branch-card,.summary-tile,.table-wrap,.panel {
+  background-image:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.035)) !important;
+}
+:root[data-theme="dark"] .metric-card,
+:root[data-theme="dark"] .chart-card,
+:root[data-theme="dark"] .branch-card,
+:root[data-theme="dark"] .summary-tile,
+:root[data-theme="dark"] .table-wrap,
+:root[data-theme="dark"] .panel {
+  background-image:linear-gradient(135deg,rgba(190,215,250,.15),rgba(100,140,195,.035)) !important;
+}
+.visual-section { background-image:linear-gradient(135deg,rgba(255,255,255,.15),rgba(210,226,247,.035)) !important; }
+:root[data-theme="dark"] .visual-section {
+  background-image:linear-gradient(135deg,rgba(190,215,250,.15),rgba(100,140,195,.035)) !important;
+}
+/* Keep every important foreground fully opaque and readable */
+:root { --text:#10233d !important; --muted:#344b68 !important; --muted2:#425b78 !important; }
+:root[data-theme="dark"] { --text:#f4f8ff !important; --muted:#d4e2f6 !important; --muted2:#b9cce7 !important; }
+.brand h1,.page-intro h2,.section-heading h2,.metric-value,.chart-title,
+.chart-value,.branch-name,.summary-tile .number,.info-value,
+td:first-child,.footer strong {
+  color:var(--text) !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+.metric-label,.metric-detail,.chart-subtitle,.branch-location,.info-label,
+.legend,.page-intro p,.section-heading p,.last-update,.kicker,.footer,.empty,th,td {
+  color:var(--muted) !important;
+  opacity:1 !important;
+}
+.footer { opacity:1 !important; }
+canvas,.metric-icon svg,.action-link svg,.dot,.status-badge { opacity:1 !important; }
+.metric-icon { background:var(--accentSoft) !important; }
+.action-link { color:var(--accent) !important; background:var(--accentSoft) !important; border-color:var(--line2) !important; }
+.status-badge.online { color:var(--green) !important; background:var(--greenSoft) !important; }
+.status-badge.offline { color:var(--red) !important; background:var(--redSoft) !important; }
+.status-badge:not(.online):not(.offline) { color:var(--amber) !important; background:var(--amberSoft) !important; }
+@media(prefers-reduced-transparency:reduce) {
+  .topbar,.visual-section,.metric-card,.chart-card,.branch-card,
+  .summary-tile,.table-wrap,.panel,.pill,.theme-toggle,.action-disabled,th {
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
+}
+</style>
 </head>
 <body>
 <main class="container">
