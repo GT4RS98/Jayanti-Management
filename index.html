@@ -205,6 +205,89 @@ td,th { border-color:var(--line) !important; }
 @media(prefers-reduced-motion:reduce) {
   *,*:before,*:after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
+
+/* Liquid Glass clarity pass: clearer translucent surfaces and glossy reflections */
+:root {
+  --surface: rgba(255,255,255,.30);
+  --soft: rgba(255,255,255,.24);
+  --hover: rgba(255,255,255,.46);
+  --line: rgba(255,255,255,.52);
+  --line2: rgba(255,255,255,.68);
+  --shadow: 0 18px 48px rgba(48,83,137,.105);
+}
+:root[data-theme="dark"] {
+  --surface: rgba(15,29,49,.40);
+  --soft: rgba(27,44,67,.36);
+  --hover: rgba(39,61,91,.54);
+  --line: rgba(177,207,248,.19);
+  --line2: rgba(177,207,248,.29);
+  --shadow: 0 20px 52px rgba(0,0,0,.30);
+}
+.topbar,.visual-section,.metric-card,.chart-card,.branch-card,
+.summary-tile,.table-wrap,.panel {
+  -webkit-backdrop-filter: blur(32px) saturate(190%) contrast(1.035);
+  backdrop-filter: blur(32px) saturate(190%) contrast(1.035);
+}
+.topbar {
+  background:
+    linear-gradient(128deg,rgba(255,255,255,.52),rgba(255,255,255,.10) 48%,rgba(255,255,255,.25)),
+    var(--surface) !important;
+  border-color:rgba(255,255,255,.66);
+  box-shadow:0 18px 48px rgba(48,83,137,.10),
+    inset 0 1.5px 0 rgba(255,255,255,.82),
+    inset 0 -1px 0 rgba(255,255,255,.20) !important;
+}
+.visual-section,.metric-card,.chart-card,.branch-card,.summary-tile,.table-wrap,.panel {
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.10) 34%,rgba(255,255,255,.025) 62%,rgba(255,255,255,.22) 100%),
+    var(--surface) !important;
+  border-color:rgba(255,255,255,.56) !important;
+  box-shadow:0 16px 42px rgba(49,82,132,.085),
+    inset 0 1.5px 0 rgba(255,255,255,.76),
+    inset 1px 0 0 rgba(255,255,255,.28),
+    inset 0 -1px 0 rgba(255,255,255,.18) !important;
+}
+:root[data-theme="dark"] .topbar {
+  background:
+    linear-gradient(128deg,rgba(183,211,255,.16),rgba(105,157,235,.035) 48%,rgba(170,190,255,.09)),
+    var(--surface) !important;
+  border-color:rgba(183,211,255,.23);
+  box-shadow:0 20px 52px rgba(0,0,0,.30),
+    inset 0 1.5px 0 rgba(222,237,255,.22),
+    inset 0 -1px 0 rgba(143,183,241,.08) !important;
+}
+:root[data-theme="dark"] .visual-section,
+:root[data-theme="dark"] .metric-card,
+:root[data-theme="dark"] .chart-card,
+:root[data-theme="dark"] .branch-card,
+:root[data-theme="dark"] .summary-tile,
+:root[data-theme="dark"] .table-wrap,
+:root[data-theme="dark"] .panel {
+  background:
+    linear-gradient(135deg,rgba(177,207,255,.13) 0%,rgba(103,151,221,.035) 36%,rgba(13,28,48,.06) 65%,rgba(159,184,255,.075) 100%),
+    var(--surface) !important;
+  border-color:rgba(177,207,255,.22) !important;
+  box-shadow:0 20px 48px rgba(0,0,0,.27),
+    inset 0 1.5px 0 rgba(224,239,255,.19),
+    inset 1px 0 0 rgba(194,218,255,.075),
+    inset 0 -1px 0 rgba(139,178,235,.07) !important;
+}
+.pill,.theme-toggle {
+  background:linear-gradient(135deg,rgba(255,255,255,.54),rgba(255,255,255,.16)),var(--surface) !important;
+  -webkit-backdrop-filter:blur(28px) saturate(190%);
+  backdrop-filter:blur(28px) saturate(190%);
+  border-color:rgba(255,255,255,.62) !important;
+}
+:root[data-theme="dark"] .pill,
+:root[data-theme="dark"] .theme-toggle {
+  background:linear-gradient(135deg,rgba(183,211,255,.15),rgba(104,150,220,.035)),var(--surface) !important;
+  border-color:rgba(177,207,255,.23) !important;
+}
+.action-link {
+  -webkit-backdrop-filter:blur(24px) saturate(185%);
+  backdrop-filter:blur(24px) saturate(185%);
+}
+
 </style>
 
 </head>
