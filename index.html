@@ -83,9 +83,9 @@ const API_ENDPOINT="/api/metrics",REFRESH_INTERVAL=3000,MAX_SAMPLES=60,$=id=>doc
 const HISTORY={cpu:[],ram:[],temp:[],download:[],upload:[]};
 const BRANCHES=[
  {key:"jati_padang",aliases:["jati_padang","jatipadang","jati"],name:"Jati Padang",address:"192.168.100.168",fallbackUrl:"/cctv/jatipadang/"},
- {key:"antasari",aliases:["antasari"],name:"Antasari",address:"192.168.1.88",fallbackUrl:"https://dvr-antasari.jayantiserver.my.id/",actionLabel:"Buka DVR"},
+ {key:"antasari",aliases:["antasari"],name:"Antasari",address:"192.168.1.88",fallbackUrl:"/cctv/antasari/"},
  {key:"kalimalang",aliases:["kalimalang","kali_malang"],name:"Kalimalang",address:"Belum dilaporkan"},
- {key:"tangerang",aliases:["tangerang"],name:"Tangerang",address:"Belum dilaporkan"}
+ {key:"tangerang",aliases:["tangerang"],name:"Tangerang",address:"192.168.1.33",fallbackUrl:"/cctv/tangerang/"}
 ];
 let isUpdating=false,latestData=null,lastSuccessfulUpdate=null,resizeTimer=null;
 function setText(id,value){const el=$(id);if(el)el.textContent=value}
@@ -120,7 +120,7 @@ function renderBranchCards(data){
  $("branch-grid").innerHTML=BRANCHES.map(cfg=>{
   const b=findBranchData(data,cfg),bs=branchState(b),ds=readBoolean([b&&b.dvr_online,b&&b.cctv_online,nested(b,"dvr.online"),nested(b,"cctv.online")])??bs;if(bs===true)bo++;
   const ip=b&&(b.dvr_ip||b.ip||nested(b,"dvr.ip"))||cfg.address,url=safeUrl(b&&(b.dvr_url||b.cctv_url||b.url||nested(b,"dvr.url")||nested(b,"cctv.url")))||cfg.fallbackUrl||null,lat=latency(b);
-  return `<article class="branch-card"><div class="branch-top"><div><h3 class="branch-name">${esc(cfg.name)}</h3><div class="branch-location">${esc(ip)}</div></div><span class="status-badge ${stateClass(bs)}">${stateText(bs)}</span></div><div class="separator"></div><div class="branch-info"><div class="info-row"><span class="info-label">CCTV connectivity</span><span class="info-value ${stateClass(ds)||"unknown"}">${stateText(ds)}</span></div><div class="info-row"><span class="info-label">Latency</span><span class="info-value">${lat===null?"N/A":fmt(lat)+" ms"}</span></div></div><div class="branch-actions">${url?`<a class="action-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3h7v7m-1-6-9 9"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>${esc(cfg.actionLabel||"Open CCTV")}</a>`:`<span class="action-disabled">URL CCTV belum tersedia</span>`}</div></article>`
+  return `<article class="branch-card"><div class="branch-top"><div><h3 class="branch-name">${esc(cfg.name)}</h3><div class="branch-location">${esc(ip)}</div></div><span class="status-badge ${stateClass(bs)}">${stateText(bs)}</span></div><div class="separator"></div><div class="branch-info"><div class="info-row"><span class="info-label">CCTV connectivity</span><span class="info-value ${stateClass(ds)||"unknown"}">${stateText(ds)}</span></div><div class="info-row"><span class="info-label">Latency</span><span class="info-value">${lat===null?"N/A":fmt(lat)+" ms"}</span></div></div><div class="branch-actions">${url?`<a class="action-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3h7v7m-1-6-9 9"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>${"Buka CCTV"}</a>`:`<span class="action-disabled">URL CCTV belum tersedia</span>`}</div></article>`
  }).join("");
  setText("branch-online-count",`${bo} / 4`)
 }
