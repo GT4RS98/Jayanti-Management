@@ -103,10 +103,7 @@ if (cctvRoute) {
   target.protocol = "https:";
   target.hostname = cctvRoute.hostname;
   target.port = "";
-  target.pathname = target.pathname.replace(
-    new RegExp("^" + cctvRoute.prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=/|$)"),
-    ""
-  ) || "/";
+  target.pathname = target.pathname.slice(cctvRoute.prefix.length) || "/";
   return Response.redirect(target.toString(), 308);
 }
 
