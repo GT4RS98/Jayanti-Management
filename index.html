@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b2a57">
 <meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>Jayanti Network Control Center</title>
 <style>
 :root{color-scheme:light;--ink:#f4f8ff;--muted:#bdcce2;--line:rgba(220,237,255,.18);--surface:rgba(255,255,255,.10);--soft:rgba(255,255,255,.08);--blue:#8bc5ff;--accent:#79baff;--green:#65e0b0;--red:#ff929e;--amber:#ffd27a}
@@ -25,7 +28,7 @@ html{min-height:100%;background:#071a3b}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.metric-card,.branch-card,.chart-card,.summary-tile,.connection{background:rgba(18,48,88,.88)}}
 @media(prefers-reduced-transparency:reduce){.metric-card,.branch-card,.chart-card,.summary-tile,.connection{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(18,48,88,.92)}}
 *{box-sizing:border-box}
-body{min-height:100vh;margin:0;background-color:#071a3b;background-image:linear-gradient(rgba(5,24,55,.48),rgba(3,16,39,.68)),url("https://raw.githubusercontent.com/GT4RS98/Jayanti-Management/d1fcf94355458f2cbabf77d9bada9942d596ba81/windows-11-bloom-3840x2160-14430.jpg");background-position:center center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed;color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body{min-height:100vh;margin:0;background-color:#071a3b;background-image:linear-gradient(rgba(5,24,55,.48),rgba(3,16,39,.68)),url("https://raw.githubusercontent.com/GT4RS98/Jayanti-Management/d1fcf94355458f2cbabf77d9bada9942d596ba81/windows-11-bloom-3840x2160-14430.jpg");background-position:center center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed;color:var(--ink);font:14px/1.6 "Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .container{width:min(1160px,calc(100% - 40px));margin:0 auto;padding:30px 0 24px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:22px;border-bottom:1px solid var(--line)}
 .brand h1{margin:0;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.45px}
@@ -84,6 +87,45 @@ canvas{display:block;width:100%;height:150px;margin-top:10px}
 .footer strong{color:#344256;font-weight:700}.refresh{display:flex;align-items:center;gap:6px}
 @media(max-width:820px){.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.charts-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.container{width:min(100% - 28px,1160px);padding-top:20px}.topbar{align-items:flex-start;flex-direction:column}.brand h1{font-size:19px}.section{margin-top:24px}.section-heading{align-items:flex-start;flex-direction:column}.branch-grid{grid-template-columns:1fr}.metric-value{font-size:22px}.footer{align-items:flex-start;flex-direction:column}}
+
+/* Unified glass surface and dashboard typography */
+.metric-card,.branch-card,.chart-card,.summary-tile,.connection{
+ background:rgba(255,255,255,.10);
+ border-color:rgba(230,242,255,.20);
+ backdrop-filter:blur(22px) saturate(145%);
+ -webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+.metric-card,.branch-card,.chart-card,.summary-tile{
+ box-shadow:0 10px 32px rgba(1,12,32,.16),inset 0 1px 0 rgba(255,255,255,.13);
+}
+.connection{font-weight:700;letter-spacing:.45px;transition:color .2s ease,border-color .2s ease,background .2s ease}
+.connection.online{color:#72f0b5;border-color:rgba(101,224,176,.58);background:rgba(16,185,129,.10)}
+.connection.offline{color:#ff9aa5;border-color:rgba(255,146,158,.58);background:rgba(239,68,68,.10)}
+.connection.online .dot{background:#35e69a;box-shadow:0 0 10px rgba(53,230,154,.75)}
+.connection.offline .dot{background:#ff596b;box-shadow:0 0 10px rgba(255,89,107,.72)}
+.brand h1,.section-heading h2,.page-title,.branch-name,.chart-title{font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif;font-weight:700;letter-spacing:-.025em}
+.metric-label,.info-label,.summary-tile .label,.status-badge{font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif;font-weight:600}
+.metric-value,.summary-tile .number,.chart-value{font-variant-numeric:tabular-nums;font-weight:700}
+
+
+/* PR #22: enforce one consistent 10% glass treatment */
+.metric-card,.branch-card,.chart-card,.summary-tile,.connection{
+ background:rgba(255,255,255,.10) !important;
+}
+.metric-card,.branch-card,.chart-card,.summary-tile{
+ border:1px solid rgba(230,242,255,.20);
+}
+.branch-card,.chart-card{
+ color:var(--ink);
+}
+.branch-card .branch-name,.chart-card .chart-title{
+ color:#f4f8ff;
+}
+.branch-card .branch-location,.branch-card .info-label,
+.chart-card .chart-subtitle{
+ color:#bdcce2;
+}
+
 </style>
 </head>
 <body>
@@ -140,7 +182,7 @@ function metricValue(m,label){const r=lastRow(m);if(!r||!Array.isArray(m.labels)
 function metricDirect(data,paths){for(const p of paths){const v=p.split(".").reduce((o,k)=>o&&o[k]!==undefined?o[k]:undefined,data);const n=finiteNumber(v);if(n!==null)return n}return null}
 function calculateCPU(data){const row=lastRow(data.cpu);if(!row||!Array.isArray(data.cpu.labels))return metricDirect(data,["cpu_usage","cpu.usage","cpu.percent"]);let total=0,found=false;for(const key of ["user","system","nice","irq","softirq","iowait"]){const i=data.cpu.labels.indexOf(key);if(i>=0){const n=finiteNumber(row[i]);if(n!==null){total+=n;found=true}}}return found?total:metricDirect(data,["cpu_usage","cpu.usage","cpu.percent"])}
 function pushHistory(k,v){if(Number.isFinite(v)){HISTORY[k].push(v);if(HISTORY[k].length>MAX_SAMPLES)HISTORY[k].shift()}}
-function setConnection(state,label){$("connection-dot").className="dot "+(state===true?"online":state===false?"offline":"");setText("connection-label",label)}
+function setConnection(state,label){const el=document.querySelector(".connection");if(el)el.className="connection "+(state===true?"online":state===false?"offline":"");$("connection-dot").className="dot "+(state===true?"online":state===false?"offline":"");setText("connection-label",label)}
 function timestamp(d=new Date()){return d.toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})}
 function renderMetrics(data){
  const cpu=calculateCPU(data),temp=metricValue(data.cpu_temp,"input")??metricDirect(data,["cpu_temp_c","temperature.cpu"]),power=metricValue(data.cpu_power,"power")??metricDirect(data,["cpu_power_w","power.cpu"]);
