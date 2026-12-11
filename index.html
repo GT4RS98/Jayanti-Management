@@ -28,7 +28,7 @@ html{min-height:100%;background:#071a3b}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.metric-card,.branch-card,.chart-card,.summary-tile,.connection{:rgba(18,48,88,.88)}}
 @media(prefers-reduced-transparency:reduce){.metric-card,.branch-card,.chart-card,.summary-tile,.connection{backdrop-filter:none;-webkit-backdrop-filter:none;:rgba(18,48,88,.92)}}
 *{box-sizing:border-box}
-body{min-height:100vh;margin:0;background-color:#071a3b;background-image:linear-gradient(rgba(5,24,55,.48),rgba(3,16,39,.68)),url("https://images5.alphacoders.com/119/thumb-1920-1193767.jpg");background-position:center center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed;color:var(--ink);font:14px/1.6 "Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{min-height:100vh;margin:0;background-color:#071a3b;background-image:linear-gradient(rgba(5,24,55,.48),rgba(3,16,39,.68)),url("https://raw.githubusercontent.com/GT4RS98/Jayanti-Management/refs/heads/main/blue-abstract-3840x2160-25121.jpg");background-position:center center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed;color:var(--ink);font:14px/1.6 "Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .container{width:min(1160px,calc(100% - 40px));margin:0 auto;padding:30px 0 24px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:22px;border-bottom:1px solid var(--line)}
 .brand h1{margin:0;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.45px}
@@ -76,12 +76,12 @@ body{min-height:100vh;margin:0;background-color:#071a3b;background-image:linear-
 @media(prefers-reduced-motion:reduce){.super-button,.super-button .arrow{transition:none}.super-button::before{animation:none}}
 .action-disabled{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px}
 .charts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.chart-card{min-width:0;padding:15px 16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.chart-card{min-width:0;padding:15px 16px;border:1px solid var(--line);border-radius:10px;:#fff}
 .chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .chart-title{font-size:12px;font-weight:700}.chart-value{font-size:12px;font-weight:700;color:#40516a}
 .chart-subtitle{margin-top:3px;color:var(--muted);font-size:11px}
 canvas{display:block;width:100%;height:150px;margin-top:10px}
-.legend{display:flex;gap:14px;color:var(--muted);font-size:10px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:7px;height:7px;border-radius:50%;background:var(--blue)}.legend i.green{background:var(--green)}
+.legend{display:flex;gap:14px;color:var(--muted);font-size:10px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:7px;height:7px;border-radius:50%;:var(--blue)}.legend i.green{:var(--green)}
 .empty{padding:16px;color:var(--muted);font-size:12px}
 .footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
 .footer strong{color:#344256;font-weight:700}.refresh{display:flex;align-items:center;gap:6px}
@@ -90,7 +90,7 @@ canvas{display:block;width:100%;height:150px;margin-top:10px}
 
 /* Unified glass surface and dashboard typography */
 .metric-card,.branch-card,.chart-card,.summary-tile,.connection{
- background:rgba(255,255,255,.10);
+ :rgba(255,255,255,.10);
  border-color:rgba(230,242,255,.20);
  backdrop-filter:blur(22px) saturate(145%);
  -webkit-backdrop-filter:blur(22px) saturate(145%);
