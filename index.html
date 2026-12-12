@@ -25,8 +25,8 @@ html{min-height:100%;background:#071a3b}
 .footer strong{color:#f4f8ff}
 .action-disabled{border-color:var(--line);background:rgba(255,255,255,.08);color:var(--muted)}
 .branch-summary{flex-wrap:wrap}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.metric-card,.branch-card,.chart-card,.summary-tile,.connection{:rgba(18,48,88,.88)}}
-@media(prefers-reduced-transparency:reduce){.metric-card,.branch-card,.chart-card,.summary-tile,.connection{backdrop-filter:none;-webkit-backdrop-filter:none;:rgba(18,48,88,.92)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.metric-card,.branch-card,.chart-card,.summary-tile,.connection{background:rgba(18,48,88,.88)}}
+@media(prefers-reduced-transparency:reduce){.metric-card,.branch-card,.chart-card,.summary-tile,.connection{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(18,48,88,.92)}}
 *{box-sizing:border-box}
 body{min-height:100vh;margin:0;background-color:#071a3b;background-image:linear-gradient(rgba(5,24,55,.48),rgba(3,16,39,.68)),url("https://raw.githubusercontent.com/GT4RS98/Jayanti-Management/refs/heads/main/blue-abstract-3840x2160-25121.jpg");background-position:center center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed;color:var(--ink);font:14px/1.6 "Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .container{width:min(1160px,calc(100% - 40px));margin:0 auto;padding:30px 0 24px}
@@ -76,12 +76,12 @@ body{min-height:100vh;margin:0;background-color:#071a3b;background-image:linear-
 @media(prefers-reduced-motion:reduce){.super-button,.super-button .arrow{transition:none}.super-button::before{animation:none}}
 .action-disabled{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px}
 .charts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.chart-card{min-width:0;padding:15px 16px;border:1px solid var(--line);border-radius:10px;:#fff}
+.chart-card{min-width:0;padding:15px 16px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.10)}
 .chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .chart-title{font-size:12px;font-weight:700}.chart-value{font-size:12px;font-weight:700;color:#40516a}
 .chart-subtitle{margin-top:3px;color:var(--muted);font-size:11px}
 canvas{display:block;width:100%;height:150px;margin-top:10px}
-.legend{display:flex;gap:14px;color:var(--muted);font-size:10px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:7px;height:7px;border-radius:50%;:var(--blue)}.legend i.green{:var(--green)}
+.legend{display:flex;gap:14px;color:var(--muted);font-size:10px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:7px;height:7px;border-radius:50%;background:var(--blue)}.legend i.green{background:var(--green)}
 .empty{padding:16px;color:var(--muted);font-size:12px}
 .footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
 .footer strong{color:#344256;font-weight:700}.refresh{display:flex;align-items:center;gap:6px}
@@ -90,7 +90,7 @@ canvas{display:block;width:100%;height:150px;margin-top:10px}
 
 /* Unified glass surface and dashboard typography */
 .metric-card,.branch-card,.chart-card,.summary-tile,.connection{
- :rgba(255,255,255,.10);
+ background:rgba(255,255,255,.10);
  border-color:rgba(230,242,255,.20);
  backdrop-filter:blur(22px) saturate(145%);
  -webkit-backdrop-filter:blur(22px) saturate(145%);
@@ -140,10 +140,13 @@ canvas{display:block;width:100%;height:150px;margin-top:10px}
   <article class="metric-card"><div class="metric-top"><span class="metric-label">CPU Usage</span><span class="metric-icon">▦</span></div><div class="metric-value" id="cpu">--%</div><div class="metric-detail">Processor utilization</div></article>
   <article class="metric-card"><div class="metric-top"><span class="metric-label">CPU Temperature</span><span class="metric-icon">♨</span></div><div class="metric-value" id="temp">-- °C</div><div class="metric-detail">Processor temperature</div></article>
   <article class="metric-card"><div class="metric-top"><span class="metric-label">RAM Usage</span><span class="metric-icon">▤</span></div><div class="metric-value" id="ram">--%</div><div class="metric-detail" id="ram-detail">Memory utilization</div></article>
-  <article class="metric-card"><div class="metric-top"><span class="metric-label">Storage Usage</span><span class="metric-icon">▣</span></div><div class="metric-value" id="storage">--%</div><div class="metric-detail" id="storage-detail">Disk utilization</div></article>
+  <article class="metric-card"><div class="metric-top"><span class="metric-label">/data Storage</span><span class="metric-icon">▣</span></div><div class="metric-value" id="storage">--%</div><div class="metric-detail" id="storage-detail">Nextcloud data filesystem</div></article>
+  <article class="metric-card"><div class="metric-top"><span class="metric-label">SSD Temperature</span><span class="metric-icon">♨</span></div><div class="metric-value" id="ssd-temp">-- °C</div><div class="metric-detail">SMART temperature · sda</div></article>
+  <article class="metric-card"><div class="metric-top"><span class="metric-label">SSD Read</span><span class="metric-icon">↓</span></div><div class="metric-value" id="disk-read">-- MB/s</div><div class="metric-detail">Physical disk throughput</div></article>
+  <article class="metric-card"><div class="metric-top"><span class="metric-label">SSD Write</span><span class="metric-icon">↑</span></div><div class="metric-value" id="disk-write">-- MB/s</div><div class="metric-detail">Physical disk throughput</div></article>
   <article class="metric-card"><div class="metric-top"><span class="metric-label">CPU Power</span><span class="metric-icon">ϟ</span></div><div class="metric-value" id="power">-- W</div><div class="metric-detail">Processor power</div></article>
-  <article class="metric-card"><div class="metric-top"><span class="metric-label">Network Download</span><span class="metric-icon">↓</span></div><div class="metric-value" id="download">--</div><div class="metric-detail">API received value</div></article>
-  <article class="metric-card"><div class="metric-top"><span class="metric-label">Network Upload</span><span class="metric-icon">↑</span></div><div class="metric-value" id="upload">--</div><div class="metric-detail">API sent value</div></article>
+  <article class="metric-card"><div class="metric-top"><span class="metric-label">WireGuard Download</span><span class="metric-icon">↓</span></div><div class="metric-value" id="download">--</div><div class="metric-detail">WireGuard interface traffic</div></article>
+  <article class="metric-card"><div class="metric-top"><span class="metric-label">WireGuard Upload</span><span class="metric-icon">↑</span></div><div class="metric-value" id="upload">--</div><div class="metric-detail">WireGuard interface traffic</div></article>
   <article class="metric-card status-card"><div class="metric-top"><span class="metric-label">Server Status</span><span class="metric-icon">●</span></div><div class="metric-value" id="server-status">CHECKING</div><div class="metric-detail" id="server-detail">Menunggu respons API</div></article>
  </div>
 </section>
@@ -158,7 +161,7 @@ canvas{display:block;width:100%;height:150px;margin-top:10px}
   <article class="chart-card"><div class="chart-head"><span class="chart-title">CPU Performance</span><span class="chart-value" id="cpu-chart-value">--%</span></div><div class="chart-subtitle">Processor utilization</div><canvas id="cpuChart" aria-label="Grafik riwayat penggunaan CPU"></canvas></article>
   <article class="chart-card"><div class="chart-head"><span class="chart-title">Memory Usage</span><span class="chart-value" id="ram-chart-value">--%</span></div><div class="chart-subtitle">RAM utilization</div><canvas id="ramChart" aria-label="Grafik riwayat penggunaan RAM"></canvas></article>
   <article class="chart-card"><div class="chart-head"><span class="chart-title">CPU Temperature</span><span class="chart-value" id="temp-chart-value">-- °C</span></div><div class="chart-subtitle">Processor temperature</div><canvas id="tempChart" aria-label="Grafik riwayat temperatur CPU"></canvas></article>
-  <article class="chart-card"><div class="chart-head"><span class="chart-title">Network Activity</span><span class="chart-value">Download / Upload</span></div><div class="chart-subtitle">Values reported by server API</div><canvas id="networkChart" aria-label="Grafik aktivitas jaringan"></canvas><div class="legend"><span><i></i>Download</span><span><i class="green"></i>Upload</span></div></article>
+  <article class="chart-card"><div class="chart-head"><span class="chart-title">Network Activity</span><span class="chart-value">Download / Upload</span></div><div class="chart-subtitle">WireGuard interface traffic, not Nextcloud file transfers</div><canvas id="networkChart" aria-label="Grafik aktivitas jaringan"></canvas><div class="legend"><span><i></i>Download</span><span><i class="green"></i>Upload</span></div></article>
  </div>
 </section>
 <footer class="footer"><div><strong>Jayanti Network Control Center</strong><br>Monitoring dashboard</div><div class="refresh"><span>Auto refresh setiap 3 detik</span></div></footer>
@@ -187,9 +190,10 @@ function timestamp(d=new Date()){return d.toLocaleString("id-ID",{timeZone:"Asia
 function renderMetrics(data){
  const cpu=calculateCPU(data),temp=metricValue(data.cpu_temp,"input")??metricDirect(data,["cpu_temp_c","temperature.cpu"]),power=metricValue(data.cpu_power,"power")??metricDirect(data,["cpu_power_w","power.cpu"]);
  const ru=metricValue(data.ram,"used")??metricDirect(data,["memory.used"]),rf=metricValue(data.ram,"free")??metricDirect(data,["memory.free"]),rc=metricValue(data.ram,"cached")??metricDirect(data,["memory.cached"])??0,rb=metricValue(data.ram,"buffers")??metricDirect(data,["memory.buffers"])??0,rt=ru!==null&&rf!==null?ru+rf+rc+rb:null,rp=rt>0?ru/rt*100:metricDirect(data,["ram_percent","memory.percent"]);
- const du=metricValue(data.storage,"used")??metricDirect(data,["disk.used"]),da=metricValue(data.storage,"avail")??metricDirect(data,["disk.avail"]),dr=metricValue(data.storage,"reserved for root")??metricDirect(data,["disk.reserved"])??0,dt=du!==null&&da!==null?du+da+dr:null,dp=dt>0?du/dt*100:metricDirect(data,["storage_percent","disk.percent"]);
+ const sd=data.storage_data||null,du=metricValue(sd,"used"),da=metricValue(sd,"avail"),dr=metricValue(sd,"reserved for root")??0,dt=du!==null&&da!==null?du+da+dr:null,dp=dt>0?du/dt*100:null;
+ const ssdTemp=metricValue(data.ssd_temp,"temperature"),diskRead=metricValue(data.disk_io,"reads"),diskWrite=metricValue(data.disk_io,"writes");
  const down=metricValue(data.network,"received")??metricDirect(data,["network.download","network.received"]),up=metricValue(data.network,"sent")??metricDirect(data,["network.upload","network.sent"]);
- setText("cpu",fmt(cpu)+"%");setText("temp",fmt(temp)+" °C");setText("ram",fmt(rp)+"%");setText("ram-detail",ru!==null?fmt(ru/1024)+" GB used":"Memory utilization");setText("storage",fmt(dp)+"%");setText("storage-detail",du!==null?fmt(du)+" GB used":"Disk utilization");setText("power",fmt(power)+" W");setText("download",fmt(down));setText("upload",fmt(up));setText("cpu-chart-value",fmt(cpu)+"%");setText("ram-chart-value",fmt(rp)+"%");setText("temp-chart-value",fmt(temp)+" °C");
+ setText("cpu",fmt(cpu)+"%");setText("temp",fmt(temp)+" °C");setText("ram",fmt(rp)+"%");setText("ram-detail",ru!==null?fmt(ru/1024)+" GB used":"Memory utilization");setText("storage",fmt(dp)+"%");setText("storage-detail",du!==null?fmt(du)+" GiB used / "+fmt(dt)+" GiB total":"Waiting for /data metric");setText("ssd-temp",fmt(ssdTemp,0)+" °C");setText("disk-read",diskRead===null?"-- MB/s":fmt(Math.abs(diskRead)*1024/1000000,3)+" MB/s");setText("disk-write",diskWrite===null?"-- MB/s":fmt(Math.abs(diskWrite)*1024/1000000,3)+" MB/s");setText("power",fmt(power)+" W");setText("download",fmt(down));setText("upload",fmt(up));setText("cpu-chart-value",fmt(cpu)+"%");setText("ram-chart-value",fmt(rp)+"%");setText("temp-chart-value",fmt(temp)+" °C");
  pushHistory("cpu",cpu);pushHistory("ram",rp);pushHistory("temp",temp);pushHistory("download",down);pushHistory("upload",up);renderCharts()
 }
 function nested(o,p){return p.split(".").reduce((v,k)=>v&&v[k]!==undefined?v[k]:undefined,o)}
