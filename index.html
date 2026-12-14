@@ -34,6 +34,11 @@ body{min-height:100vh;margin:0;background-color:#071a3b;background-image:linear-
 .brand h1{margin:0;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.45px}
 .brand p{margin:5px 0 0;color:var(--muted);font-size:12px}
 .connection{display:flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:#e4efff;font-size:11px;font-weight:650;letter-spacing:.35px;white-space:nowrap}
+.header-status{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+.uptime-badge{display:flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(101,224,176,.42);border-radius:999px;background:rgba(16,185,129,.08);white-space:nowrap}
+.uptime-label{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.55px}
+.uptime-value{color:#72f0b5;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+
 .dot{width:8px;height:8px;border-radius:50%;background:#d49a37}.dot.online{background:var(--green)}.dot.offline{background:var(--red)}
 .section{margin-top:28px}
 .section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
@@ -86,7 +91,7 @@ canvas{display:block;width:100%;height:150px;margin-top:10px}
 .footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
 .footer strong{color:#344256;font-weight:700}.refresh{display:flex;align-items:center;gap:6px}
 @media(max-width:820px){.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.charts-grid{grid-template-columns:1fr}}
-@media(max-width:600px){.container{width:min(100% - 28px,1160px);padding-top:20px}.topbar{align-items:flex-start;flex-direction:column}.brand h1{font-size:19px}.section{margin-top:24px}.section-heading{align-items:flex-start;flex-direction:column}.branch-grid{grid-template-columns:1fr}.metric-value{font-size:22px}.footer{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.container{width:min(100% - 28px,1160px);padding-top:20px}.topbar{align-items:flex-start;flex-direction:column}.header-status{justify-content:flex-start}.brand h1{font-size:19px}.section{margin-top:24px}.section-heading{align-items:flex-start;flex-direction:column}.branch-grid{grid-template-columns:1fr}.metric-value{font-size:22px}.footer{align-items:flex-start;flex-direction:column}}
 
 /* Unified glass surface and dashboard typography */
 .metric-card,.branch-card,.chart-card,.summary-tile,.connection{
@@ -132,7 +137,10 @@ canvas{display:block;width:100%;height:150px;margin-top:10px}
 <main class="container">
 <header class="topbar">
  <div class="brand"><h1>Jayanti Network Control Center</h1><p>Server and branch connectivity monitoring</p></div>
- <div class="connection" role="status" aria-live="polite"><span class="dot" id="connection-dot"></span><span id="connection-label">CONNECTING TO SERVER</span></div>
+ <div class="header-status">
+  <div class="connection" role="status" aria-live="polite"><span class="dot" id="connection-dot"></span><span id="connection-label">CONNECTING TO SERVER</span></div>
+  <div class="uptime-badge" role="status" aria-live="polite"><span class="uptime-label">UPTIME</span><span class="uptime-value" id="server-uptime">—</span></div>
+ </div>
 </header>
 <section class="section" aria-labelledby="overview-title">
  <div class="section-heading"><div><h2 id="overview-title">Server Overview</h2><p>Ringkasan kondisi server secara langsung.</p></div><div class="last-update" id="last-update">Last update: menunggu data</div></div>
@@ -220,7 +228,14 @@ function drawChart(id,values,secondary=null){
 }
 function renderCharts(){drawChart("cpuChart",HISTORY.cpu);drawChart("ramChart",HISTORY.ram);drawChart("tempChart",HISTORY.temp);drawChart("networkChart",HISTORY.download,HISTORY.upload)}
 function renderServerStatus(ok,msg){setText("server-status",ok?"ONLINE":"OFFLINE");setText("server-detail",msg);$("server-status").style.color=ok?"var(--green)":"var(--red)"}
-async function update(){if(isUpdating)return;isUpdating=true;try{const r=await fetch(API_ENDPOINT,{method:"GET",cache:"no-store",headers:{Accept:"application/json"}});if(!r.ok)throw Error(`HTTP ${r.status}`);const data=await r.json();if(!data||typeof data!=="object"||Array.isArray(data))throw Error("Format JSON API tidak valid");latestData=data;lastSuccessfulUpdate=new Date();renderMetrics(data);renderBranchCards(data);setConnection(true,"SERVER CONNECTED");renderServerStatus(true,"API menerima data");setText("last-update","Last update: "+timestamp(lastSuccessfulUpdate))}catch(e){console.error("Jayanti dashboard API error:",e);setConnection(false,"CONNECTION ERROR");renderServerStatus(false,e.message||"Gagal mengambil data API");setText("last-update","Last update gagal"+(lastSuccessfulUpdate?" · data terakhir "+timestamp(lastSuccessfulUpdate):""))}finally{isUpdating=false}}
+function formatUptime(value){
+ const seconds=finiteNumber(value);
+ if(seconds===null||seconds<0)return "—";
+ const total=Math.floor(seconds),days=Math.floor(total/86400),hours=Math.floor(total%86400/3600),minutes=Math.floor(total%3600/60);
+ return days>0?days+"d "+String(hours).padStart(2,"0")+"h "+String(minutes).padStart(2,"0")+"m":String(hours).padStart(2,"0")+"h "+String(minutes).padStart(2,"0")+"m";
+}
+
+async function update(){if(isUpdating)return;isUpdating=true;try{const r=await fetch(API_ENDPOINT,{method:"GET",cache:"no-store",headers:{Accept:"application/json"}});if(!r.ok)throw Error(`HTTP ${r.status}`);const data=await r.json();if(!data||typeof data!=="object"||Array.isArray(data))throw Error("Format JSON API tidak valid");latestData=data;lastSuccessfulUpdate=new Date();setText("server-uptime",formatUptime(data.uptime_seconds));renderMetrics(data);renderBranchCards(data);setConnection(true,"SERVER CONNECTED");renderServerStatus(true,"API menerima data");setText("last-update","Last update: "+timestamp(lastSuccessfulUpdate))}catch(e){console.error("Jayanti dashboard API error:",e);setConnection(false,"CONNECTION ERROR");renderServerStatus(false,e.message||"Gagal mengambil data API");setText("last-update","Last update gagal"+(lastSuccessfulUpdate?" · data terakhir "+timestamp(lastSuccessfulUpdate):""))}finally{isUpdating=false}}
 window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(renderCharts,140)});
 update();setInterval(update,REFRESH_INTERVAL);
 </script>
