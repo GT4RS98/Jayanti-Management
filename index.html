@@ -134,6 +134,15 @@ canvas{display:block;width:100%;height:150px;margin-top:10px}
  color:#bdcce2;
 }
 
+
+/* Header status and uptime use the same 10% glass surface as dashboard panels */
+.connection.online,.connection.offline,.uptime-badge{
+ background:rgba(255,255,255,.10) !important;
+ border-color:rgba(230,242,255,.20);
+ backdrop-filter:blur(22px) saturate(145%);
+ -webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+
 </style>
 </head>
 <body>
