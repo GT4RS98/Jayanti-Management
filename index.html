@@ -72,16 +72,17 @@ body{min-height:100vh;margin:0;-color:#071a3b;background-image:linear-gradient(r
 .info-row{display:flex;justify-content:space-between;gap:10px;font-size:11px}
 .info-label{color:var(--muted)}.info-value{font-weight:650;text-align:right;overflow-wrap:anywhere}
 .branch-actions{display:flex;margin-top:15px;align-items:center}
-.super-button{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 23px;border:2px solid rgba(255,255,255,.2);border-radius:100px;background:linear-gradient(145deg,#0f0f0f,#1c1c1c);color:#fff;font-size:13px;font-weight:600;letter-spacing:.35px;text-decoration:none;cursor:pointer;overflow:hidden;box-shadow:0 0 18px rgba(0,255,255,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
-.super-button::before{content:"";position:absolute;inset:-100%;z-index:-1;transform-origin:50% 50%;background:conic-gradient(from 0deg,#00ffff 0deg,#00ffff 70deg,#7c4dff 150deg,#ff00ff 230deg,#00ffff 360deg);animation:superButtonRotate 7s linear infinite;will-change:transform;backface-visibility:hidden}
-.super-button::after{content:"";position:absolute;inset:2px;z-index:-1;border-radius:inherit;background:#0a0a0a}
+.super-button{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:11px 22px;border:1px solid transparent;border-radius:100px;background:linear-gradient(145deg,#0f1728,#17263b);background-clip:padding-box;color:#fff;font-size:13px;font-weight:600;letter-spacing:.35px;text-decoration:none;cursor:pointer;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.16);transition:transform .18s ease,box-shadow .22s ease,border-color .22s ease;transform:translateZ(0);-webkit-tap-highlight-color:transparent}
+.super-button::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:linear-gradient(115deg,#00d9e8 0%,#477dff 48%,#d34bff 100%)}
+.super-button::after{content:"";position:absolute;inset:1.5px;z-index:-1;border-radius:inherit;background:linear-gradient(145deg,#0f1728,#17263b)}
 .super-button span,.super-button .arrow{position:relative;z-index:1}
-.super-button:hover{transform:scale(1.045);border-color:rgba(0,255,255,.72);box-shadow:0 0 12px rgba(0,255,255,.55),0 0 28px rgba(0,255,255,.32),0 0 48px rgba(255,0,255,.18)}
-.super-button:hover .arrow{transform:translateX(6px)}
-.super-button .arrow{width:19px;height:19px;flex:none;color:#00ffff;transition:transform .3s ease}
-.super-button:focus-visible{outline:3px solid #00ffff;outline-offset:4px}
-@keyframes superButtonRotate{from{transform:rotate(0turn)}to{transform:rotate(1turn)}}
-@media(prefers-reduced-motion:reduce){.super-button,.super-button .arrow{transition:none}.super-button::before{animation:none}}
+.super-button:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(0,217,232,.18),0 4px 14px rgba(0,217,232,.18),0 0 20px rgba(115,91,255,.12)}
+.super-button:active{transform:translateY(0) scale(.98);box-shadow:0 1px 5px rgba(0,0,0,.2)}
+.super-button:hover .arrow{transform:translateX(3px)}
+.super-button .arrow{width:19px;height:19px;flex:none;color:#54eaff;transition:transform .18s ease}
+.super-button:focus-visible{outline:2px solid #54eaff;outline-offset:3px}
+html[data-theme="light"] .super-button::after{background:linear-gradient(145deg,#17263b,#263b56)}
+@media(prefers-reduced-motion:reduce){.super-button,.super-button .arrow{transition:none}.super-button:hover,.super-button:active{transform:none}.super-button:hover .arrow{transform:none}}
 .action-disabled{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px}
 .charts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .chart-card{min-width:0;padding:15px 16px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.10)}
