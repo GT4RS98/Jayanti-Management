@@ -77,7 +77,8 @@ body{min-height:100vh;margin:0;-color:#071a3b;background-image:linear-gradient(r
 .super-button::after{content:"";position:absolute;inset:2px;z-index:-1;border-radius:inherit;background:#0a0a0a}
 .super-button span,.super-button .arrow{position:relative;z-index:1}
 .super-button:hover{transform:scale(1.045);border-color:rgba(0,255,255,.72);box-shadow:0 0 12px rgba(0,255,255,.55),0 0 28px rgba(0,255,255,.32),0 0 48px rgba(255,0,255,.18)}
-.super-button:hover .arrow{transform:translateX(6px)}.super-button .arrow{width:19px;height:19px;flex:none;color:#00ffff;transition:transform .3s ease}
+.super-button:hover .arrow{transform:translateX(6px)}
+.super-button .arrow{width:19px;height:19px;flex:none;color:#00ffff;transition:transform .3s ease}
 .super-button:focus-visible{outline:3px solid #00ffff;outline-offset:4px}
 @keyframes superButtonRotate{from{transform:rotate(0turn)}to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.super-button,.super-button .arrow{transition:none}.super-button::before{animation:none}}
@@ -156,7 +157,8 @@ html[data-theme="light"] .brand h1,
 html[data-theme="light"] .section-heading h2,
 html[data-theme="light"] .page-title,
 html[data-theme="light"] .branch-name,
-html[data-theme="light"] .chart-title,html[data-theme="light"] .metric-value,
+html[data-theme="light"] .chart-title,
+html[data-theme="light"] .metric-value,
 html[data-theme="light"] .info-value{color:#17263b}
 html[data-theme="light"] .brand p,
 html[data-theme="light"] .section-heading p,
@@ -235,7 +237,8 @@ html[data-theme="light"] .super-button::after{background:#17263b}
 </main>
 <script>
 "use strict";
-const API_ENDPOINT="/api/metrics",REFRESH_INTERVAL=3000,MAX_SAMPLES=60,$=id=>document.getElementById(id);const HISTORY={cpu:[],ram:[],temp:[],download:[],upload:[]};
+const API_ENDPOINT="/api/metrics",REFRESH_INTERVAL=3000,MAX_SAMPLES=60,$=id=>document.getElementById(id);
+const HISTORY={cpu:[],ram:[],temp:[],download:[],upload:[]};
 const THEME_KEY="jayanti-dashboard-theme";
 function applyTheme(theme){
  const selected=theme==="light"?"light":"dark";
