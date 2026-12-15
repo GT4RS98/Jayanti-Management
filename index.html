@@ -77,8 +77,7 @@ body{min-height:100vh;margin:0;-color:#071a3b;background-image:linear-gradient(r
 .super-button::after{content:"";position:absolute;inset:2px;z-index:-1;border-radius:inherit;background:#0a0a0a}
 .super-button span,.super-button .arrow{position:relative;z-index:1}
 .super-button:hover{transform:scale(1.045);border-color:rgba(0,255,255,.72);box-shadow:0 0 12px rgba(0,255,255,.55),0 0 28px rgba(0,255,255,.32),0 0 48px rgba(255,0,255,.18)}
-.super-button:hover .arrow{transform:translateX(6px)}
-.super-button .arrow{width:19px;height:19px;flex:none;color:#00ffff;transition:transform .3s ease}
+.super-button:hover .arrow{transform:translateX(6px)}.super-button .arrow{width:19px;height:19px;flex:none;color:#00ffff;transition:transform .3s ease}
 .super-button:focus-visible{outline:3px solid #00ffff;outline-offset:4px}
 @keyframes superButtonRotate{from{transform:rotate(0turn)}to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.super-button,.super-button .arrow{transition:none}.super-button::before{animation:none}}
@@ -157,8 +156,7 @@ html[data-theme="light"] .brand h1,
 html[data-theme="light"] .section-heading h2,
 html[data-theme="light"] .page-title,
 html[data-theme="light"] .branch-name,
-html[data-theme="light"] .chart-title,
-html[data-theme="light"] .metric-value,
+html[data-theme="light"] .chart-title,html[data-theme="light"] .metric-value,
 html[data-theme="light"] .info-value{color:#17263b}
 html[data-theme="light"] .brand p,
 html[data-theme="light"] .section-heading p,
@@ -237,8 +235,7 @@ html[data-theme="light"] .super-button::after{background:#17263b}
 </main>
 <script>
 "use strict";
-const API_ENDPOINT="/api/metrics",REFRESH_INTERVAL=3000,MAX_SAMPLES=60,$=id=>document.getElementById(id);
-const HISTORY={cpu:[],ram:[],temp:[],download:[],upload:[]};
+const API_ENDPOINT="/api/metrics",REFRESH_INTERVAL=3000,MAX_SAMPLES=60,$=id=>document.getElementById(id);const HISTORY={cpu:[],ram:[],temp:[],download:[],upload:[]};
 const THEME_KEY="jayanti-dashboard-theme";
 function applyTheme(theme){
  const selected=theme==="light"?"light":"dark";
@@ -267,7 +264,7 @@ function initTheme(){
 const BRANCHES=[
  {key:"jati_padang",aliases:["jati_padang","jatipadang","jati"],name:"Jati Padang",address:"192.168.100.168",fallbackUrl:"/cctv/jatipadang/"},
  {key:"antasari",aliases:["antasari"],name:"Antasari",address:"192.168.1.88",fallbackUrl:"/cctv/antasari/"},
- {key:"kalimalang",aliases:["kalimalang","kali_malang"],name:"Kalimalang",address:"192.168.18.36",fallbackUrl:"https://dvr-kalimalang.jayantiserver.my.id/"},
+ {key:"kalimalang",aliases:["kalimalang","kali_malang"],name:"Kalimalang",address:"192.168.18.36",fallbackUrl:"/cctv/kalimalang/"},
  {key:"tangerang",aliases:["tangerang"],name:"Tangerang",address:"192.168.1.33",fallbackUrl:"/cctv/tangerang/"}
 ];
 let isUpdating=false,latestData=null,lastSuccessfulUpdate=null,resizeTimer=null;
@@ -302,7 +299,7 @@ function renderBranchCards(data){
  let bo=0;
  $("branch-grid").innerHTML=BRANCHES.map(cfg=>{
   const b=findBranchData(data,cfg),bs=branchState(b),ds=readBoolean([b&&b.dvr_online,b&&b.cctv_online,nested(b,"dvr.online"),nested(b,"cctv.online")])??bs;if(bs===true)bo++;
-  const ip=b&&(b.dvr_ip||b.ip||nested(b,"dvr.ip"))||cfg.address,url=safeUrl(b&&(b.dvr_url||b.cctv_url||b.url||nested(b,"dvr.url")||nested(b,"cctv.url")))||cfg.fallbackUrl||null,lat=latency(b);
+  const ip=b&&(b.dvr_ip||b.ip||nested(b,"dvr.ip"))||cfg.address,url=cfg.fallbackUrl||null,lat=latency(b);
   return `<article class="branch-card"><div class="branch-top"><div><h3 class="branch-name">${esc(cfg.name)}</h3><div class="branch-location">${esc(ip)}</div></div><span class="status-badge ${stateClass(bs)}">${stateText(bs)}</span></div><div class="separator"></div><div class="branch-info"><div class="info-row"><span class="info-label">DVR HTTP probe</span><span class="info-value ${stateClass(ds)||"unknown"}">${stateText(ds)}</span></div><div class="info-row"><span class="info-label">HTTP status</span><span class="info-value">${finiteNumber(b&&b.http_status)===null?"N/A":"HTTP "+finiteNumber(b.http_status)}</span></div><div class="info-row"><span class="info-label">Latency</span><span class="info-value">${lat===null?"N/A":fmt(lat)+" ms"}</span></div></div><div class="branch-actions">${url?`<a class="super-button" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Buka CCTV ${esc(cfg.name)}"><span>Buka CCTV</span><svg fill="none" viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke="currentColor" d="M5 12h14M13 6l6 6-6 6"></path></svg></a>`:`<span class="action-disabled">URL CCTV belum tersedia</span>`}</div></article>`
  }).join("");
  setText("branch-online-count",`${bo} / 4`)
