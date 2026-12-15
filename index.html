@@ -195,6 +195,144 @@ html[data-theme="light"] .super-button::after{background:#17263b}
 .theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:600px){.theme-toggle{align-self:flex-start}}
 
+
+/* Warm, readable Light Theme — keep the dashboard wallpaper prominent. */
+html[data-theme="light"]{
+ color-scheme:light;
+ --ink:#30291f;
+ --muted:#716657;
+ --line:rgba(111,79,43,.24);
+ --surface:rgba(255,249,238,.84);
+ --soft:rgba(255,246,231,.78);
+ --blue:#426b8d;
+ --accent:#a96832;
+ --green:#087a55;
+ --red:#b83f3a;
+ --amber:#995b12;
+ background:#e9dfcf;
+}
+html[data-theme="light"] body{
+ color:var(--ink);
+ background-color:#e9dfcf;
+ /* Lower overlay opacity so the existing background image remains a visible feature. */
+ background-image:linear-gradient(180deg,rgba(255,247,233,.24),rgba(245,232,211,.38)),url(https://github.com/GT4RS98/Jayanti-Management/blob/main/isometric-icons-3840x2160-25871.png?raw=true);
+ background-position:center center;
+ background-size:cover;
+ background-repeat:no-repeat;
+ background-attachment:fixed;
+}
+html[data-theme="light"] .metric-card,
+html[data-theme="light"] .branch-card,
+html[data-theme="light"] .chart-card,
+html[data-theme="light"] .summary-tile,
+html[data-theme="light"] .connection,
+html[data-theme="light"] .uptime-badge,
+html[data-theme="light"] .theme-toggle{
+ background:rgba(255,249,239,.88)!important;
+ border-color:rgba(111,79,43,.25);
+ box-shadow:0 8px 24px rgba(70,48,25,.10),inset 0 1px 0 rgba(255,255,255,.92);
+ color:var(--ink);
+ backdrop-filter:blur(16px) saturate(125%);
+ -webkit-backdrop-filter:blur(16px) saturate(125%);
+}
+html[data-theme="light"] .metric-card,
+html[data-theme="light"] .branch-card,
+html[data-theme="light"] .chart-card{
+ border-radius:12px;
+}
+html[data-theme="light"] .brand h1,
+html[data-theme="light"] .section-heading h2,
+html[data-theme="light"] .page-title,
+html[data-theme="light"] .branch-name,
+html[data-theme="light"] .chart-title,
+html[data-theme="light"] .metric-value,
+html[data-theme="light"] .summary-tile .number,
+html[data-theme="light"] .info-value,
+html[data-theme="light"] .chart-value,
+html[data-theme="light"] .footer strong{
+ color:#30291f;
+}
+html[data-theme="light"] .brand p,
+html[data-theme="light"] .section-heading p,
+html[data-theme="light"] .last-update,
+html[data-theme="light"] .kicker,
+html[data-theme="light"] .metric-detail,
+html[data-theme="light"] .metric-label,
+html[data-theme="light"] .info-label,
+html[data-theme="light"] .branch-location,
+html[data-theme="light"] .chart-subtitle,
+html[data-theme="light"] .legend,
+html[data-theme="light"] .footer,
+html[data-theme="light"] .summary-tile .label,
+html[data-theme="light"] .uptime-label{
+ color:#716657;
+}
+html[data-theme="light"] .metric-icon{color:#8a6846}
+html[data-theme="light"] .separator{background:rgba(111,79,43,.20)}
+html[data-theme="light"] .status-badge{
+ border-color:rgba(111,79,43,.24);
+ background:rgba(245,235,219,.94);
+ color:#665744;
+}
+html[data-theme="light"] .status-badge.online,
+html[data-theme="light"] .online,
+html[data-theme="light"] .connection.online,
+html[data-theme="light"] .uptime-value{color:#087a55}
+html[data-theme="light"] .status-badge.online{
+ border-color:rgba(8,122,85,.34);
+ background:rgba(220,242,229,.96);
+}
+html[data-theme="light"] .status-badge.offline,
+html[data-theme="light"] .offline,
+html[data-theme="light"] .connection.offline{color:#b83f3a}
+html[data-theme="light"] .status-badge.offline{
+ border-color:rgba(184,63,58,.34);
+ background:rgba(250,226,220,.96);
+}
+html[data-theme="light"] .unknown{color:#8a641f}
+html[data-theme="light"] .connection.online,
+html[data-theme="light"] .uptime-badge{border-color:rgba(8,122,85,.30)}
+html[data-theme="light"] .connection.offline{border-color:rgba(184,63,58,.32)}
+html[data-theme="light"] .connection .dot.online{background:#087a55;box-shadow:0 0 8px rgba(8,122,85,.35)}
+html[data-theme="light"] .connection .dot.offline{background:#b83f3a;box-shadow:0 0 8px rgba(184,63,58,.30)}
+html[data-theme="light"] .connection .dot:not(.online):not(.offline){background:#a96832}
+html[data-theme="light"] .uptime-value{color:#087a55}
+html[data-theme="light"] .action-disabled{
+ border-color:rgba(111,79,43,.24);
+ background:rgba(255,249,239,.88);
+ color:#716657;
+}
+html[data-theme="light"] .super-button{
+ background:linear-gradient(145deg,#493729,#634b35);
+ border-color:rgba(169,104,50,.42);
+ box-shadow:0 5px 16px rgba(70,48,25,.18);
+}
+html[data-theme="light"] .super-button::before{
+ background:linear-gradient(115deg,#e0ad61 0%,#c47b45 52%,#8c7555 100%);
+}
+html[data-theme="light"] .super-button::after{
+ background:linear-gradient(145deg,#493729,#634b35);
+}
+html[data-theme="light"] .super-button .arrow{color:#f2c987}
+html[data-theme="light"] .super-button:focus-visible{outline-color:#a96832}
+html[data-theme="light"] .theme-toggle:hover{
+ border-color:#a96832;
+ box-shadow:0 0 0 1px rgba(169,104,50,.18),0 0 14px rgba(169,104,50,.16);
+}
+@media(prefers-reduced-transparency:reduce){
+ html[data-theme="light"] .metric-card,
+ html[data-theme="light"] .branch-card,
+ html[data-theme="light"] .chart-card,
+ html[data-theme="light"] .summary-tile,
+ html[data-theme="light"] .connection,
+ html[data-theme="light"] .uptime-badge,
+ html[data-theme="light"] .theme-toggle{
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  background:rgba(255,249,239,.97)!important;
+ }
+}
+
 </style>
 </head>
 <body>
