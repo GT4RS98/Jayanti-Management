@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>Jayanti Network Control Center</title>
 <style>
+/* 01. Global theme tokens and browser defaults. */
 :root{color-scheme:light;--ink:#f4f8ff;--muted:#bdcce2;--line:rgba(220,237,255,.18);--surface:rgba(255,255,255,.10);--soft:rgba(255,255,255,.08);--blue:#8bc5ff;--accent:#79baff;--green:#65e0b0;--red:#ff929e;--amber:#ffd27a}
 html{min-height:100%;background:#071a3b}
 .container{position:relative}
@@ -43,12 +44,14 @@ body{min-height:100vh;margin:0;background-color:#071a3b;background-image:linear-
 .connection.offline:hover{border-color:rgba(255,146,158,.95);box-shadow:0 0 0 1px rgba(255,146,158,.25),0 0 12px rgba(255,89,107,.38),0 0 24px rgba(255,89,107,.18)}
 .uptime-badge:hover{border-color:rgba(101,224,176,.95);box-shadow:0 0 0 1px rgba(101,224,176,.28),0 0 12px rgba(53,230,154,.42),0 0 24px rgba(53,230,154,.20)}
 
+/* 03. Header status and uptime indicators. */
 .dot{width:8px;height:8px;border-radius:50%;background:#d49a37}.dot.online{background:var(--green)}.dot.offline{background:var(--red)}
 .section{margin-top:28px}
 .section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
 .section-heading h2,.page-title{margin:0;font-size:17px;font-weight:700;letter-spacing:-.2px}
 .section-heading p{margin:4px 0 0;color:var(--muted);font-size:12px}
 .last-update,.kicker{color:var(--muted);font-size:11px}
+/* 04. Dashboard sections and metric cards. */
 .metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .metric-card{min-width:0;padding:15px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .metric-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -73,6 +76,7 @@ body{min-height:100vh;margin:0;background-color:#071a3b;background-image:linear-
 .info-row{display:flex;justify-content:space-between;gap:10px;font-size:11px}
 .info-label{color:var(--muted)}.info-value{font-weight:650;text-align:right;overflow-wrap:anywhere}
 .branch-actions{display:flex;margin-top:15px;align-items:center}
+/* 05. CCTV navigation button and interaction states. */
 .super-button{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:11px 22px;border:1px solid transparent;border-radius:100px;background:linear-gradient(145deg,#0f1728,#17263b);background-clip:padding-box;color:#fff;font-size:13px;font-weight:600;letter-spacing:.35px;text-decoration:none;cursor:pointer;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.16);transition:transform .18s ease,box-shadow .22s ease,border-color .22s ease;transform:translateZ(0);-webkit-tap-highlight-color:transparent}
 .super-button::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:linear-gradient(115deg,#00d9e8 0%,#477dff 48%,#d34bff 100%)}
 .super-button::after{content:"";position:absolute;inset:1.5px;z-index:-1;border-radius:inherit;background:linear-gradient(145deg,#0f1728,#17263b)}
@@ -85,6 +89,7 @@ body{min-height:100vh;margin:0;background-color:#071a3b;background-image:linear-
 html[data-theme="light"] .super-button::after{background:linear-gradient(145deg,#17263b,#263b56)}
 @media(prefers-reduced-motion:reduce){.super-button,.super-button .arrow{transition:none}.super-button:hover,.super-button:active{transform:none}.super-button:hover .arrow{transform:none}}
 .action-disabled{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px}
+/* 06. Performance charts, legends, and footer. */
 .charts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .chart-card{min-width:0;padding:15px 16px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.10)}
 .chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
