@@ -1,0 +1,42 @@
+name: Validate Jayanti Dashboard
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check Worker syntax
+        run: node --check worker.js
+
+      - name: Check inline dashboard JavaScript
+        run: |
+          node --input-type=module -e "
+            import { readFileSync, writeFileSync } from 'node:fs';
+            const html = readFileSync('index.html', 'utf8');
+            const start = html.indexOf('<script>');
+            const end = html.indexOf('</script>', start);
+            if (start < 0 || end < 0 || html.indexOf('<script>', start + 8) >= 0) {
+              throw new Error('Expected exactly one inline dashboard script');
+            }
+            writeFileSync('/tmp/jayanti-dashboard.js', html.slice(start + 8, end));
+          "
+          node --check /tmp/jayanti-dashboard.js
+
+      - name: Validate Wrangler configuration
+        run: node -e "JSON.parse(require('node:fs').readFileSync('wrangler.jsonc', 'utf8'))"
+
+      - name: Run Worker route and API tests
+        run: node --test tests/worker.test.mjs
