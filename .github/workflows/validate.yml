@@ -26,9 +26,12 @@ jobs:
           node --input-type=module -e "
             import { readFileSync, writeFileSync } from 'node:fs';
             const html = readFileSync('index.html', 'utf8');
-            const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
-            if (scripts.length !== 1) throw new Error('Expected exactly one inline dashboard script');
-            writeFileSync('/tmp/jayanti-dashboard.js', scripts[0][1]);
+            const start = html.indexOf('<script>');
+            const end = html.indexOf('</script>', start);
+            if (start < 0 || end < 0 || html.indexOf('<script>', start + 8) >= 0) {
+              throw new Error('Expected exactly one inline dashboard script');
+            }
+            writeFileSync('/tmp/jayanti-dashboard.js', html.slice(start + 8, end));
           "
           node --check /tmp/jayanti-dashboard.js
 
