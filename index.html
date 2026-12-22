@@ -312,6 +312,20 @@ html[data-theme="light"] .footer .refresh{
 @media(max-width:600px){.theme-toggle{align-self:flex-start}}
 
 
+
+/* 11. Dark theme text contrast and legibility. */
+html:not([data-theme="light"]) body *{
+ text-shadow:0 1px 3px rgba(0,0,0,.78),0 0 10px rgba(0,0,0,.28);
+}
+html:not([data-theme="light"]) .brand h1,
+html:not([data-theme="light"]) .section-heading h2,
+html:not([data-theme="light"]) .section-heading p,
+html:not([data-theme="light"]) .footer,
+html:not([data-theme="light"]) .footer strong,
+html:not([data-theme="light"]) .footer .refresh{
+ color:#fff;
+}
+
 </style>
 </head>
 <body>
