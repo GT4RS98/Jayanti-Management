@@ -355,13 +355,13 @@ html[data-theme="light"] .footer .refresh{
   <article class="chart-card"><div class="chart-head"><span class="chart-title">Network Activity</span><span class="chart-value" id="network-chart-value">Download / Upload</span></div><div class="chart-subtitle">Auto-scaled network throughput</div><canvas id="networkChart" aria-label="Grafik aktivitas jaringan"></canvas><div class="legend"><span><i></i>Download</span><span><i class="green"></i>Upload</span></div></article>
  </div>
 </section>
-<footer class="footer"><div><strong>Jayanti Network Control Center</strong><br>Monitoring dashboard</div><div class="refresh"><span>Auto refresh setiap 3 detik</span></div></footer>
+<footer class="footer"><div><strong>Jayanti Network Control Center</strong><br>Monitoring dashboard</div><div class="refresh"><span>Auto refresh setiap 1 detik</span></div></footer>
 </main>
 <script>
 "use strict";
 
 // 01. API, refresh, chart-history, and DOM configuration.
-const API_ENDPOINT="/api/metrics",REFRESH_INTERVAL=3000,MAX_SAMPLES=60,$=id=>document.getElementById(id);
+const API_ENDPOINT="/api/metrics",REFRESH_INTERVAL=1000,MAX_SAMPLES=60,$=id=>document.getElementById(id);
 const HISTORY={cpu:[],ram:[],temp:[],download:[],upload:[]};
 // 02. Theme preference and accessible theme-switch behavior.
 const THEME_KEY="jayanti-dashboard-theme";
