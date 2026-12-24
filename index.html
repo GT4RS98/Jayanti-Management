@@ -598,6 +598,220 @@ html[data-theme="light"] .storage-card.is-stale .storage-card-status{color:#995b
 html:not([data-theme="light"]) .storage-card.is-stale .storage-card-status{color:#ffd27a}
 @media(prefers-reduced-motion:reduce){.storage-fill{transition:none}}
 
+
+/* 16. Premium Glossy Light Theme — intentionally scoped; Dark Theme remains untouched. */
+html[data-theme="light"]{
+ --ink:#14243a;
+ --muted:#40536c;
+ --line:rgba(48,105,168,.20);
+ --surface:rgba(255,255,255,.88);
+ --soft:rgba(244,249,255,.84);
+ --blue:#2388e8;
+ --accent:#267fe0;
+ --green:#078b61;
+ --red:#bd4650;
+ --amber:#a66a16;
+ background:#edf5ff;
+}
+html[data-theme="light"] body{
+ color:#14243a;
+ background-color:#edf5ff;
+ background-image:linear-gradient(180deg,rgba(244,249,255,.88),rgba(225,239,255,.80)),url(https://github.com/GT4RS98/Jayanti-Management/blob/main/isometric-icons-3840x2160-25871.png?raw=true);
+ background-position:center center;
+ background-size:cover;
+ background-repeat:no-repeat;
+ background-attachment:fixed;
+}
+html[data-theme="light"] .metric-card,
+html[data-theme="light"] .branch-card,
+html[data-theme="light"] .chart-card,
+html[data-theme="light"] .summary-tile,
+html[data-theme="light"] .connection,
+html[data-theme="light"] .uptime-badge,
+html[data-theme="light"] .total-storage-badge,
+html[data-theme="light"] .theme-toggle,
+html[data-theme="light"] .storage-card{
+ background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(239,247,255,.93))!important;
+ border-color:rgba(80,139,201,.25);
+ box-shadow:0 10px 26px rgba(35,83,137,.10),0 2px 7px rgba(35,83,137,.05),inset 0 1px 0 rgba(255,255,255,.98);
+ color:#14243a;
+}
+html[data-theme="light"] .metric-card,
+html[data-theme="light"] .branch-card,
+html[data-theme="light"] .chart-card,
+html[data-theme="light"] .storage-card{
+ backdrop-filter:blur(18px) saturate(135%);
+ -webkit-backdrop-filter:blur(18px) saturate(135%);
+}
+html[data-theme="light"] .brand h1,
+html[data-theme="light"] .section-heading h2,
+html[data-theme="light"] .page-title{
+ background-image:linear-gradient(105deg,#101e32 0%,#174d89 30%,#1687df 63%,#c8edff 100%);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 1px 1px rgba(8,35,67,.34));
+ text-shadow:none!important;
+}
+html[data-theme="light"] .branch-name,
+html[data-theme="light"] .chart-title,
+html[data-theme="light"] .storage-card-title{
+ background-image:linear-gradient(100deg,#15253a 0%,#1b5b9e 56%,#278fe0 100%);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent;
+ text-shadow:none!important;
+}
+html[data-theme="light"] .metric-value,
+html[data-theme="light"] .summary-tile .number,
+html[data-theme="light"] .storage-capacity,
+html[data-theme="light"] .chart-value{
+ background-image:linear-gradient(100deg,#101e32 0%,#155eaa 48%,#2499ec 100%);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent;
+ text-shadow:none!important;
+}
+html[data-theme="light"] .brand p,
+html[data-theme="light"] .section-heading p,
+html[data-theme="light"] .metric-label,
+html[data-theme="light"] .metric-detail,
+html[data-theme="light"] .info-label,
+html[data-theme="light"] .branch-location,
+html[data-theme="light"] .chart-subtitle,
+html[data-theme="light"] .legend,
+html[data-theme="light"] .summary-tile .label,
+html[data-theme="light"] .storage-card-mount,
+html[data-theme="light"] .storage-meta,
+html[data-theme="light"] .storage-note,
+html[data-theme="light"] .uptime-label,
+html[data-theme="light"] .total-storage-label{
+ color:#40536c!important;
+ text-shadow:none!important;
+}
+html[data-theme="light"] .info-value{color:#182b43!important;text-shadow:none!important}
+html[data-theme="light"] .metric-icon{color:#2789dc!important;text-shadow:0 1px 5px rgba(39,137,220,.20)}
+html[data-theme="light"] .total-storage-value{
+ background-image:linear-gradient(100deg,#124c87,#168de2 72%,#a9e5ff);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent!important;
+ -webkit-text-fill-color:transparent;
+ text-shadow:none!important;
+}
+html[data-theme="light"] .uptime-value,
+html[data-theme="light"] .connection.online,
+html[data-theme="light"] .connection.online #connection-label,
+html[data-theme="light"] .status-card .metric-label,
+html[data-theme="light"] .status-card #server-status,
+html[data-theme="light"] .storage-card-status{
+ color:#078b61!important;
+ text-shadow:0 1px 5px rgba(7,139,97,.14)!important;
+}
+html[data-theme="light"] .status-card .metric-label{background:none;-webkit-text-fill-color:currentColor}
+html[data-theme="light"] .status-badge.online{
+ color:#087c58!important;
+ background:linear-gradient(135deg,#e9fff5,#d5f7e9)!important;
+ border-color:rgba(8,139,97,.30);
+}
+html[data-theme="light"] .status-badge.offline{
+ color:#b43f4b!important;
+ background:linear-gradient(135deg,#fff0f1,#ffe1e5)!important;
+ border-color:rgba(180,63,75,.28);
+}
+html[data-theme="light"] .connection.online .dot,
+html[data-theme="light"] .dot.online{
+ background:#08a873;
+ box-shadow:0 0 7px rgba(8,168,115,.55),0 0 14px rgba(8,168,115,.18);
+}
+html[data-theme="light"] .connection.offline .dot,
+html[data-theme="light"] .dot.offline{
+ background:#c84b59;
+ box-shadow:0 0 7px rgba(200,75,89,.32);
+}
+html[data-theme="light"] .uptime-badge,
+html[data-theme="light"] .total-storage-badge{
+ border-color:rgba(64,139,205,.30);
+}
+html[data-theme="light"] .uptime-badge:hover,
+html[data-theme="light"] .total-storage-badge:hover,
+html[data-theme="light"] .connection.online:hover{
+ border-color:rgba(35,136,232,.55);
+ box-shadow:0 0 0 1px rgba(35,136,232,.10),0 8px 22px rgba(35,136,232,.14),inset 0 1px 0 #fff;
+}
+html[data-theme="light"] .separator{background:rgba(67,116,169,.18)}
+html[data-theme="light"] .storage-track{background:rgba(48,105,168,.14)}
+html[data-theme="light"] .storage-fill{background:linear-gradient(90deg,#1477d4,#39b9f2 72%,#8be2ff)}
+html[data-theme="light"] .storage-card.is-stale .storage-card-status{color:#a66a16!important;text-shadow:none!important}
+html[data-theme="light"] .action-disabled{
+ color:#53677f!important;
+ background:rgba(245,249,255,.94);
+ border-color:rgba(80,139,201,.22);
+}
+html[data-theme="light"] .super-button{
+ background:linear-gradient(115deg,#102b4a 0%,#155caa 52%,#168edb 100%);
+ border-color:rgba(64,159,235,.50);
+ box-shadow:0 6px 18px rgba(24,91,158,.22),inset 0 1px 0 rgba(255,255,255,.22);
+}
+html[data-theme="light"] .super-button::before{
+ background:linear-gradient(115deg,#9cecff 0%,#43bfff 48%,#477ef5 100%);
+}
+html[data-theme="light"] .super-button::after{
+ background:linear-gradient(115deg,#102b4a 0%,#155caa 52%,#168edb 100%);
+}
+html[data-theme="light"] .super-button .arrow{color:#a9eaff}
+html[data-theme="light"] .super-button:focus-visible{outline-color:#258de2}
+html[data-theme="light"] .theme-toggle:hover{
+ border-color:#258de2;
+ box-shadow:0 0 0 1px rgba(37,141,226,.16),0 0 16px rgba(37,141,226,.16);
+}
+html[data-theme="light"] .footer,
+html[data-theme="light"] .footer strong,
+html[data-theme="light"] .footer .refresh,
+html[data-theme="light"] .last-update,
+html[data-theme="light"] .kicker{
+ color:#304b68!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.75)!important;
+}
+html[data-theme="light"] .footer{border-top-color:rgba(67,116,169,.22)}
+@media (hover:hover) and (pointer:fine){
+ html[data-theme="light"] .super-button:hover{
+  border-color:rgba(42,171,245,.92);
+  box-shadow:0 0 0 1px rgba(42,171,245,.28),0 6px 18px rgba(35,136,232,.24),0 0 24px rgba(74,190,255,.22);
+ }
+}
+@media(prefers-reduced-transparency:reduce){
+ html[data-theme="light"] .metric-card,
+ html[data-theme="light"] .branch-card,
+ html[data-theme="light"] .chart-card,
+ html[data-theme="light"] .summary-tile,
+ html[data-theme="light"] .connection,
+ html[data-theme="light"] .uptime-badge,
+ html[data-theme="light"] .total-storage-badge,
+ html[data-theme="light"] .theme-toggle,
+ html[data-theme="light"] .storage-card{
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  background:#f7fbff!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-theme="light"] .metric-card,
+ html[data-theme="light"] .branch-card,
+ html[data-theme="light"] .chart-card,
+ html[data-theme="light"] .summary-tile,
+ html[data-theme="light"] .connection,
+ html[data-theme="light"] .uptime-badge,
+ html[data-theme="light"] .total-storage-badge,
+ html[data-theme="light"] .theme-toggle,
+ html[data-theme="light"] .super-button{
+  transition:none;
+ }
+}
+
 </style>
 </head>
 <body>
