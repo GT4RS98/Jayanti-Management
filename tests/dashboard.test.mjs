@@ -52,9 +52,11 @@ test("premium glossy typography and cool blue surfaces are isolated to Light The
   assert.match(premium, /html\[data-theme="light"\] \.brand h1/);
   assert.match(premium, /html\[data-theme="light"\] \.metric-value/);
   assert.match(premium, /html\[data-theme="light"\] \.storage-fill/);
-  assert.match(premium, /html\[data-theme="light"\] \.brand h1,[\s\S]*?color:#1976d2!important/);
-  assert.match(premium, /background-image:none!important/);
-  assert.match(premium, /-webkit-text-fill-color:currentColor/);
+  const blackCopy = css.slice(css.indexOf("/* 17. Light Theme black dashboard headings and supporting copy. */"));
+  assert.match(blackCopy, /html\[data-theme="light"\] \.brand h1,[\s\S]*?color:#000000!important/);
+  assert.match(blackCopy, /html\[data-theme="light"\] \.section-heading p/);
+  assert.match(blackCopy, /html\[data-theme="light"\] \.footer \.refresh/);
+  assert.doesNotMatch(blackCopy, /html:not\(\[data-theme="light"\]\)/);
   assert.doesNotMatch(premium, /html:not\(\[data-theme="light"\]\)/);
   assert.doesNotMatch(premium, /(^|\n)\s*\.(?:brand h1|metric-value|storage-fill)/);
 });
