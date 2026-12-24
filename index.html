@@ -26,8 +26,8 @@ html{min-height:100%;background:#071a3b}
 .footer strong{color:#f4f8ff}
 .action-disabled{border-color:var(--line);background:rgba(255,255,255,.08);color:var(--muted)}
 .branch-summary{flex-wrap:wrap}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.metric-card,.branch-card,.chart-card,.summary-tile,.connection{background:rgba(18,48,88,.88)}}
-@media(prefers-reduced-transparency:reduce){.metric-card,.branch-card,.chart-card,.summary-tile,.connection{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(18,48,88,.92)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.metric-card,.branch-card,.chart-card,.summary-tile,.connection,.total-storage-badge{background:rgba(18,48,88,.88)}}
+@media(prefers-reduced-transparency:reduce){.metric-card,.branch-card,.chart-card,.summary-tile,.connection,.total-storage-badge{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(18,48,88,.92)}}
 *{box-sizing:border-box}
 /* 02. Base layout, typography, and wallpaper */
 body{min-height:100vh;margin:0;background-color:#071a3b;background-image:linear-gradient(rgb(5 24 55 / 0%), rgb(3 16 39 / 0%)), url(https://github.com/GT4RS98/Jayanti-Management/blob/main/isometric-icons-3840x2160-25871.png?raw=true);background-position:center center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed;color:var(--ink);font:14px/1.6 "Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -158,8 +158,8 @@ canvas{display:block;width:100%;height:150px;margin-top:10px}
 }
 
 
-/* Header status and uptime use the same 10% glass surface as dashboard panels */
-.connection.online,.connection.offline,.uptime-badge{
+/* Header status, uptime, and total storage share the same glass surface. */
+.connection.online,.connection.offline,.uptime-badge,.total-storage-badge{
  background:rgba(255,255,255,.10) !important;
  border-color:rgba(230,242,255,.20);
  backdrop-filter:blur(22px) saturate(145%);
@@ -318,6 +318,7 @@ html[data-theme="light"] .footer .refresh{
  html[data-theme="light"] .summary-tile,
  html[data-theme="light"] .connection,
  html[data-theme="light"] .uptime-badge,
+ html[data-theme="light"] .total-storage-badge,
  html[data-theme="light"] .theme-toggle{
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
