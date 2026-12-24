@@ -338,6 +338,76 @@ html:not([data-theme="light"]) .footer .refresh{
  color:#fff;
 }
 
+
+/* 12. Dark mode visual hierarchy and consistent glass opacity. */
+html:not([data-theme="light"]){
+ --text-primary:#f4f8ff;
+ --text-secondary:#d5e2f2;
+ --text-muted:#aebfd6;
+ --text-subtle:#91a7c2;
+}
+html:not([data-theme="light"]) .storage-card{
+ background:rgba(255,255,255,.10);
+ border:1px solid rgba(230,242,255,.20);
+ box-shadow:0 10px 32px rgba(1,12,32,.16),inset 0 1px 0 rgba(255,255,255,.13);
+ backdrop-filter:blur(22px) saturate(145%);
+ -webkit-backdrop-filter:blur(22px) saturate(145%);
+ color:var(--text-primary);
+}
+html:not([data-theme="light"]) .storage-card-title,
+html:not([data-theme="light"]) .storage-capacity,
+html:not([data-theme="light"]) .metric-value,
+html:not([data-theme="light"]) .summary-tile .number,
+html:not([data-theme="light"]) .info-value,
+html:not([data-theme="light"]) .chart-value,
+html:not([data-theme="light"]) .branch-name,
+html:not([data-theme="light"]) .chart-title,
+html:not([data-theme="light"]) .footer strong{
+ color:var(--text-primary);
+}
+html:not([data-theme="light"]) .metric-label,
+html:not([data-theme="light"]) .metric-detail,
+html:not([data-theme="light"]) .info-label,
+html:not([data-theme="light"]) .summary-tile .label,
+html:not([data-theme="light"]) .branch-location,
+html:not([data-theme="light"]) .chart-subtitle,
+html:not([data-theme="light"]) .storage-card-mount,
+html:not([data-theme="light"]) .storage-meta,
+html:not([data-theme="light"]) .storage-note,
+html:not([data-theme="light"]) .uptime-label{
+ color:var(--text-secondary);
+}
+html:not([data-theme="light"]) .section-heading p,
+html:not([data-theme="light"]) .brand p,
+html:not([data-theme="light"]) .last-update,
+html:not([data-theme="light"]) .kicker,
+html:not([data-theme="light"]) .legend,
+html:not([data-theme="light"]) .footer,
+html:not([data-theme="light"]) .action-disabled{
+ color:var(--text-muted);
+}
+html:not([data-theme="light"]) .metric-icon{color:#b9d8ff}
+html:not([data-theme="light"]) .chart-value{color:#e5f1ff}
+html:not([data-theme="light"]) .status-badge{color:var(--text-secondary)}
+html:not([data-theme="light"]) .uptime-value{color:#72f0b5}
+html:not([data-theme="light"]) body *{text-shadow:none}
+html:not([data-theme="light"]) .brand h1,
+html:not([data-theme="light"]) .section-heading h2,
+html:not([data-theme="light"]) .page-title{
+ color:var(--text-primary);
+ text-shadow:0 1px 5px rgba(0,0,0,.28);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ html:not([data-theme="light"]) .storage-card{background:rgba(18,48,88,.88)}
+}
+@media(prefers-reduced-transparency:reduce){
+ html:not([data-theme="light"]) .storage-card{
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  background:rgba(18,48,88,.92);
+ }
+}
+
 </style>
 </head>
 <body>
