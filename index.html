@@ -40,6 +40,10 @@ body{min-height:100vh;margin:0;background-color:#071a3b;background-image:linear-
 .uptime-badge{display:flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(101,224,176,.58);border-radius:999px;background:rgba(16,185,129,.10);white-space:nowrap;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
 .uptime-label{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.55px}
 .uptime-value{color:#72f0b5;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.total-storage-badge{display:flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(101,224,176,.58);border-radius:999px;background:rgba(16,185,129,.10);white-space:nowrap;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.total-storage-label{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.55px}
+.total-storage-value{color:#72f0b5;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.total-storage-badge:hover{border-color:rgba(101,224,176,.95);box-shadow:0 0 0 1px rgba(101,224,176,.28),0 0 12px rgba(53,230,154,.42),0 0 24px rgba(53,230,154,.20)}
 .connection.online:hover{border-color:rgba(101,224,176,.95);box-shadow:0 0 0 1px rgba(101,224,176,.28),0 0 12px rgba(53,230,154,.42),0 0 24px rgba(53,230,154,.20)}
 .connection.offline:hover{border-color:rgba(255,146,158,.95);box-shadow:0 0 0 1px rgba(255,146,158,.25),0 0 12px rgba(255,89,107,.38),0 0 24px rgba(255,89,107,.18)}
 .uptime-badge:hover{border-color:rgba(101,224,176,.95);box-shadow:0 0 0 1px rgba(101,224,176,.28),0 0 12px rgba(53,230,154,.42),0 0 24px rgba(53,230,154,.20)}
@@ -193,6 +197,7 @@ html[data-theme="light"] .chart-card,
 html[data-theme="light"] .summary-tile,
 html[data-theme="light"] .connection,
 html[data-theme="light"] .uptime-badge,
+html[data-theme="light"] .total-storage-badge,
 html[data-theme="light"] .theme-toggle{
  background:rgba(255,249,239,.88)!important;
  border-color:rgba(111,79,43,.25);
@@ -226,7 +231,8 @@ html[data-theme="light"] .chart-subtitle,
 html[data-theme="light"] .legend,
 html[data-theme="light"] .footer,
 html[data-theme="light"] .summary-tile .label,
-html[data-theme="light"] .uptime-label{color:#716657}
+html[data-theme="light"] .uptime-label,
+html[data-theme="light"] .total-storage-label{color:#716657}
 html[data-theme="light"] .metric-icon{color:#8a6846}
 html[data-theme="light"] .separator{background:rgba(111,79,43,.20)}
 html[data-theme="light"] .status-badge{
@@ -237,7 +243,8 @@ html[data-theme="light"] .status-badge{
 html[data-theme="light"] .status-badge.online,
 html[data-theme="light"] .online,
 html[data-theme="light"] .connection.online,
-html[data-theme="light"] .uptime-value{color:#087a55}
+html[data-theme="light"] .uptime-value,
+html[data-theme="light"] .total-storage-value{color:#087a55}
 html[data-theme="light"] .status-badge.online{
  border-color:rgba(8,122,85,.34);
  background:rgba(220,242,229,.96);
@@ -251,7 +258,8 @@ html[data-theme="light"] .status-badge.offline{
 }
 html[data-theme="light"] .unknown{color:#8a641f}
 html[data-theme="light"] .connection.online,
-html[data-theme="light"] .uptime-badge{border-color:rgba(8,122,85,.30)}
+html[data-theme="light"] .uptime-badge,
+html[data-theme="light"] .total-storage-badge{border-color:rgba(8,122,85,.30)}
 html[data-theme="light"] .connection.offline{border-color:rgba(184,63,58,.32)}
 html[data-theme="light"] .connection .dot.online{background:#087a55;box-shadow:0 0 8px rgba(8,122,85,.35)}
 html[data-theme="light"] .connection .dot.offline{background:#b83f3a;box-shadow:0 0 8px rgba(184,63,58,.30)}
@@ -569,7 +577,8 @@ html[data-theme="light"] .dot.online {
  background:#087a55;
  box-shadow:0 0 6px rgba(8,122,85,.28);
 }
-html[data-theme="light"] .uptime-badge {
+html[data-theme="light"] .uptime-badge,
+html[data-theme="light"] .total-storage-badge {
  border-color:rgba(8,122,85,.30);
  box-shadow:0 0 0 1px rgba(8,122,85,.06),0 5px 16px rgba(83,57,31,.07);
 }
@@ -584,6 +593,7 @@ html[data-theme="light"] .uptime-badge {
  <div class="header-status">
   <div class="connection" role="status" aria-live="polite"><span class="dot" id="connection-dot"></span><span id="connection-label">CONNECTING TO SERVER</span></div>
   <div class="uptime-badge" role="status" aria-live="polite"><span class="uptime-label">UPTIME</span><span class="uptime-value" id="server-uptime">—</span></div>
+  <div class="total-storage-badge" role="status" aria-label="Total storage fisik 1,21 TB: SSD 512 GB, Seagate 232,9 GB, WD Blue 465,8 GB" title="SSD 512 GB + Seagate 232,9 GB + WD Blue 465,8 GB"><span class="total-storage-label">TOTAL STORAGE</span><span class="total-storage-value">1.21 TB</span></div>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☀</span><span id="theme-label">Light mode</span></button>
  </div>
 </header>
