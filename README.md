@@ -10,19 +10,19 @@ A Cloudflare Worker + static HTML dashboard for monitoring the Jayanti server an
 | `worker.js` | API proxy, Cloudflare connectivity test, CCTV route redirects, and dashboard asset routing. |
 | `wrangler.jsonc` | Worker entry point, static asset binding, preview configuration, and Cloudflare VPC bindings. |
 | `docs/customer-management/README.md` | Separate design baseline for the future customer and service-management application. |
-| `blue-abstract-3840x2160-25121.jpg` | Current dashboard wallpaper. |
+| `isometric-icons-3840x2160-25871.png` | Current dashboard wallpaper used by both themes. |
 
-The dashboard is intentionally dependency-light: its frontend uses browser APIs and Canvas, with no frontend package build step.
+The dashboard is intentionally dependency-light: its frontend uses browser APIs and Canvas, with no frontend package build step. Metrics polling runs every second with a 5-second request timeout; overlapping requests are skipped, and storage values are marked STALE when an update fails or a volume metric is missing.
 
 ## Dashboard sections
 
 The source is grouped with numbered section comments so that related code can be located quickly.
 
 ### HTML
-1. Page header — connection state, server uptime, and theme switch.
+1. Page header — connection state, server uptime, combined physical total storage, and theme switch.
 2. Server overview — CPU, temperature, RAM, storage, power, network, and server state.
 3. CCTV branch connectivity — status cards for the four branches.
-4. Performance analytics — CPU, memory, temperature, and network history.
+4. Performance analytics — CPU, memory, temperature, and network history.\n5. Storage overview — System SSD, Data SSD, WD Blue, and Seagate volume usage with live/stale data state.
 
 ### CSS
 1. Global theme tokens and browser defaults.
@@ -34,7 +34,7 @@ The source is grouped with numbered section comments so that related code can be
 7. Shared glass surfaces and dashboard typography.
 8. Dark-theme panel consistency.
 9. Light-theme palette, surfaces, and component states.
-10. Theme switch control.
+10. Theme switch control.\n11–15. Theme legibility, glass-surface consistency, storage-card hierarchy, and storage freshness indicators.
 
 ### JavaScript
 1. API, refresh, chart-history, and DOM configuration.
