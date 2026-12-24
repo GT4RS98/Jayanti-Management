@@ -489,7 +489,8 @@ html[data-theme="light"] .footer{border-top-color:rgba(92,66,39,.20)}
 html[data-theme="light"] .separator{background:rgba(92,66,39,.18)}
 html[data-theme="light"] .storage-track{background:rgba(112,78,43,.16)}
 @media(prefers-reduced-transparency:reduce){
- html[data-theme="light"] .storage-card{
+ html[data-theme="light"] .storage-card,
+ html[data-theme="light"] .total-storage-badge{
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
   background:rgba(255,250,241,.97)!important;
@@ -714,7 +715,8 @@ const BRANCHES=[
  {key:"tangerang",aliases:["tangerang"],name:"Tangerang",address:"192.168.1.33",fallbackUrl:"/cctv/tangerang/"}
 ];
 // 04. Dashboard runtime state.
-let isUpdating=false,lastSuccessfulUpdate=null,resizeTimer=null;\nconst REQUEST_TIMEOUT=5000;
+let isUpdating=false,lastSuccessfulUpdate=null,resizeTimer=null;
+const REQUEST_TIMEOUT=5000;
 
 // 05. DOM, numeric, and metric-normalization helpers.
 function setText(id,value){const el=$(id);if(el)el.textContent=value}
