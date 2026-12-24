@@ -22,7 +22,8 @@ The source is grouped with numbered section comments so that related code can be
 1. Page header — connection state, server uptime, combined physical total storage, and theme switch.
 2. Server overview — CPU, temperature, RAM, storage, power, network, and server state.
 3. CCTV branch connectivity — status cards for the four branches.
-4. Performance analytics — CPU, memory, temperature, and network history.\n5. Storage overview — System SSD, Data SSD, WD Blue, and Seagate volume usage with live/stale data state.
+4. Performance analytics — CPU, memory, temperature, and network history.
+5. Storage overview — System SSD, Data SSD, WD Blue, and Seagate volume usage with live/stale data state.
 
 ### CSS
 1. Global theme tokens and browser defaults.
@@ -34,7 +35,8 @@ The source is grouped with numbered section comments so that related code can be
 7. Shared glass surfaces and dashboard typography.
 8. Dark-theme panel consistency.
 9. Light-theme palette, surfaces, and component states.
-10. Theme switch control.\n11–15. Theme legibility, glass-surface consistency, storage-card hierarchy, and storage freshness indicators.
+10. Theme switch control.
+11–15. Theme legibility, glass-surface consistency, storage-card hierarchy, and storage freshness indicators.
 
 ### JavaScript
 1. API, refresh, chart-history, and DOM configuration.
