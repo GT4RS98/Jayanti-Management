@@ -520,6 +520,50 @@ html[data-theme="light"] .storage-track{background:rgba(112,78,43,.16)}
  text-shadow:0 1px 3px rgba(0,10,28,.82),0 2px 12px rgba(0,10,28,.52);
 }
 
+
+
+/* 14. Light mode text contrast: override global dark-mode accents. */
+html[data-theme="light"] .brand h1,
+html[data-theme="light"] .section-heading h2,
+html[data-theme="light"] .page-title,
+html[data-theme="light"] .section-heading p,
+html[data-theme="light"] .footer,
+html[data-theme="light"] .footer strong,
+html[data-theme="light"] .footer .refresh {
+ color:#302316 !important;
+ text-shadow:none !important;
+}
+html[data-theme="light"] .brand p,
+html[data-theme="light"] .last-update,
+html[data-theme="light"] .kicker {
+ color:#756451 !important;
+ text-shadow:none !important;
+}
+html[data-theme="light"] .connection.online,
+html[data-theme="light"] .connection.online #connection-label,
+html[data-theme="light"] .status-card .metric-label,
+html[data-theme="light"] .status-card #server-status {
+ color:#087a55 !important;
+ text-shadow:none !important;
+}
+html[data-theme="light"] .uptime-label {
+ color:#756451 !important;
+ text-shadow:none !important;
+}
+html[data-theme="light"] .uptime-value {
+ color:#087a55 !important;
+ text-shadow:none !important;
+}
+html[data-theme="light"] .connection.online .dot,
+html[data-theme="light"] .dot.online {
+ background:#087a55;
+ box-shadow:0 0 6px rgba(8,122,85,.28);
+}
+html[data-theme="light"] .uptime-badge {
+ border-color:rgba(8,122,85,.30);
+ box-shadow:0 0 0 1px rgba(8,122,85,.06),0 5px 16px rgba(83,57,31,.07);
+}
+
 </style>
 </head>
 <body>
