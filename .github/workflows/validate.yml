@@ -39,4 +39,4 @@ jobs:
         run: node -e "JSON.parse(require('node:fs').readFileSync('wrangler.jsonc', 'utf8'))"
 
       - name: Run Worker route and API tests
-        run: node --test tests/worker.test.mjs
+        run: node --test tests/*.test.mjs
