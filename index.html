@@ -483,6 +483,34 @@ html[data-theme="light"] .storage-track{background:rgba(112,78,43,.16)}
  }
 }
 
+
+/* 10. Bright section headings and live server status accents. */
+.brand h1,
+.section-heading h2,
+.page-title,
+.section-heading p{
+ color:#fff !important;
+ text-shadow:0 1px 3px rgba(0,10,28,.82),0 2px 12px rgba(0,10,28,.52);
+}
+.connection.online,
+.connection.online #connection-label,
+.uptime-label,
+.uptime-value,
+.status-card .metric-label,
+.status-card #server-status{
+ color:#39ff9a !important;
+ text-shadow:0 0 5px rgba(57,255,154,.42),0 0 13px rgba(57,255,154,.22);
+}
+.connection.online .dot,
+.dot.online{
+ background:#39ff9a;
+ box-shadow:0 0 7px rgba(57,255,154,.95),0 0 15px rgba(57,255,154,.55);
+}
+.uptime-badge{
+ border-color:rgba(57,255,154,.62);
+ box-shadow:0 0 0 1px rgba(57,255,154,.12),0 0 14px rgba(57,255,154,.12);
+}
+
 </style>
 </head>
 <body>
