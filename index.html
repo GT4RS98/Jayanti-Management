@@ -408,6 +408,81 @@ html:not([data-theme="light"]) .page-title{
  }
 }
 
+
+/* 13. Light theme refinement: clear warm-neutral text hierarchy. */
+html[data-theme="light"]{
+ --ink:#302316;
+ --muted:#756451;
+ --line:rgba(92,66,39,.20);
+ --surface:rgba(255,250,241,.72);
+ --soft:rgba(255,250,241,.58);
+}
+html[data-theme="light"] .metric-card,
+html[data-theme="light"] .branch-card,
+html[data-theme="light"] .chart-card,
+html[data-theme="light"] .summary-tile,
+html[data-theme="light"] .connection,
+html[data-theme="light"] .uptime-badge,
+html[data-theme="light"] .theme-toggle,
+html[data-theme="light"] .storage-card{
+ background:rgba(255,250,241,.82)!important;
+ border-color:rgba(112,78,43,.22);
+ box-shadow:0 8px 24px rgba(83,57,31,.09),inset 0 1px 0 rgba(255,255,255,.78);
+ color:var(--ink);
+}
+html[data-theme="light"] .storage-card{
+ backdrop-filter:blur(18px) saturate(125%);
+ -webkit-backdrop-filter:blur(18px) saturate(125%);
+}
+html[data-theme="light"] .brand h1,
+html[data-theme="light"] .section-heading h2,
+html[data-theme="light"] .page-title,
+html[data-theme="light"] .branch-name,
+html[data-theme="light"] .chart-title,
+html[data-theme="light"] .metric-value,
+html[data-theme="light"] .summary-tile .number,
+html[data-theme="light"] .info-value,
+html[data-theme="light"] .chart-value,
+html[data-theme="light"] .storage-card-title,
+html[data-theme="light"] .storage-capacity,
+html[data-theme="light"] .footer strong{
+ color:#302316!important;
+}
+html[data-theme="light"] .brand p,
+html[data-theme="light"] .section-heading p,
+html[data-theme="light"] .metric-label,
+html[data-theme="light"] .metric-detail,
+html[data-theme="light"] .info-label,
+html[data-theme="light"] .branch-location,
+html[data-theme="light"] .chart-subtitle,
+html[data-theme="light"] .legend,
+html[data-theme="light"] .summary-tile .label,
+html[data-theme="light"] .uptime-label,
+html[data-theme="light"] .storage-card-mount,
+html[data-theme="light"] .storage-meta{
+ color:#665640!important;
+}
+html[data-theme="light"] .last-update,
+html[data-theme="light"] .kicker,
+html[data-theme="light"] .footer,
+html[data-theme="light"] .footer .refresh,
+html[data-theme="light"] .action-disabled,
+html[data-theme="light"] .storage-note{
+ color:#82735f!important;
+}
+html[data-theme="light"] .metric-icon{color:#987044}
+html[data-theme="light"] .chart-value{color:#493522!important}
+html[data-theme="light"] .footer{border-top-color:rgba(92,66,39,.20)}
+html[data-theme="light"] .separator{background:rgba(92,66,39,.18)}
+html[data-theme="light"] .storage-track{background:rgba(112,78,43,.16)}
+@media(prefers-reduced-transparency:reduce){
+ html[data-theme="light"] .storage-card{
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  background:rgba(255,250,241,.97)!important;
+ }
+}
+
 </style>
 </head>
 <body>
@@ -437,7 +512,7 @@ html:not([data-theme="light"]) .page-title{
 </section>
 <!-- Storage overview: separate mounted filesystems; / and /data share the system SSD. -->
 <section class="section" aria-labelledby="storage-overview-title" id="storage-overview">
- <div class="section-heading"><div><h2 id="storage-overview-title">Storage Overview</h2><p>Kapasitas dan penggunaan setiap volume penyimpanan.</p></div></div>
+ <div class="section-heading"><div><h2 id="storage-overview-title">Storage Overview</h2></div></div>
  <div class="storage-grid">
   <article class="storage-card" aria-label="System SSD volume">
    <div class="storage-card-head"><span class="storage-card-title">System SSD</span><span class="metric-icon">▣</span></div>
@@ -464,7 +539,6 @@ html:not([data-theme="light"]) .page-title{
    <div class="storage-meta"><span id="storage-seagate-used">Terpakai: -- GB</span><span id="storage-seagate-free">Tersedia: -- GB</span></div>
   </article>
  </div>
- <p class="storage-note">Catatan: System SSD dan Data SSD adalah dua volume pada SSD fisik yang sama. Kapasitas keduanya tidak mewakili dua disk terpisah.</p>
 </section>
 <!-- CCTV branch status: one card per configured branch. -->
 <section class="section" aria-labelledby="cctv-title">
