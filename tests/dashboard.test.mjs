@@ -49,10 +49,10 @@ test("dashboard source retains the documented one-second refresh and stale-state
 test("premium glossy typography and cool blue surfaces are isolated to Light Theme", () => {
   const premium = css.slice(css.indexOf("/* 16. Premium Glossy Light Theme"));
   assert.ok(premium.length > 0, "premium Light Theme polish section must exist");
-  assert.match(premium, /html\\[data-theme="light"\\] \\.brand h1/);
-  assert.match(premium, /html\\[data-theme="light"\\] \\.metric-value/);
-  assert.match(premium, /html\\[data-theme="light"\\] \\.storage-fill/);
-  assert.match(premium, /linear-gradient\\(105deg,#101e32 0%,#174d89 30%,#1687df 63%,#c8edff 100%\\)/);
-  assert.doesNotMatch(premium, /html:not\\(\\[data-theme="light"\\]\\)/);
-  assert.doesNotMatch(premium, /(^|\\n)\\s*\\.(?:brand h1|metric-value|storage-fill)/);
+  assert.match(premium, /html\[data-theme="light"\] \.brand h1/);
+  assert.match(premium, /html\[data-theme="light"\] \.metric-value/);
+  assert.match(premium, /html\[data-theme="light"\] \.storage-fill/);
+  assert.match(premium, /linear-gradient\(105deg,#101e32 0%,#174d89 30%,#1687df 63%,#c8edff 100%\)/);
+  assert.doesNotMatch(premium, /html:not\(\[data-theme="light"\]\)/);
+  assert.doesNotMatch(premium, /(^|\n)\s*\.(?:brand h1|metric-value|storage-fill)/);
 });
