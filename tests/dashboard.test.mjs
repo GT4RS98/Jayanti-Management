@@ -52,7 +52,7 @@ test("premium glossy typography and cool blue surfaces are isolated to Light The
   assert.match(premium, /html\[data-theme="light"\] \.brand h1/);
   assert.match(premium, /html\[data-theme="light"\] \.metric-value/);
   assert.match(premium, /html\[data-theme="light"\] \.storage-fill/);
-  assert.match(premium, /linear-gradient\(105deg,#101e32 0%,#174d89 30%,#1687df 63%,#c8edff 100%\)/);
+  assert.match(premium, /linear-gradient\(105deg,#101e32 0%,#173f70 38%,#176fc0 72%,#258bd8 100%\)/);
   assert.doesNotMatch(premium, /html:not\(\[data-theme="light"\]\)/);
   assert.doesNotMatch(premium, /(^|\n)\s*\.(?:brand h1|metric-value|storage-fill)/);
 });
