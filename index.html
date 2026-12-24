@@ -522,34 +522,44 @@ html[data-theme="light"] .storage-track{background:rgba(112,78,43,.16)}
 
 
 
-/* 14. Light mode text contrast: override global dark-mode accents. */
+/* 14. Light Mode typography, contrast, and status refinement. */
+/* White headline and supporting header/footer copy stay readable over the wallpaper. */
 html[data-theme="light"] .brand h1,
+html[data-theme="light"] .brand p,
 html[data-theme="light"] .section-heading h2,
 html[data-theme="light"] .page-title,
 html[data-theme="light"] .section-heading p,
+html[data-theme="light"] .last-update,
+html[data-theme="light"] .kicker,
 html[data-theme="light"] .footer,
 html[data-theme="light"] .footer strong,
 html[data-theme="light"] .footer .refresh {
- color:#302316 !important;
+ color:#fff !important;
+ text-shadow:0 1px 3px rgba(20,16,12,.92),0 2px 10px rgba(20,16,12,.66),0 0 18px rgba(20,16,12,.24) !important;
+}
+
+/* Keep secondary text on light cards comfortably above WCAG AA contrast. */
+html[data-theme="light"] .metric-detail,
+html[data-theme="light"] .metric-label,
+html[data-theme="light"] .info-label,
+html[data-theme="light"] .branch-location,
+html[data-theme="light"] .chart-subtitle,
+html[data-theme="light"] .legend,
+html[data-theme="light"] .summary-tile .label,
+html[data-theme="light"] .storage-card-mount,
+html[data-theme="light"] .storage-meta,
+html[data-theme="light"] .storage-note,
+html[data-theme="light"] .action-disabled,
+html[data-theme="light"] .uptime-label {
+ color:#6b5946 !important;
  text-shadow:none !important;
 }
-html[data-theme="light"] .brand p,
-html[data-theme="light"] .last-update,
-html[data-theme="light"] .kicker {
- color:#756451 !important;
- text-shadow:none !important;
-}
+
+/* Preserve clear green status feedback without the dark-mode neon glow. */
 html[data-theme="light"] .connection.online,
 html[data-theme="light"] .connection.online #connection-label,
 html[data-theme="light"] .status-card .metric-label,
-html[data-theme="light"] .status-card #server-status {
- color:#087a55 !important;
- text-shadow:none !important;
-}
-html[data-theme="light"] .uptime-label {
- color:#756451 !important;
- text-shadow:none !important;
-}
+html[data-theme="light"] .status-card #server-status,
 html[data-theme="light"] .uptime-value {
  color:#087a55 !important;
  text-shadow:none !important;
