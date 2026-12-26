@@ -87,7 +87,7 @@ body{min-height:100vh;margin:0;background-color:#071a3b;background-image:linear-
 .branch-name{margin:0;font-size:14px;font-weight:700}
 .branch-location{margin-top:3px;color:var(--muted);font-size:11px}
 .status-badge{padding:3px 8px;border:1px solid var(--line);border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.25px}
-.status-badge.online,.online{color:var(--green)}.status-badge.offline,.offline{color:var(--red)}.unknown{color:var(--muted)}
+.status-badge.online,.online{color:var(--green)}.status-badge.offline,.offline{color:var(--red)}.status-badge.unknown,.unknown{color:#8ebeff}
 .separator{height:1px;margin:13px 0;background:var(--line)}
 .branch-info{display:grid;gap:7px}
 .info-row{display:flex;justify-content:space-between;gap:10px;font-size:11px}
@@ -258,6 +258,7 @@ html[data-theme="light"] .status-badge.offline{
  background:rgba(250,226,220,.96);
 }
 html[data-theme="light"] .unknown{color:#8a641f}
+html[data-theme="light"] .status-badge.unknown{border-color:rgba(138,100,31,.34);background:rgba(249,238,211,.96)}
 html[data-theme="light"] .connection.online,
 html[data-theme="light"] .uptime-badge,
 html[data-theme="light"] .total-storage-badge{border-color:rgba(8,122,85,.30)}
@@ -1042,7 +1043,7 @@ function findBranchData(data,cfg){const source=data&&data.branches;if(!source)re
 function readBoolean(values){for(const v of values){if(typeof v==="boolean")return v;if(typeof v==="number"&&(v===0||v===1))return v===1;if(typeof v==="string"){const s=v.toLowerCase().trim();if(["online","connected","up","true","ok","reachable"].includes(s))return true;if(["offline","disconnected","down","false","unreachable"].includes(s))return false}}return null}
 function branchState(b){return b?readBoolean([b.online,b.status,b.branch_online,b.reachable]):null}
 function stateText(s){return s===true?"ONLINE":s===false?"OFFLINE":"UNKNOWN"}
-function stateClass(s){return s===true?"online":s===false?"offline":""}
+function stateClass(s){return s===true?"online":s===false?"offline":"unknown"}
 function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function latency(b){return finiteNumber(b&&(b.latency_ms??b.latency??nested(b,"network.latency_ms")))}
 function renderBranchCards(data){
@@ -1060,7 +1061,7 @@ function drawChart(id,values,secondary=null){
  const pad={l:8,r:8,t:10,b:10},cw=w-16,ch=h-20,all=[...values,...(secondary||[])].filter(Number.isFinite),style=getComputedStyle(document.documentElement),grid=style.getPropertyValue("--line").trim(),primary=style.getPropertyValue("--accent").trim(),green=style.getPropertyValue("--green").trim();
  if(!all.length){x.fillStyle=style.getPropertyValue("--muted");x.font="11px sans-serif";x.textAlign="center";x.fillText("Menunggu data",w/2,h/2);return}
  const min=Math.min(0,...all),max=Math.max(1,...all),range=max-min;x.strokeStyle=grid;x.lineWidth=1;for(let i=0;i<4;i++){const y=pad.t+ch*i/3;x.beginPath();x.moveTo(pad.l,y);x.lineTo(w-pad.r,y);x.stroke()}
- function line(arr,color){if(!arr.length)return;x.beginPath();arr.forEach((v,i)=>{const px=pad.l+cw*i/Math.max(1,MAX_SAMPLES-1),py=pad.t+ch-(v-min)/range*ch;i?x.lineTo(px,py):x.moveTo(px,py)});x.strokeStyle=color;x.lineWidth=2.2;x.lineCap="round";x.lineJoin="round";x.stroke()}
+ function line(arr,color){if(!arr.length)return;x.beginPath();arr.forEach((v,i)=>{const px=pad.l+cw*i/Math.max(1,arr.length-1),py=pad.t+ch-(v-min)/range*ch;i?x.lineTo(px,py):x.moveTo(px,py)});x.strokeStyle=color;x.lineWidth=2.2;x.lineCap="round";x.lineJoin="round";x.stroke()}
  line(values,primary);if(secondary)line(secondary,green)
 }
 function renderCharts(){drawChart("cpuChart",HISTORY.cpu);drawChart("ramChart",HISTORY.ram);drawChart("tempChart",HISTORY.temp);drawChart("networkChart",HISTORY.download,HISTORY.upload)}
