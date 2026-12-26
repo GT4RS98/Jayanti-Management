@@ -1065,7 +1065,7 @@ async function update(){
   setText("last-update","Last update: "+timestamp(lastSuccessfulUpdate));
  }catch(e){
   markStorageStale();
-  const message=timedOut?"API timeout setelah 5 detik":e.message||"Gagal mengambil data API";
+  const message=timedOut?"API timeout setelah 7 detik":e.message||"Gagal mengambil data API";
   console.error("Jayanti dashboard API error:",message);
   setConnection(false,"CONNECTION ERROR");
   renderServerStatus(false,message);
