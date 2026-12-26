@@ -834,6 +834,35 @@ html[data-theme="light"] .footer .refresh{
  text-shadow:none!important;
 }
 
+
+/* Dark theme branch connectivity status colors */
+html:not([data-theme="light"]) .status-badge.online,
+html:not([data-theme="light"]) .info-value.online{
+ color:#39e68c!important;
+}
+html:not([data-theme="light"]) .status-badge.online{
+ background:rgba(16,185,129,.13);
+ border-color:rgba(57,230,140,.42);
+ text-shadow:0 0 8px rgba(57,230,140,.16);
+}
+html:not([data-theme="light"]) .status-badge.offline,
+html:not([data-theme="light"]) .info-value.offline{
+ color:#ff6678!important;
+}
+html:not([data-theme="light"]) .status-badge.offline{
+ background:rgba(239,68,68,.13);
+ border-color:rgba(255,102,120,.42);
+ text-shadow:0 0 8px rgba(255,102,120,.14);
+}
+html:not([data-theme="light"]) .status-badge.unknown,
+html:not([data-theme="light"]) .info-value.unknown{
+ color:#8ebeff!important;
+}
+html:not([data-theme="light"]) .status-badge.unknown{
+ background:rgba(59,130,246,.12);
+ border-color:rgba(142,190,255,.35);
+}
+
 </style>
 </head>
 <body>
