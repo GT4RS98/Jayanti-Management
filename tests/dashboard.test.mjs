@@ -25,7 +25,7 @@ test("every storage volume exposes a live/stale status indicator", () => {
 
 test("metrics polling has a bounded request timeout and preserves the one-second cadence", () => {
   assert.match(js, /const API_ENDPOINT="\/api\/metrics",REFRESH_INTERVAL=1000/);
-  assert.match(js, /const REQUEST_TIMEOUT=5000/);
+  assert.match(js, /const REQUEST_TIMEOUT=7000/);
   assert.match(js, /new AbortController\(\)/);
   assert.match(js, /signal:controller\.signal/);
   assert.match(js, /clearTimeout\(timeoutId\)/);
@@ -41,7 +41,7 @@ test("README points to the wallpaper actually used by the dashboard", async () =
 });
 
 test("dashboard source retains the documented one-second refresh and stale-state behavior", () => {
-  assert.match(readme, /5-second request timeout/i);
+  assert.match(readme, /7-second request timeout/i);
   assert.match(readme, /STALE/);
   assert.match(readme, /combined physical total storage/i);
 });

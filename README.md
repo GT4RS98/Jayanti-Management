@@ -12,7 +12,7 @@ A Cloudflare Worker + static HTML dashboard for monitoring the Jayanti server an
 | `docs/customer-management/README.md` | Separate design baseline for the future customer and service-management application. |
 | `isometric-icons-3840x2160-25871.png` | Current dashboard wallpaper used by both themes. |
 
-The dashboard is intentionally dependency-light: its frontend uses browser APIs and Canvas, with no frontend package build step. Metrics polling runs every second with a 5-second request timeout; overlapping requests are skipped, and storage values are marked STALE when an update fails or a volume metric is missing.
+The dashboard is intentionally dependency-light: its frontend uses browser APIs and Canvas, with no frontend package build step. Metrics polling runs every second with a 7-second request timeout; overlapping requests are skipped, and storage values are marked STALE when an update fails or a volume metric is missing.
 
 ## Dashboard sections
 
