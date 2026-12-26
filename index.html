@@ -337,27 +337,27 @@ html[data-theme="light"] .footer .refresh{
 
 
 /* 11. Dark theme text contrast and legibility. */
-html:not([data-theme="light"]) body *{
+html[data-theme="dark"] body *{
  text-shadow:0 1px 3px rgba(0,0,0,.78),0 0 10px rgba(0,0,0,.28);
 }
-html:not([data-theme="light"]) .brand h1,
-html:not([data-theme="light"]) .section-heading h2,
-html:not([data-theme="light"]) .section-heading p,
-html:not([data-theme="light"]) .footer,
-html:not([data-theme="light"]) .footer strong,
-html:not([data-theme="light"]) .footer .refresh{
+html[data-theme="dark"] .brand h1,
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .section-heading p,
+html[data-theme="dark"] .footer,
+html[data-theme="dark"] .footer strong,
+html[data-theme="dark"] .footer .refresh{
  color:#fff;
 }
 
 
 /* 12. Dark mode visual hierarchy and consistent glass opacity. */
-html:not([data-theme="light"]){
+html[data-theme="dark"]{
  --text-primary:#f4f8ff;
  --text-secondary:#d5e2f2;
  --text-muted:#aebfd6;
  --text-subtle:#91a7c2;
 }
-html:not([data-theme="light"]) .storage-card{
+html[data-theme="dark"] .storage-card{
  background:rgba(255,255,255,.10);
  border:1px solid rgba(230,242,255,.20);
  box-shadow:0 10px 32px rgba(1,12,32,.16),inset 0 1px 0 rgba(255,255,255,.13);
@@ -365,54 +365,54 @@ html:not([data-theme="light"]) .storage-card{
  -webkit-backdrop-filter:blur(22px) saturate(145%);
  color:var(--text-primary);
 }
-html:not([data-theme="light"]) .storage-card-title,
-html:not([data-theme="light"]) .storage-capacity,
-html:not([data-theme="light"]) .metric-value,
-html:not([data-theme="light"]) .summary-tile .number,
-html:not([data-theme="light"]) .info-value,
-html:not([data-theme="light"]) .chart-value,
-html:not([data-theme="light"]) .branch-name,
-html:not([data-theme="light"]) .chart-title,
-html:not([data-theme="light"]) .footer strong{
+html[data-theme="dark"] .storage-card-title,
+html[data-theme="dark"] .storage-capacity,
+html[data-theme="dark"] .metric-value,
+html[data-theme="dark"] .summary-tile .number,
+html[data-theme="dark"] .info-value,
+html[data-theme="dark"] .chart-value,
+html[data-theme="dark"] .branch-name,
+html[data-theme="dark"] .chart-title,
+html[data-theme="dark"] .footer strong{
  color:var(--text-primary);
 }
-html:not([data-theme="light"]) .metric-label,
-html:not([data-theme="light"]) .metric-detail,
-html:not([data-theme="light"]) .info-label,
-html:not([data-theme="light"]) .summary-tile .label,
-html:not([data-theme="light"]) .branch-location,
-html:not([data-theme="light"]) .chart-subtitle,
-html:not([data-theme="light"]) .storage-card-mount,
-html:not([data-theme="light"]) .storage-meta,
-html:not([data-theme="light"]) .storage-note,
-html:not([data-theme="light"]) .uptime-label{
+html[data-theme="dark"] .metric-label,
+html[data-theme="dark"] .metric-detail,
+html[data-theme="dark"] .info-label,
+html[data-theme="dark"] .summary-tile .label,
+html[data-theme="dark"] .branch-location,
+html[data-theme="dark"] .chart-subtitle,
+html[data-theme="dark"] .storage-card-mount,
+html[data-theme="dark"] .storage-meta,
+html[data-theme="dark"] .storage-note,
+html[data-theme="dark"] .uptime-label{
  color:var(--text-secondary);
 }
-html:not([data-theme="light"]) .section-heading p,
-html:not([data-theme="light"]) .brand p,
-html:not([data-theme="light"]) .last-update,
-html:not([data-theme="light"]) .kicker,
-html:not([data-theme="light"]) .legend,
-html:not([data-theme="light"]) .footer,
-html:not([data-theme="light"]) .action-disabled{
+html[data-theme="dark"] .section-heading p,
+html[data-theme="dark"] .brand p,
+html[data-theme="dark"] .last-update,
+html[data-theme="dark"] .kicker,
+html[data-theme="dark"] .legend,
+html[data-theme="dark"] .footer,
+html[data-theme="dark"] .action-disabled{
  color:var(--text-muted);
 }
-html:not([data-theme="light"]) .metric-icon{color:#b9d8ff}
-html:not([data-theme="light"]) .chart-value{color:#e5f1ff}
-html:not([data-theme="light"]) .status-badge{color:var(--text-secondary)}
-html:not([data-theme="light"]) .uptime-value{color:#72f0b5}
-html:not([data-theme="light"]) body *{text-shadow:none}
-html:not([data-theme="light"]) .brand h1,
-html:not([data-theme="light"]) .section-heading h2,
-html:not([data-theme="light"]) .page-title{
+html[data-theme="dark"] .metric-icon{color:#b9d8ff}
+html[data-theme="dark"] .chart-value{color:#e5f1ff}
+html[data-theme="dark"] .status-badge{color:var(--text-secondary)}
+html[data-theme="dark"] .uptime-value{color:#72f0b5}
+html[data-theme="dark"] body *{text-shadow:none}
+html[data-theme="dark"] .brand h1,
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .page-title{
  color:var(--text-primary);
  text-shadow:0 1px 5px rgba(0,0,0,.28);
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
- html:not([data-theme="light"]) .storage-card{background:rgba(18,48,88,.88)}
+ html[data-theme="dark"] .storage-card{background:rgba(18,48,88,.88)}
 }
 @media(prefers-reduced-transparency:reduce){
- html:not([data-theme="light"]) .storage-card{
+ html[data-theme="dark"] .storage-card{
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
   background:rgba(18,48,88,.92);
@@ -596,7 +596,7 @@ html[data-theme="light"] .total-storage-badge {
 .storage-card-status{display:inline-flex;align-items:center;gap:4px}
 .storage-card.is-stale{border-style:dashed}
 html[data-theme="light"] .storage-card.is-stale .storage-card-status{color:#995b12!important}
-html:not([data-theme="light"]) .storage-card.is-stale .storage-card-status{color:#ffd27a}
+html[data-theme="dark"] .storage-card.is-stale .storage-card-status{color:#ffd27a}
 @media(prefers-reduced-motion:reduce){.storage-fill{transition:none}}
 
 
@@ -837,29 +837,29 @@ html[data-theme="light"] .footer .refresh{
 
 
 /* Dark theme branch connectivity status colors */
-html:not([data-theme="light"]) .status-badge.online,
-html:not([data-theme="light"]) .info-value.online{
+html[data-theme="dark"] .status-badge.online,
+html[data-theme="dark"] .info-value.online{
  color:#39e68c!important;
 }
-html:not([data-theme="light"]) .status-badge.online{
+html[data-theme="dark"] .status-badge.online{
  background:rgba(16,185,129,.13);
  border-color:rgba(57,230,140,.42);
  text-shadow:0 0 8px rgba(57,230,140,.16);
 }
-html:not([data-theme="light"]) .status-badge.offline,
-html:not([data-theme="light"]) .info-value.offline{
+html[data-theme="dark"] .status-badge.offline,
+html[data-theme="dark"] .info-value.offline{
  color:#ff6678!important;
 }
-html:not([data-theme="light"]) .status-badge.offline{
+html[data-theme="dark"] .status-badge.offline{
  background:rgba(239,68,68,.13);
  border-color:rgba(255,102,120,.42);
  text-shadow:0 0 8px rgba(255,102,120,.14);
 }
-html:not([data-theme="light"]) .status-badge.unknown,
-html:not([data-theme="light"]) .info-value.unknown{
+html[data-theme="dark"] .status-badge.unknown,
+html[data-theme="dark"] .info-value.unknown{
  color:#8ebeff!important;
 }
-html:not([data-theme="light"]) .status-badge.unknown{
+html[data-theme="dark"] .status-badge.unknown{
  background:rgba(59,130,246,.12);
  border-color:rgba(142,190,255,.35);
 }
